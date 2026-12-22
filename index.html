@@ -42,18 +42,19 @@
 
   /* ---------- Header ---------- */
   .site-header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
-  .header-inner{max-width:1240px;margin:0 auto;min-height:76px;padding:0 24px;display:flex;align-items:center;gap:18px}
+  .header-inner{max-width:1240px;margin:0 auto;min-height:76px;padding:0 24px;display:flex;align-items:center;gap:14px}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:0 0 auto}
   .brand-mark{width:42px;height:42px;flex:0 0 auto;display:block}
-  .brand-text{display:flex;align-items:center;gap:12px}
+  .brand-text{display:flex;align-items:center;gap:10px}
   .brand-name{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
   .brand-name small{font-size:.74em;font-weight:700;margin-left:1px}
   .brand-divider{width:1px;height:26px;background:#CFDCEA;flex:0 0 auto}
-  .carrier-logo{height:40px;width:auto;flex:0 0 auto}
+  .carrier-logo{height:38px;width:auto;flex:0 0 auto}
 
-  .main-nav{display:flex;align-items:center;gap:4px;margin:0 auto}
-  .main-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;font-size:15.5px;font-weight:600;color:#1F2937;text-decoration:none;white-space:nowrap;transition:background .15s ease,color .15s ease}
-  .main-nav a:hover{background:var(--blue-050);color:var(--blue-900)}
+  .main-nav{display:flex;align-items:center;gap:2px;margin:0 auto}
+  .main-nav a,.main-nav button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 11px;border:0;border-radius:10px;background:transparent;font-family:inherit;font-size:15.5px;font-weight:600;color:#1F2937;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s ease,color .15s ease}
+  .main-nav a:hover,.main-nav button:hover{background:var(--blue-050);color:var(--blue-900)}
+  .main-nav .nav-lock{width:13px;height:13px;flex:0 0 auto;color:var(--blue-700)}
 
   .header-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
   .btn-auth{min-height:44px;padding:0 16px;border-radius:12px;font-size:14.5px;font-weight:700;cursor:pointer;border:1px solid transparent;white-space:nowrap;transition:background .15s ease,border-color .15s ease,transform .06s ease}
@@ -63,11 +64,11 @@
   .btn-login{background:var(--blue-900);color:#fff;border-color:var(--blue-900)}
   .btn-login:hover{background:var(--blue-700);border-color:var(--blue-700)}
 
-  @media (max-width:900px){
+  @media (max-width:1100px){
     .header-inner{flex-wrap:wrap;min-height:0;padding:10px 16px 0;gap:0}
     .header-actions{margin-left:auto}
     .main-nav{order:3;flex:1 0 100%;margin:6px 0 0;padding:0 0 6px;justify-content:space-between;gap:2px}
-    .main-nav a{padding:0 10px;min-height:42px;font-size:15px}
+    .main-nav a,.main-nav button{padding:0 10px;min-height:42px;font-size:15px}
   }
   @media (max-width:600px){
     .brand{gap:8px}
@@ -78,11 +79,16 @@
     .carrier-logo{height:22px}
     .header-actions{gap:6px}
     .btn-auth{min-height:44px;padding:0 13px;font-size:14px;border-radius:11px}
-    .main-nav a{font-size:14.5px;padding:0 9px}
+    .main-nav a,.main-nav button{font-size:14px;padding:0 5px;gap:4px}
+    .main-nav .nav-lock{width:12px;height:12px}
+  }
+  @media (max-width:340px){
+    .main-nav a,.main-nav button{font-size:13px;padding:0 3px;gap:3px}
+    .main-nav .nav-lock{width:11px;height:11px}
   }
 
   section[id]{scroll-margin-top:96px}
-  @media (max-width:900px){ section[id]{scroll-margin-top:118px} }
+  @media (max-width:1100px){ section[id]{scroll-margin-top:118px} }
 
   /* ---------- Hero ---------- */
   .hero{position:relative;isolation:isolate;overflow:hidden;background:var(--blue-900);color:#fff}
@@ -284,17 +290,19 @@
   .btn-naver:hover{background:#02B151;border-color:#02B151}
   .btn-admin{background:var(--blue-900);border-color:var(--blue-900);color:#fff}
   .btn-admin:hover{background:var(--blue-700);border-color:var(--blue-700)}
-  .auth-user{display:inline-block;max-width:230px;min-height:44px;line-height:44px;padding:0 4px;font-size:14.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+  .auth-user{display:inline-block;max-width:200px;min-height:44px;line-height:44px;padding:0 4px;font-size:14.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
   .auth-user .auth-state{color:var(--blue-700)}
 
-  @media (max-width:1180px) and (min-width:901px){
+  @media (max-width:1280px) and (min-width:1101px){
     .header-inner{gap:10px;padding:0 16px}
-    .main-nav a{padding:0 9px;font-size:14.5px}
+    .carrier-logo{height:34px}
+    .main-nav a,.main-nav button{padding:0 9px;font-size:14.5px;gap:4px}
+    .main-nav .nav-lock{width:12px;height:12px}
     .header-guest,.header-member{gap:6px}
     .btn-auth{padding:0 10px;font-size:13.5px}
     .auth-user{font-size:13.5px;max-width:160px}
   }
-  @media (max-width:900px) and (min-width:761px){
+  @media (max-width:1100px) and (min-width:761px){
     .header-guest,.header-member{gap:6px}
     .btn-auth{padding:0 10px;font-size:13.5px}
     .auth-user{font-size:13.5px;max-width:200px}
@@ -308,6 +316,12 @@
   }
   @media (max-width:600px){
     .header-guest .btn-auth{font-size:12.5px;padding:0 5px}
+  }
+  @media (max-width:380px){
+    .header-guest .btn-auth{font-size:11.5px;padding:0 4px}
+  }
+  @media (max-width:340px){
+    .header-guest .btn-auth{font-size:10.5px;padding:0 3px}
   }
 
   .social-btn.email-btn{grid-column:1/-1;background:#fff;border:1px solid #BFD3E8;color:var(--blue-900)}
@@ -360,11 +374,31 @@
   .admin-toggle:disabled{opacity:.55;cursor:default}
   .admin-empty{padding:28px 12px;text-align:center;color:var(--muted);font-size:14px}
 
+  /* ---------- 업무용 모달 (사내 관리자 전용) ---------- */
+  .work-modal{max-width:720px}
+  .work-gate{display:flex;flex-direction:column;align-items:center;gap:14px;padding:30px 12px 22px;text-align:center}
+  .work-gate-icon{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#1971C2,#0E4B8A);display:grid;place-items:center;color:#fff;box-shadow:0 10px 22px rgba(14,75,138,.28)}
+  .work-gate-text{margin:0;max-width:360px;font-size:16px;font-weight:700;line-height:1.55;color:var(--ink)}
+  .work-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .work-card{display:flex;align-items:center;gap:12px;width:100%;min-height:88px;padding:16px;border:1px solid #D6E2EF;border-radius:16px;background:#fff;color:var(--ink);font-family:inherit;text-align:left;text-decoration:none;cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease,transform .06s ease}
+  .work-card:hover{border-color:#9FBEE0;box-shadow:0 10px 26px rgba(14,75,138,.12)}
+  .work-card:active{transform:scale(.99)}
+  .work-card-no{flex:0 0 auto;width:36px;height:36px;border-radius:11px;background:var(--blue-050);color:var(--blue-800);font-size:13px;font-weight:800;display:grid;place-items:center;letter-spacing:.02em}
+  .work-card-body{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+  .work-card-title{font-size:15.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35;color:var(--blue-900)}
+  .work-card-desc{font-size:13px;color:var(--muted);line-height:1.45}
+  .work-card-go{flex:0 0 auto;font-size:14px;font-weight:800;color:var(--blue-600);white-space:nowrap}
+  .work-note{margin:14px 0 0;font-size:12.5px;color:#6B7280;text-align:center}
+
   .site-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:120;width:max-content;max-width:min(540px,calc(100vw - 32px));padding:12px 18px;border-radius:14px;background:rgba(14,30,52,.94);color:#fff;font-size:14.5px;font-weight:600;line-height:1.5;text-align:center;box-shadow:0 16px 40px rgba(5,24,48,.32);animation:modalIn .18s ease-out}
 
   @media (max-width:640px){
     .price-state{padding:16px 10px 20px}
     .state-actions{grid-template-columns:1fr}
+    .work-tools{grid-template-columns:1fr;gap:10px}
+    .work-card{min-height:76px;padding:14px}
+    .work-gate{padding:24px 4px 16px}
+    .work-gate-text{font-size:15.5px}
   }
   @media (max-width:520px){
     .modal{max-height:92vh}
@@ -393,8 +427,8 @@
       <span class="brand-text">
         <span class="brand-name">이앤티명지<small>(주)</small></span>
         <span class="brand-divider" aria-hidden="true"></span>
-        <!-- Carrier 워드마크: 공식 로고 파일이 준비되면 data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iNDQiIHZpZXdCb3g9IjAgMCAxNjAgNDQiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iQ2FycmllciDtjIztirjrhIgiPgogIDwhLS0gQ2FycmllciDsm4zrk5zrp4jtgawg67Cw7KeAICjsi5zslYjsmqkg7YWN7Iqk7Yq4IOuhnOqzoCkuIOqzteyLnSDroZzqs6Ag7YyM7J287J20IOykgOu5hOuQmOuptCDsnbQg7YyM7J2866eMIOq1kOyytO2VmOuptCDrkKnri4jri6QuIC0tPgogIDxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSIxNTgiIGhlaWdodD0iNDIiIHJ4PSIxMSIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjQzdEOEVBIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwIDIyKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMEU0QjhBIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik0tOC41IC01LjUgQyAtMiAtNi41IDMuNSAtNC41IDcuNSAwLjUiLz4KICAgIDxwYXRoIGQ9Ik0tOC41IDAgQyAtMiAtMC41IDMuNSAxLjUgNS41IDYuNSIvPgogICAgPHBhdGggZD0iTS04LjUgNS41IEMgLTMgNS41IDAgNy41IDEuNSAxMC41Ii8+CiAgPC9nPgogIDx0ZXh0IHg9IjM5IiB5PSIyOC41IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgJ0hlbHZldGljYSBOZXVlJywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjgwMCIgbGV0dGVyLXNwYWNpbmc9Ii0wLjQiIGZpbGw9IiMwRTRCOEEiPkNhcnJpZXI8L3RleHQ+CiAgPHRleHQgeD0iMTE0IiB5PSIyOCIgZm9udC1mYW1pbHk9IidNYWxndW4gR290aGljJywgJ0FwcGxlIFNEIEdvdGhpYyBOZW8nLCAnTm90byBTYW5zIENKSyBLUicsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzE5NzFDMiI+7YyM7Yq464SIPC90ZXh0Pgo8L3N2Zz4K 파일만 교체하면 됩니다. -->
-        <img class="carrier-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iNDQiIHZpZXdCb3g9IjAgMCAxNjAgNDQiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iQ2FycmllciDtjIztirjrhIgiPgogIDwhLS0gQ2FycmllciDsm4zrk5zrp4jtgawg67Cw7KeAICjsi5zslYjsmqkg7YWN7Iqk7Yq4IOuhnOqzoCkuIOqzteyLnSDroZzqs6Ag7YyM7J287J20IOykgOu5hOuQmOuptCDsnbQg7YyM7J2866eMIOq1kOyytO2VmOuptCDrkKnri4jri6QuIC0tPgogIDxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSIxNTgiIGhlaWdodD0iNDIiIHJ4PSIxMSIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjQzdEOEVBIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwIDIyKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMEU0QjhBIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik0tOC41IC01LjUgQyAtMiAtNi41IDMuNSAtNC41IDcuNSAwLjUiLz4KICAgIDxwYXRoIGQ9Ik0tOC41IDAgQyAtMiAtMC41IDMuNSAxLjUgNS41IDYuNSIvPgogICAgPHBhdGggZD0iTS04LjUgNS41IEMgLTMgNS41IDAgNy41IDEuNSAxMC41Ii8+CiAgPC9nPgogIDx0ZXh0IHg9IjM5IiB5PSIyOC41IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgJ0hlbHZldGljYSBOZXVlJywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjgwMCIgbGV0dGVyLXNwYWNpbmc9Ii0wLjQiIGZpbGw9IiMwRTRCOEEiPkNhcnJpZXI8L3RleHQ+CiAgPHRleHQgeD0iMTE0IiB5PSIyOCIgZm9udC1mYW1pbHk9IidNYWxndW4gR290aGljJywgJ0FwcGxlIFNEIEdvdGhpYyBOZW8nLCAnTm90byBTYW5zIENKSyBLUicsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzE5NzFDMiI+7YyM7Yq464SIPC90ZXh0Pgo8L3N2Zz4K" alt="Carrier 파트너" width="160" height="44">
+        <!-- Carrier 워드마크 배지: 공식 로고 파일이 준비되면 아래 img의 src만 교체하면 됩니다. -->
+        <img class="carrier-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODQiIGhlaWdodD0iNDQiIHZpZXdCb3g9IjAgMCAxODQgNDQiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iQ2FycmllciDtjIztirjrhIgiPgogIDwhLS0gQ2FycmllciDsm4zrk5zrp4jtgawg67Cw7KeAICjsi5zslYjsmqkg7YWN7Iqk7Yq4IOuhnOqzoCkuIOqzteyLnSDroZzqs6Ag7YyM7J287J20IOykgOu5hOuQmOuptCDsnbQg7YyM7J2866eMIOq1kOyytO2VmOuptCDrkKnri4jri6QuIC0tPgogIDxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSIxODIiIGhlaWdodD0iNDIiIHJ4PSIxMSIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjQzdEOEVBIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwIDIyKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMEU0QjhBIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik0tOC41IC01LjUgQyAtMiAtNi41IDMuNSAtNC41IDcuNSAwLjUiLz4KICAgIDxwYXRoIGQ9Ik0tOC41IDAgQyAtMiAtMC41IDMuNSAxLjUgNS41IDYuNSIvPgogICAgPHBhdGggZD0iTS04LjUgNS41IEMgLTMgNS41IDAgNy41IDEuNSAxMC41Ii8+CiAgPC9nPgogIDx0ZXh0IHg9IjM4IiB5PSIyOC41IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgJ0hlbHZldGljYSBOZXVlJywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjgwMCIgbGV0dGVyLXNwYWNpbmc9Ii0wLjQiIGZpbGw9IiMwRTRCOEEiPkNhcnJpZXI8L3RleHQ+CiAgPGxpbmUgeDE9IjEyNCIgeTE9IjEzIiB4Mj0iMTI0IiB5Mj0iMzEiIHN0cm9rZT0iI0M3RDhFQSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDx0ZXh0IHg9IjEzMyIgeT0iMjgiIGZvbnQtZmFtaWx5PSInTWFsZ3VuIEdvdGhpYycsICdBcHBsZSBTRCBHb3RoaWMgTmVvJywgJ05vdG8gU2FucyBDSksgS1InLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTk3MUMyIj7tjIztirjrhIg8L3RleHQ+Cjwvc3ZnPgo=" alt="Carrier 파트너" width="184" height="44">
       </span>
     </a>
 
@@ -403,6 +437,7 @@
       <a href="#notice">전달사항</a>
       <a href="#pricelist">단가표</a>
       <a href="#events">이벤트 모델</a>
+      <button type="button" class="nav-work" id="btnWork" aria-haspopup="dialog" aria-controls="workModal" title="사내 관리자 전용"><svg class="nav-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.4" r="1.4" fill="currentColor" stroke="none"/></svg>업무용</button>
     </nav>
 
     <div class="header-actions">
@@ -544,7 +579,7 @@
                 </svg>
               </div>
               <span class="lock-cat" id="pendingCat">벽걸이 냉난방기</span>
-              <h3>가입 완료! 관리자 승인 후 단가표를 보실 수 있습니다.</h3>
+              <h3>관리자 승인 대기 중입니다.</h3>
               <p id="pendingWho">가입 정보를 확인한 뒤 관리자가 승인합니다.</p>
               <div class="state-actions">
                 <a class="state-btn outline" href="tel:010-5254-4496">문의 010-5254-4496</a>
@@ -564,7 +599,7 @@
                 </svg>
               </div>
               <span class="lock-cat" id="unlockedCat">벽걸이 냉난방기</span>
-              <h3>회원 전용 단가표 열람 가능</h3>
+              <h3>회원 인증이 완료되었습니다.</h3>
               <p id="unlockedWho">회원 승인됨</p>
               <p class="unlock-guide">승인된 거래처 회원입니다. 최신 단가표(PDF)는 담당자에게 전화로 요청하시면 확인 후 발송해 드립니다.</p>
               <div class="state-actions">
@@ -834,6 +869,44 @@
   </div>
 </div>
 
+<!-- ===== 업무용 모달 (사내 관리자 전용 · 프런트엔드 UI 잠금) ===== -->
+<div class="modal-layer" id="workModal" hidden>
+  <div class="modal-backdrop" data-close-work></div>
+  <div class="modal modal-wide work-modal" role="dialog" aria-modal="true" aria-labelledby="workTitle">
+    <button type="button" class="modal-close" data-close-work aria-label="닫기">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="modal-brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="emgWork" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1971C2"/><stop offset="1" stop-color="#0E4B8A"/>
+          </linearGradient>
+        </defs>
+        <rect width="48" height="48" rx="13" fill="url(#emgWork)"/>
+        <path d="M11 17.5C17.5 11.5 27 10.5 36 16" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M15 25.5C21 20.8 28.5 20.3 37 24.5" fill="none" stroke="#A9D3FF" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M11 33.5C17.5 28.5 27 27.8 36 32.5" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+      </svg>
+      <span>이앤티명지(주) 사내 전용</span>
+    </div>
+    <h2 id="workTitle">업무용</h2>
+    <p class="modal-desc" id="workDesc">사내 관리자 전용 바로가기입니다.</p>
+    <div class="work-gate" id="workGate" hidden>
+      <div class="work-gate-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="10.5" width="14" height="10" rx="2.6"/>
+          <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>
+          <circle cx="12" cy="15.4" r="1.3" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+      <p class="work-gate-text" id="workGateText">사내 관리자 전용 메뉴입니다. 관리자 계정으로 로그인해 주세요.</p>
+    </div>
+    <div class="work-tools" id="workTools" hidden></div>
+    <p class="work-note" id="workNote" hidden>사내 전용 바로가기입니다. 외부에 공유하지 마세요.</p>
+  </div>
+</div>
+
 <div class="site-toast" id="siteToast" role="status" aria-live="polite" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -934,6 +1007,14 @@
   var adminFeedback = document.getElementById('adminFeedback');
   var adminReload = document.getElementById('adminReload');
 
+  var workModal = document.getElementById('workModal');
+  var workDialog = workModal ? workModal.querySelector('.modal') : null;
+  var workGate = document.getElementById('workGate');
+  var workTools = document.getElementById('workTools');
+  var workDesc = document.getElementById('workDesc');
+  var workNote = document.getElementById('workNote');
+  var btnWork = document.getElementById('btnWork');
+
   var headerGuest = document.getElementById('headerGuest');
   var headerMember = document.getElementById('headerMember');
   var authUserName = document.getElementById('authUserName');
@@ -967,7 +1048,7 @@
   };
 
   function syncBodyLock() {
-    var open = (modal && !modal.hidden) || (adminModal && !adminModal.hidden);
+    var open = (modal && !modal.hidden) || (adminModal && !adminModal.hidden) || (workModal && !workModal.hidden);
     document.body.classList.toggle('modal-open', !!open);
   }
 
@@ -1025,9 +1106,18 @@
   var currentProfile = null;
   var sessionSeq = 0;
   var adminRows = [];
+  var signupNoticePending = false;
 
   function isLoggedIn() {
     return !!(currentSession && currentSession.user);
+  }
+
+  function isAdminUser() {
+    return !!(currentSession && currentSession.user && currentProfile && currentProfile.role === 'admin');
+  }
+
+  function approvalNotice(approved) {
+    return approved === true ? '회원 인증이 완료되었습니다.' : '관리자 승인 대기 중입니다.';
   }
 
   function displayName(profile, session) {
@@ -1044,6 +1134,7 @@
 
   function renderAuthUI() {
     var loggedIn = isLoggedIn();
+    if (workModal && !workModal.hidden && !isAdminUser()) closeWorkModal();
     if (headerGuest) headerGuest.hidden = loggedIn;
     if (headerMember) headerMember.hidden = !loggedIn;
 
@@ -1087,6 +1178,7 @@
     currentSession = session || null;
     if (!currentSession || !currentSession.user) {
       currentProfile = null;
+      signupNoticePending = false;
       renderAuthUI();
       return;
     }
@@ -1102,18 +1194,25 @@
       .then(function (res) {
         if (seq !== sessionSeq) return;
         if (res.error) {
+          signupNoticePending = false;
           showToast(friendlyAuthError(res.error), 5200);
           return;
         }
         if (!res.data) {
+          signupNoticePending = false;
           showToast('회원 정보를 불러오지 못했습니다. 관리자에게 문의해 주세요.', 5200);
           return;
         }
         currentProfile = res.data;
         renderAuthUI();
+        if (signupNoticePending) {
+          signupNoticePending = false;
+          showToast(approvalNotice(currentProfile.approved === true), 4500);
+        }
       })
       .catch(function (err) {
         if (seq !== sessionSeq) return;
+        signupNoticePending = false;
         showToast(friendlyAuthError(err), 5200);
       });
   }
@@ -1204,7 +1303,7 @@
 
   function openAdminModal() {
     if (!sb) { showToast('인증 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.'); return; }
-    if (!currentProfile || currentProfile.role !== 'admin') {
+    if (!isAdminUser()) {
       showToast('관리자만 이용할 수 있습니다.');
       return;
     }
@@ -1307,6 +1406,67 @@
       });
   }
 
+  // ---------- 업무용 (사내 관리자 전용) ----------
+  // 내부 바로가기 URL만 둡니다. ERP/스토어 비밀번호·API 키·매입원가 등 민감 정보는 절대 넣지 않습니다.
+  var WORK_TOOLS = [
+    { no: '01', title: '캐리어 스펙 조회 (98종)', desc: '정격용량·배관·통신선 등 카탈로그 표준규격 확인', href: 'https://jkb8245.github.io/carrier-spec/', go: '새 탭 ↗' },
+    { no: '02', title: 'BimsERP (사내 ERP)', desc: '출하수금 전표·매출·수금 관리', href: 'https://bims.co.kr', go: '새 탭 ↗' },
+    { no: '03', title: '네이버 스마트스토어센터', desc: '구리남양주총판 상품·주문 관리', href: 'https://sell.smartstore.naver.com', go: '새 탭 ↗' },
+    { no: '04', title: '회원관리 (승인/차단)', desc: '가입 회원 승인·승인 취소 관리', action: 'admin', go: '열기 →' }
+  ];
+  var lastWorkTrigger = null;
+
+  function clearWorkContent() {
+    if (workTools) { workTools.innerHTML = ''; workTools.hidden = true; }
+    if (workNote) workNote.hidden = true;
+    if (workGate) workGate.hidden = true;
+  }
+
+  function renderWorkTools() {
+    if (!workTools) return;
+    var html = '';
+    WORK_TOOLS.forEach(function (t) {
+      var inner = '<span class="work-card-no" aria-hidden="true">' + esc(t.no) + '</span>' +
+        '<span class="work-card-body"><span class="work-card-title">' + esc(t.title) + '</span>' +
+        '<span class="work-card-desc">' + esc(t.desc) + '</span></span>' +
+        '<span class="work-card-go" aria-hidden="true">' + esc(t.go) + '</span>';
+      if (t.action === 'admin') {
+        html += '<button type="button" class="work-card" data-work-admin>' + inner + '</button>';
+      } else {
+        html += '<a class="work-card" href="' + esc(t.href) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>';
+      }
+    });
+    workTools.innerHTML = html;
+    workTools.hidden = false;
+    if (workNote) workNote.hidden = false;
+  }
+
+  function openWorkModal(trigger) {
+    if (!workModal) return;
+    lastWorkTrigger = trigger || null;
+    clearWorkContent();
+    if (isAdminUser()) {
+      if (workDesc) workDesc.hidden = false;
+      renderWorkTools();
+    } else {
+      // 비로그인·일반 회원: 안내 문구만 표시. 내부 링크·도구 카드는 DOM에도 만들지 않습니다.
+      if (workDesc) workDesc.hidden = true;
+      if (workGate) workGate.hidden = false;
+    }
+    workModal.hidden = false;
+    syncBodyLock();
+  }
+
+  function closeWorkModal() {
+    if (!workModal || workModal.hidden) return;
+    workModal.hidden = true;
+    clearWorkContent();
+    if (workDesc) workDesc.hidden = false;
+    syncBodyLock();
+    if (lastWorkTrigger && typeof lastWorkTrigger.focus === 'function') lastWorkTrigger.focus();
+    lastWorkTrigger = null;
+  }
+
   // ---------- 이벤트 바인딩 ----------
   document.addEventListener('click', function (e) {
     if (!(e.target instanceof Element)) return;
@@ -1316,6 +1476,16 @@
 
     var closeAdmin = e.target.closest('[data-close-admin]');
     if (closeAdmin && adminModal && !adminModal.hidden) { closeAdminModal(); return; }
+
+    var closeWork = e.target.closest('[data-close-work]');
+    if (closeWork && workModal && !workModal.hidden) { closeWorkModal(); return; }
+
+    var workAdminBtn = e.target.closest('[data-work-admin]');
+    if (workAdminBtn) {
+      closeWorkModal();
+      openAdminModal();
+      return;
+    }
 
     var oauthBtn = e.target.closest('[data-oauth="kakao"]');
     if (oauthBtn) { startKakao(oauthBtn); return; }
@@ -1333,8 +1503,8 @@
     if (opener) {
       if (isLoggedIn()) {
         var p = currentProfile;
-        if (p && p.approved === true) showToast('회원 승인됨 — 단가표 섹션에서 안내를 확인해 주세요.');
-        else showToast('가입 완료! 관리자 승인 후 단가표를 보실 수 있습니다.');
+        if (p && p.approved === true) showToast('회원 인증이 완료되었습니다. 단가표 섹션에서 안내를 확인해 주세요.');
+        else showToast('관리자 승인 대기 중입니다.');
         var priceSection = document.getElementById('pricelist');
         if (priceSection && typeof priceSection.scrollIntoView === 'function') priceSection.scrollIntoView({ behavior: 'smooth' });
         return;
@@ -1408,10 +1578,10 @@
         if (mode === 'join') {
           if (res && res.data && res.data.session) {
             closeAuth();
+            signupNoticePending = true;
             applySession(res.data.session);
-            showToast('가입 완료! 관리자 승인 후 단가표를 보실 수 있습니다.');
           } else {
-            showFeedback('가입 신청이 완료되었습니다. 이메일로 보낸 확인 링크를 클릭한 뒤 로그인해 주세요. 관리자 승인 후 단가표를 보실 수 있습니다.', false);
+            showFeedback('가입 신청이 완료되었습니다. 이메일로 보낸 확인 링크를 클릭한 뒤 로그인해 주세요.', false);
           }
         } else {
           if (res && res.data && res.data.session) {
@@ -1430,6 +1600,7 @@
     });
   }
 
+  if (btnWork) btnWork.addEventListener('click', function () { openWorkModal(btnWork); });
   if (btnAdmin) btnAdmin.addEventListener('click', openAdminModal);
   if (btnLogout) btnLogout.addEventListener('click', doLogout);
   if (pendingLogout) pendingLogout.addEventListener('click', doLogout);
@@ -1439,11 +1610,13 @@
     var activeDialog = null;
     if (modal && !modal.hidden) activeDialog = dialog;
     else if (adminModal && !adminModal.hidden) activeDialog = adminDialog;
+    else if (workModal && !workModal.hidden) activeDialog = workDialog;
     if (!activeDialog) return;
 
     if (e.key === 'Escape') {
       if (modal && !modal.hidden) closeAuth();
-      else closeAdminModal();
+      else if (adminModal && !adminModal.hidden) closeAdminModal();
+      else closeWorkModal();
       return;
     }
     if (e.key === 'Tab') {
