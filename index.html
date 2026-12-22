@@ -275,6 +275,102 @@
     .modal{max-width:none;border-radius:24px 24px 0 0;padding:26px 18px calc(20px + env(safe-area-inset-bottom))}
     .modal h2{font-size:23px}
   }
+
+  /* ---------- Auth state (header / email form / admin / toast) ---------- */
+  .header-guest,.header-member{display:flex;align-items:center;gap:8px}
+  .btn-kakao{background:#FEE500;border-color:#FEE500;color:#191919}
+  .btn-kakao:hover{background:#F5DC00;border-color:#F5DC00}
+  .btn-naver{background:#03C75A;border-color:#03C75A;color:#fff}
+  .btn-naver:hover{background:#02B151;border-color:#02B151}
+  .btn-admin{background:var(--blue-900);border-color:var(--blue-900);color:#fff}
+  .btn-admin:hover{background:var(--blue-700);border-color:var(--blue-700)}
+  .auth-user{display:inline-block;max-width:230px;min-height:44px;line-height:44px;padding:0 4px;font-size:14.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+  .auth-user .auth-state{color:var(--blue-700)}
+
+  @media (max-width:1180px) and (min-width:901px){
+    .header-inner{gap:10px;padding:0 16px}
+    .main-nav a{padding:0 9px;font-size:14.5px}
+    .header-guest,.header-member{gap:6px}
+    .btn-auth{padding:0 10px;font-size:13.5px}
+    .auth-user{font-size:13.5px;max-width:160px}
+  }
+  @media (max-width:900px) and (min-width:761px){
+    .header-guest,.header-member{gap:6px}
+    .btn-auth{padding:0 10px;font-size:13.5px}
+    .auth-user{font-size:13.5px;max-width:200px}
+  }
+  @media (max-width:760px){
+    .header-actions{flex:1 0 100%;margin-left:0;margin-top:8px}
+    .header-guest,.header-member{width:100%;gap:6px}
+    .header-guest .btn-auth{flex:1 1 0;min-width:0;padding:0 8px;font-size:14px}
+    .header-member{justify-content:flex-end;flex-wrap:wrap}
+    .header-member .auth-user{flex:1 1 100%;max-width:100%;text-align:right;min-height:32px;line-height:32px}
+  }
+  @media (max-width:600px){
+    .header-guest .btn-auth{font-size:12.5px;padding:0 5px}
+  }
+
+  .social-btn.email-btn{grid-column:1/-1;background:#fff;border:1px solid #BFD3E8;color:var(--blue-900)}
+  .social-btn.email-btn:hover{background:var(--blue-050)}
+
+  .modal{max-height:calc(100vh - 32px);overflow-y:auto}
+  .modal-divider{display:flex;align-items:center;gap:10px;margin:16px 0 2px;color:#6B7280;font-size:13px;font-weight:700}
+  .modal-divider::before,.modal-divider::after{content:"";height:1px;flex:1;background:#DCE4EE}
+  .auth-form{display:grid;gap:10px;margin-top:10px}
+  .auth-extra{display:grid;gap:10px}
+  .auth-field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .auth-field{display:grid;gap:4px}
+  .auth-field label{font-size:13px;font-weight:700;color:#334155}
+  .auth-field input{width:100%;min-height:46px;padding:0 12px;border:1px solid #C7D8EA;border-radius:12px;background:#fff;font:inherit;font-size:15px;color:var(--ink)}
+  .auth-field input::placeholder{color:#94A3B8}
+  .auth-field input:focus{outline:3px solid var(--blue-600);outline-offset:1px;border-color:var(--blue-600)}
+  .auth-submit{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:2px;border:0;border-radius:14px;background:var(--blue-900);color:#fff;font-size:15.5px;font-weight:700;cursor:pointer;transition:background .15s ease,transform .06s ease}
+  .auth-submit:hover{background:var(--blue-700)}
+  .auth-submit:active{transform:scale(.985)}
+  .auth-submit:disabled{opacity:.6;cursor:default}
+  .modal-feedback.is-error{background:#FDECEC;color:#9B1C1C}
+
+  .price-state{grid-area:1/1;display:flex;align-items:center;justify-content:center;padding:24px 16px 30px;background:linear-gradient(180deg,#F7FBFF,#EDF4FB)}
+  .price-state .price-lock-card{width:min(560px,100%)}
+  .lock-icon.is-pending{background:linear-gradient(145deg,#F2B84B,#B7791F)}
+  .lock-icon.is-unlocked{background:linear-gradient(145deg,#2FA88A,#0F6E5A)}
+  .unlock-guide{margin:0 0 16px;font-size:14.5px;color:var(--muted);line-height:1.55}
+  .state-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .state-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:0 12px;border-radius:14px;border:1px solid transparent;font-family:var(--font);font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .15s ease,border-color .15s ease,transform .06s ease}
+  .state-btn:active{transform:scale(.985)}
+  .state-btn.primary{background:var(--blue-900);border-color:var(--blue-900);color:#fff}
+  .state-btn.primary:hover{background:var(--blue-700);border-color:var(--blue-700)}
+  .state-btn.outline{background:#fff;border-color:#BFD3E8;color:var(--blue-900)}
+  .state-btn.outline:hover{background:var(--blue-050);border-color:#9FBEE0}
+
+  .modal-wide{max-width:960px;padding:28px 24px 22px}
+  .admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+  .admin-summary{font-size:13.5px;color:var(--muted);font-weight:600}
+  .admin-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;max-height:52vh;-webkit-overflow-scrolling:touch}
+  .admin-table{width:100%;border-collapse:collapse;min-width:860px;font-size:13.5px}
+  .admin-table th{position:sticky;top:0;z-index:1;background:var(--bg);color:#41546B;font-weight:700;text-align:left;padding:10px 12px;white-space:nowrap;border-bottom:1px solid var(--line)}
+  .admin-table td{padding:10px 12px;border-top:1px solid #EDF2F8;vertical-align:middle;color:var(--ink);white-space:nowrap}
+  .admin-table tr:first-child td{border-top:0}
+  .admin-badge{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:700}
+  .admin-badge.approved{background:#E4F1F0;color:#0F5E5A}
+  .admin-badge.pending{background:#FDF0D6;color:#8A4B08}
+  .admin-toggle{min-height:34px;padding:0 10px;border-radius:10px;border:1px solid #BFD3E8;background:#fff;color:var(--blue-900);font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .admin-toggle.approve{background:var(--blue-900);border-color:var(--blue-900);color:#fff}
+  .admin-toggle:hover{filter:brightness(.97)}
+  .admin-toggle:disabled{opacity:.55;cursor:default}
+  .admin-empty{padding:28px 12px;text-align:center;color:var(--muted);font-size:14px}
+
+  .site-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:120;width:max-content;max-width:min(540px,calc(100vw - 32px));padding:12px 18px;border-radius:14px;background:rgba(14,30,52,.94);color:#fff;font-size:14.5px;font-weight:600;line-height:1.5;text-align:center;box-shadow:0 16px 40px rgba(5,24,48,.32);animation:modalIn .18s ease-out}
+
+  @media (max-width:640px){
+    .price-state{padding:16px 10px 20px}
+    .state-actions{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .modal{max-height:92vh}
+    .modal-wide{max-width:none;padding:24px 16px calc(18px + env(safe-area-inset-bottom))}
+    .admin-table-wrap{max-height:46vh}
+  }
 </style>
 </head>
 <body id="top">
@@ -310,8 +406,16 @@
     </nav>
 
     <div class="header-actions">
-      <button type="button" class="btn-auth btn-join" data-auth="join">회원가입</button>
-      <button type="button" class="btn-auth btn-login" data-auth="login">로그인</button>
+      <div class="header-guest" id="headerGuest">
+        <button type="button" class="btn-auth btn-kakao" data-oauth="kakao">카카오 로그인</button>
+        <button type="button" class="btn-auth btn-naver" data-naver-notice>네이버 로그인</button>
+        <button type="button" class="btn-auth btn-join" data-auth="join">이메일 가입·로그인</button>
+      </div>
+      <div class="header-member" id="headerMember" hidden>
+        <span class="auth-user" id="authUserName"></span>
+        <button type="button" class="btn-auth btn-admin" id="btnAdmin" hidden>회원관리</button>
+        <button type="button" class="btn-auth btn-join" id="btnLogout">로그아웃</button>
+      </div>
     </div>
   </div>
 </header>
@@ -420,13 +524,54 @@
               <h3>회원 전용 단가표</h3>
               <p>거래처 승인 회원 로그인 후 최신 단가표 확인이 가능합니다.</p>
               <div class="lock-buttons">
-                <button type="button" class="social-btn naver" data-auth="login"><span class="social-mark" aria-hidden="true">N</span>네이버로 로그인</button>
-                <button type="button" class="social-btn kakao" data-auth="login">
+                <button type="button" class="social-btn naver" data-naver-notice><span class="social-mark" aria-hidden="true">N</span>네이버로 로그인</button>
+                <button type="button" class="social-btn kakao" data-oauth="kakao">
                   <svg class="social-icon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="#191919" d="M12 3C6.5 3 2 6.6 2 11c0 2.7 1.7 5.1 4.2 6.7-.2 1-.7 2.3-1.4 3.2 1.7-.3 3.5-1.2 4.6-2 .8.2 1.7.3 2.6.3 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
                   카카오로 로그인
                 </button>
+                <button type="button" class="social-btn email-btn" data-auth="join">이메일로 가입·로그인</button>
               </div>
               <p class="lock-note">단가표 열람 권한은 거래처 승인 회원에게만 부여됩니다.</p>
+            </div>
+          </div>
+
+          <div class="price-state" id="pricePending" hidden>
+            <div class="price-lock-card">
+              <div class="lock-icon is-pending" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 7.5V12l3 2"/>
+                </svg>
+              </div>
+              <span class="lock-cat" id="pendingCat">벽걸이 냉난방기</span>
+              <h3>가입 완료! 관리자 승인 후 단가표를 보실 수 있습니다.</h3>
+              <p id="pendingWho">가입 정보를 확인한 뒤 관리자가 승인합니다.</p>
+              <div class="state-actions">
+                <a class="state-btn outline" href="tel:010-5254-4496">문의 010-5254-4496</a>
+                <button type="button" class="state-btn outline" id="pendingLogout">로그아웃</button>
+              </div>
+              <p class="lock-note">승인 문의는 010-5254-4496으로 연락해 주세요.</p>
+            </div>
+          </div>
+
+          <div class="price-state" id="priceUnlocked" hidden>
+            <div class="price-lock-card">
+              <div class="lock-icon is-unlocked" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="10.5" width="14" height="10" rx="2.6"/>
+                  <path d="M8 10.5V8a4 4 0 0 1 7.6-1.7"/>
+                  <path d="M9.5 15.6l1.8 1.8 3.4-3.6"/>
+                </svg>
+              </div>
+              <span class="lock-cat" id="unlockedCat">벽걸이 냉난방기</span>
+              <h3>회원 전용 단가표 열람 가능</h3>
+              <p id="unlockedWho">회원 승인됨</p>
+              <p class="unlock-guide">승인된 거래처 회원입니다. 최신 단가표(PDF)는 담당자에게 전화로 요청하시면 확인 후 발송해 드립니다.</p>
+              <div class="state-actions">
+                <a class="state-btn primary" href="tel:010-5254-4496">단가표 요청 010-5254-4496</a>
+                <a class="state-btn outline" href="#events">이벤트 모델 보기</a>
+              </div>
+              <p class="lock-note">거래처 단가표는 승인된 회원에게만 개별 안내됩니다.</p>
             </div>
           </div>
         </div>
@@ -599,25 +744,173 @@
       <span>이앤티명지(주) 회원</span>
     </div>
     <h2 id="authTitle">회원가입</h2>
-    <p class="modal-desc" id="authDesc">네이버 또는 카카오 계정으로 간편하게 가입하세요.</p>
+    <p class="modal-desc" id="authDesc">카카오 계정 또는 이메일로 간편하게 가입하세요.</p>
     <div class="social-list">
-      <button type="button" class="social-btn naver" data-provider="naver"><span class="social-mark" aria-hidden="true">N</span>네이버로 시작하기</button>
-      <button type="button" class="social-btn kakao" data-provider="kakao">
+      <button type="button" class="social-btn kakao" data-oauth="kakao">
         <svg class="social-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#191919" d="M12 3C6.5 3 2 6.6 2 11c0 2.7 1.7 5.1 4.2 6.7-.2 1-.7 2.3-1.4 3.2 1.7-.3 3.5-1.2 4.6-2 .8.2 1.7.3 2.6.3 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
         카카오로 시작하기
       </button>
+      <button type="button" class="social-btn naver" data-naver-notice><span class="social-mark" aria-hidden="true">N</span>네이버로 시작하기</button>
     </div>
-    <p class="modal-notice">실제 OAuth 인증 연동 예정 — 시안 모드</p>
     <p class="modal-feedback" id="authFeedback" role="status" aria-live="polite" hidden></p>
+    <div class="modal-divider"><span>이메일로 간편 가입·로그인</span></div>
+    <form class="auth-form" id="emailAuthForm" novalidate>
+      <div class="auth-field">
+        <label for="authEmail">이메일</label>
+        <input type="email" id="authEmail" name="email" autocomplete="email" inputmode="email" placeholder="example@company.co.kr" required>
+      </div>
+      <div class="auth-field">
+        <label for="authPassword">비밀번호</label>
+        <input type="password" id="authPassword" name="password" autocomplete="new-password" placeholder="6자 이상" minlength="6" required>
+      </div>
+      <div class="auth-extra" id="authJoinFields">
+        <div class="auth-field-row">
+          <div class="auth-field">
+            <label for="authName">성함</label>
+            <input type="text" id="authName" name="name" autocomplete="name" placeholder="홍길동">
+          </div>
+          <div class="auth-field">
+            <label for="authPhone">연락처</label>
+            <input type="tel" id="authPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000">
+          </div>
+        </div>
+        <div class="auth-field">
+          <label for="authCompany">사업장명 (상호)</label>
+          <input type="text" id="authCompany" name="company_name" autocomplete="organization" placeholder="거래처 상호">
+        </div>
+      </div>
+      <button type="submit" class="auth-submit" id="authSubmitBtn">가입하기</button>
+    </form>
+    <p class="modal-notice">입력하신 정보는 거래처 승인 확인 용도로만 사용됩니다.</p>
     <p class="modal-switch"><span id="authSwitchText">이미 회원이신가요?</span> <button type="button" class="link-btn" id="authSwitchBtn">로그인</button></p>
   </div>
 </div>
 
+<!-- ===== 회원관리 모달 (관리자 전용) ===== -->
+<div class="modal-layer" id="adminModal" hidden>
+  <div class="modal-backdrop" data-close-admin></div>
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <button type="button" class="modal-close" data-close-admin aria-label="닫기">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="modal-brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="emgAdmin" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1971C2"/><stop offset="1" stop-color="#0E4B8A"/>
+          </linearGradient>
+        </defs>
+        <rect width="48" height="48" rx="13" fill="url(#emgAdmin)"/>
+        <path d="M11 17.5C17.5 11.5 27 10.5 36 16" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M15 25.5C21 20.8 28.5 20.3 37 24.5" fill="none" stroke="#A9D3FF" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M11 33.5C17.5 28.5 27 27.8 36 32.5" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+      </svg>
+      <span>이앤티명지(주) 관리자</span>
+    </div>
+    <h2 id="adminTitle">회원관리</h2>
+    <p class="modal-desc">가입 회원 목록입니다. 가입 정보를 확인한 뒤 승인 또는 승인 취소를 선택하세요.</p>
+    <div class="admin-toolbar">
+      <span class="admin-summary" id="adminSummary">불러오는 중…</span>
+      <button type="button" class="link-btn" id="adminReload">새로고침</button>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>성함</th>
+            <th>상호</th>
+            <th>연락처</th>
+            <th>이메일</th>
+            <th>가입경로</th>
+            <th>승인 상태</th>
+            <th>가입일</th>
+            <th>관리</th>
+          </tr>
+        </thead>
+        <tbody id="adminListBody"></tbody>
+      </table>
+    </div>
+    <p class="modal-feedback" id="adminFeedback" role="status" aria-live="polite" hidden></p>
+  </div>
+</div>
+
+<div class="site-toast" id="siteToast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function () {
   'use strict';
 
-  // ---------- 회원가입 / 로그인 모달 ----------
+  // ===== Supabase 공개 설정 (공개용 publishable 키만 사용 · 비밀 키는 넣지 않음) =====
+  var SUPABASE_URL = 'https://zvsufyoeslaupprpivgg.supabase.co';
+  var SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_0vSo-QsS5gpYxzRuo5CBvA_UV4OBs3T';
+  var NAVER_NOTICE = '네이버 로그인은 현재 앱 심사/연동 준비 중입니다. 카카오 또는 이메일로 먼저 가입해 주세요.';
+
+  var sb = null;
+  try {
+    if (window.supabase && typeof window.supabase.createClient === 'function') {
+      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      });
+    }
+  } catch (err) {
+    sb = null;
+  }
+
+  // ---------- 공통 도우미 ----------
+  var toastEl = document.getElementById('siteToast');
+  var toastTimer = null;
+
+  function showToast(message, ms) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.hidden = false;
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toastEl.hidden = true; }, ms || 4500);
+  }
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function formatDate(iso) {
+    if (!iso) return '-';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '-';
+    var m = String(d.getMonth() + 1);
+    var day = String(d.getDate());
+    if (m.length < 2) m = '0' + m;
+    if (day.length < 2) day = '0' + day;
+    return d.getFullYear() + '.' + m + '.' + day;
+  }
+
+  function providerLabel(provider) {
+    var v = String(provider || '').toLowerCase();
+    if (v === 'kakao') return '카카오';
+    if (v === 'naver') return '네이버';
+    if (v === 'email' || v === '') return '이메일';
+    return String(provider);
+  }
+
+  function friendlyAuthError(err) {
+    var raw = '';
+    if (err) raw = err.message || err.msg || err.error_description || err.error || '';
+    var low = String(raw).toLowerCase();
+    if (low.indexOf('invalid login credentials') !== -1) return '이메일 또는 비밀번호가 올바르지 않습니다.';
+    if (low.indexOf('email not confirmed') !== -1) return '이메일 확인이 아직 완료되지 않았습니다. 받은편지함의 확인 링크를 먼저 눌러 주세요.';
+    if (low.indexOf('already registered') !== -1 || low.indexOf('already been registered') !== -1) return '이미 가입된 이메일입니다. 로그인해 주세요.';
+    if (low.indexOf('password') !== -1 && (low.indexOf('6') !== -1 || low.indexOf('least') !== -1 || low.indexOf('characters') !== -1)) return '비밀번호는 6자 이상으로 입력해 주세요.';
+    if (low.indexOf('provider') !== -1 && (low.indexOf('not enabled') !== -1 || low.indexOf('unsupported') !== -1)) return '카카오 로그인 설정이 아직 완료되지 않았습니다. 이메일로 먼저 가입해 주세요.';
+    if (low.indexOf('rate limit') !== -1 || low.indexOf('too many') !== -1) return '잠시 후 다시 시도해 주세요.';
+    if (low.indexOf('profiles') !== -1 && (low.indexOf('not find') !== -1 || low.indexOf('schema') !== -1 || low.indexOf('does not exist') !== -1)) return '회원 정보 설정이 아직 완료되지 않았습니다. 관리자에게 문의해 주세요.';
+    if (low.indexOf('failed to fetch') !== -1 || low.indexOf('networkerror') !== -1 || low.indexOf('load failed') !== -1) return '네트워크에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.';
+    if (low.indexOf('jwt') !== -1 || low.indexOf('unauthorized') !== -1 || low.indexOf('row-level security') !== -1) return '권한이 없습니다. 다시 로그인한 뒤 시도해 주세요.';
+    return '요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+  }
+
+  // ---------- DOM 참조 ----------
   var modal = document.getElementById('authModal');
   var dialog = modal.querySelector('.modal');
   var titleEl = document.getElementById('authTitle');
@@ -625,61 +918,548 @@
   var feedback = document.getElementById('authFeedback');
   var switchText = document.getElementById('authSwitchText');
   var switchBtn = document.getElementById('authSwitchBtn');
+  var emailForm = document.getElementById('emailAuthForm');
+  var authEmail = document.getElementById('authEmail');
+  var authPassword = document.getElementById('authPassword');
+  var authName = document.getElementById('authName');
+  var authCompany = document.getElementById('authCompany');
+  var authPhone = document.getElementById('authPhone');
+  var joinFields = document.getElementById('authJoinFields');
+  var submitBtn = document.getElementById('authSubmitBtn');
+
+  var adminModal = document.getElementById('adminModal');
+  var adminDialog = adminModal ? adminModal.querySelector('.modal') : null;
+  var adminListBody = document.getElementById('adminListBody');
+  var adminSummary = document.getElementById('adminSummary');
+  var adminFeedback = document.getElementById('adminFeedback');
+  var adminReload = document.getElementById('adminReload');
+
+  var headerGuest = document.getElementById('headerGuest');
+  var headerMember = document.getElementById('headerMember');
+  var authUserName = document.getElementById('authUserName');
+  var btnAdmin = document.getElementById('btnAdmin');
+  var btnLogout = document.getElementById('btnLogout');
+  var pendingLogout = document.getElementById('pendingLogout');
+  var priceMock = document.querySelector('.price-mock');
+  var priceLock = document.querySelector('.price-lock');
+  var pricePending = document.getElementById('pricePending');
+  var priceUnlocked = document.getElementById('priceUnlocked');
+
   var lastTrigger = null;
   var mode = 'join';
+  var formBusy = false;
 
   var COPY = {
-    join: { title: '회원가입', desc: '네이버 또는 카카오 계정으로 간편하게 가입하세요.', switchText: '이미 회원이신가요?', switchBtn: '로그인' },
-    login: { title: '로그인', desc: '네이버 또는 카카오 계정으로 간편하게 로그인하세요.', switchText: '아직 회원이 아니신가요?', switchBtn: '회원가입' }
+    join: {
+      title: '회원가입',
+      desc: '카카오 계정 또는 이메일로 간편하게 가입하세요.',
+      switchText: '이미 회원이신가요?',
+      switchBtn: '로그인',
+      submit: '가입하기'
+    },
+    login: {
+      title: '로그인',
+      desc: '카카오 계정 또는 이메일로 로그인하세요.',
+      switchText: '아직 회원이 아니신가요?',
+      switchBtn: '회원가입',
+      submit: '로그인'
+    }
   };
 
-  function applyMode(next) {
-    mode = next === 'join' ? 'join' : 'login';
-    titleEl.textContent = COPY[mode].title;
-    descEl.textContent = COPY[mode].desc;
-    switchText.textContent = COPY[mode].switchText;
-    switchBtn.textContent = COPY[mode].switchBtn;
-    feedback.hidden = true;
-    feedback.textContent = '';
+  function syncBodyLock() {
+    var open = (modal && !modal.hidden) || (adminModal && !adminModal.hidden);
+    document.body.classList.toggle('modal-open', !!open);
   }
 
-  function openAuth(nextMode, trigger) {
+  function showFeedback(text, isError) {
+    if (!feedback) return;
+    feedback.textContent = text;
+    feedback.hidden = false;
+    feedback.classList.toggle('is-error', !!isError);
+  }
+
+  function clearFeedback() {
+    if (!feedback) return;
+    feedback.hidden = true;
+    feedback.textContent = '';
+    feedback.classList.remove('is-error');
+  }
+
+  function applyMode(next, message, isError) {
+    mode = next === 'join' ? 'join' : 'login';
+    var c = COPY[mode];
+    if (titleEl) titleEl.textContent = c.title;
+    if (descEl) descEl.textContent = c.desc;
+    if (switchText) switchText.textContent = c.switchText;
+    if (switchBtn) switchBtn.textContent = c.switchBtn;
+    if (submitBtn) submitBtn.textContent = c.submit;
+    if (joinFields) joinFields.hidden = mode !== 'join';
+    [authName, authCompany, authPhone].forEach(function (input) {
+      if (input) input.disabled = mode !== 'join';
+    });
+    if (authPassword) authPassword.setAttribute('autocomplete', mode === 'join' ? 'new-password' : 'current-password');
+    clearFeedback();
+    if (message) showFeedback(message, isError);
+  }
+
+  function openAuth(nextMode, trigger, message, isError) {
     lastTrigger = trigger || null;
-    applyMode(nextMode);
+    applyMode(nextMode, message, isError);
+    if (!modal) return;
     modal.hidden = false;
-    document.body.classList.add('modal-open');
-    var first = dialog.querySelector('.social-btn');
-    if (first) window.setTimeout(function () { first.focus(); }, 30);
+    syncBodyLock();
+    window.setTimeout(function () {
+      if (authEmail) authEmail.focus();
+    }, 30);
   }
 
   function closeAuth() {
+    if (!modal || modal.hidden) return;
     modal.hidden = true;
-    document.body.classList.remove('modal-open');
+    syncBodyLock();
     if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
   }
 
+  // ---------- Supabase 인증 상태 ----------
+  var currentSession = null;
+  var currentProfile = null;
+  var sessionSeq = 0;
+  var adminRows = [];
+
+  function isLoggedIn() {
+    return !!(currentSession && currentSession.user);
+  }
+
+  function displayName(profile, session) {
+    if (profile && profile.name) return profile.name;
+    if (session && session.user) {
+      var md = session.user.user_metadata || {};
+      if (md.name) return md.name;
+      if (md.full_name) return md.full_name;
+      if (md.nickname) return md.nickname;
+      if (session.user.email) return session.user.email.split('@')[0];
+    }
+    return '회원';
+  }
+
+  function renderAuthUI() {
+    var loggedIn = isLoggedIn();
+    if (headerGuest) headerGuest.hidden = loggedIn;
+    if (headerMember) headerMember.hidden = !loggedIn;
+
+    if (!loggedIn) {
+      if (priceMock) priceMock.hidden = false;
+      if (priceLock) priceLock.hidden = false;
+      if (pricePending) pricePending.hidden = true;
+      if (priceUnlocked) priceUnlocked.hidden = true;
+      return;
+    }
+
+    var profile = currentProfile || {};
+    var name = displayName(currentProfile, currentSession);
+    var approved = profile.approved === true;
+    var isAdmin = profile.role === 'admin';
+
+    if (authUserName) {
+      authUserName.innerHTML = esc(name) + '님 <span class="auth-state">(' + (approved ? '회원 승인됨' : '승인 대기') + ')</span>';
+      authUserName.setAttribute('title', name + '님 (' + (approved ? '회원 승인됨' : '승인 대기') + ')');
+    }
+    if (btnAdmin) btnAdmin.hidden = !isAdmin;
+
+    if (priceMock) priceMock.hidden = true;
+    if (priceLock) priceLock.hidden = true;
+
+    if (approved) {
+      if (pricePending) pricePending.hidden = true;
+      if (priceUnlocked) priceUnlocked.hidden = false;
+      var who = document.getElementById('unlockedWho');
+      if (who) who.textContent = name + ' 님' + (profile.company_name ? ' · ' + profile.company_name : '') + ' · 회원 승인됨';
+    } else {
+      if (priceUnlocked) priceUnlocked.hidden = true;
+      if (pricePending) pricePending.hidden = false;
+      var pendingWho = document.getElementById('pendingWho');
+      if (pendingWho) pendingWho.textContent = name + ' 님의 가입 정보를 확인한 뒤 관리자가 승인합니다.';
+    }
+  }
+
+  function applySession(session) {
+    var seq = ++sessionSeq;
+    currentSession = session || null;
+    if (!currentSession || !currentSession.user) {
+      currentProfile = null;
+      renderAuthUI();
+      return;
+    }
+    currentProfile = null;
+    renderAuthUI();
+
+    if (!sb) return;
+    var uid = currentSession.user.id;
+    sb.from('profiles')
+      .select('id,email,name,phone,company_name,provider,role,approved,created_at')
+      .eq('id', uid)
+      .maybeSingle()
+      .then(function (res) {
+        if (seq !== sessionSeq) return;
+        if (res.error) {
+          showToast(friendlyAuthError(res.error), 5200);
+          return;
+        }
+        if (!res.data) {
+          showToast('회원 정보를 불러오지 못했습니다. 관리자에게 문의해 주세요.', 5200);
+          return;
+        }
+        currentProfile = res.data;
+        renderAuthUI();
+      })
+      .catch(function (err) {
+        if (seq !== sessionSeq) return;
+        showToast(friendlyAuthError(err), 5200);
+      });
+  }
+
+  function initAuth() {
+    renderAuthUI();
+    if (!sb) return;
+    sb.auth.onAuthStateChange(function (_event, session) {
+      window.setTimeout(function () { applySession(session); }, 0);
+    });
+    sb.auth.getSession().then(function (res) {
+      var session = res && res.data ? res.data.session : null;
+      applySession(session);
+    }).catch(function () {
+      applySession(null);
+    });
+  }
+
+  function doLogout() {
+    if (!sb) return;
+    if (btnLogout) btnLogout.disabled = true;
+    if (pendingLogout) pendingLogout.disabled = true;
+    sb.auth.signOut().then(function (res) {
+      if (res && res.error) showToast('로그아웃 중 문제가 발생했습니다.');
+      else showToast('로그아웃되었습니다.');
+      currentSession = null;
+      currentProfile = null;
+      renderAuthUI();
+    }).catch(function () {
+      currentSession = null;
+      currentProfile = null;
+      renderAuthUI();
+    }).then(function () {
+      if (btnLogout) btnLogout.disabled = false;
+      if (pendingLogout) pendingLogout.disabled = false;
+    });
+  }
+
+  // ---------- 카카오 OAuth / 네이버 안내 ----------
+  function startKakao(btn) {
+    if (!sb) {
+      var offlineMsg = '인증 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.';
+      if (modal && !modal.hidden) showFeedback(offlineMsg, true);
+      else showToast(offlineMsg, 5200);
+      return;
+    }
+    if (btn) btn.disabled = true;
+    var redirectTo = window.location.origin + '/';
+
+    function kakaoFail(err) {
+      if (btn) btn.disabled = false;
+      var msg = friendlyAuthError(err);
+      if (modal && !modal.hidden) showFeedback(msg, true);
+      else showToast(msg, 5200);
+    }
+
+    // Supabase 에 카카오 provider 가 아직 등록되지 않았을 때 브라우저가 에러 JSON 페이지로
+    // 이동해 버리지 않도록, 먼저 provider 사용 가능 여부를 확인합니다.
+    var probeUrl = SUPABASE_URL + '/auth/v1/authorize?provider=kakao&skip_http_redirect=true&redirect_to=' + encodeURIComponent(redirectTo);
+    fetch(probeUrl, { headers: { apikey: SUPABASE_PUBLISHABLE_KEY }, cache: 'no-store' })
+      .then(function (res) {
+        if (res.ok) return null;
+        return res.json().catch(function () { return null; }).then(function (body) {
+          throw { message: (body && (body.msg || body.error_description || body.message)) || ('HTTP ' + res.status) };
+        });
+      })
+      .then(function () {
+        return sb.auth.signInWithOAuth({
+          provider: 'kakao',
+          options: { redirectTo: redirectTo }
+        });
+      })
+      .then(function (res) {
+        if (res && res.error) {
+          kakaoFail(res.error);
+          return;
+        }
+        if (btn) btn.disabled = false; // 성공 시 브라우저가 카카오 로그인 페이지로 이동합니다.
+      })
+      .catch(function (err) {
+        kakaoFail(err);
+      });
+  }
+
+  function onNaverNotice(btn) {
+    if (modal && !modal.hidden) {
+      showFeedback(NAVER_NOTICE, false);
+      return;
+    }
+    openAuth('join', btn, NAVER_NOTICE, false);
+  }
+
+  // ---------- 관리자 회원관리 ----------
+  function showAdminFeedback(text, isError) {
+    if (!adminFeedback) return;
+    adminFeedback.textContent = text;
+    adminFeedback.hidden = false;
+    adminFeedback.classList.toggle('is-error', !!isError);
+  }
+
+  function openAdminModal() {
+    if (!sb) { showToast('인증 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.'); return; }
+    if (!currentProfile || currentProfile.role !== 'admin') {
+      showToast('관리자만 이용할 수 있습니다.');
+      return;
+    }
+    if (!adminModal) return;
+    if (adminFeedback) { adminFeedback.hidden = true; adminFeedback.textContent = ''; }
+    adminModal.hidden = false;
+    syncBodyLock();
+    loadAdminList();
+  }
+
+  function closeAdminModal() {
+    if (!adminModal || adminModal.hidden) return;
+    adminModal.hidden = true;
+    syncBodyLock();
+  }
+
+  function loadAdminList() {
+    if (!sb || !adminListBody) return;
+    if (adminSummary) adminSummary.textContent = '불러오는 중…';
+    sb.from('profiles')
+      .select('id,email,name,phone,company_name,provider,role,approved,created_at')
+      .order('created_at', { ascending: false })
+      .then(function (res) {
+        if (res.error) {
+          adminRows = [];
+          if (adminSummary) adminSummary.textContent = '전체 0명';
+          showAdminFeedback(friendlyAuthError(res.error), true);
+          renderAdminList();
+          return;
+        }
+        adminRows = res.data || [];
+        renderAdminList();
+      }).catch(function (err) {
+        adminRows = [];
+        if (adminSummary) adminSummary.textContent = '전체 0명';
+        showAdminFeedback(friendlyAuthError(err), true);
+        renderAdminList();
+      });
+  }
+
+  function renderAdminList() {
+    if (!adminListBody) return;
+    var rows = adminRows || [];
+    var pending = 0;
+    rows.forEach(function (r) { if (r.approved !== true) pending += 1; });
+    if (adminSummary) adminSummary.textContent = '전체 ' + rows.length + '명 · 승인 대기 ' + pending + '명';
+    if (!rows.length) {
+      adminListBody.innerHTML = '<tr><td colspan="8" class="admin-empty">등록된 회원이 없습니다.</td></tr>';
+      return;
+    }
+    var html = '';
+    rows.forEach(function (r) {
+      var approved = r.approved === true;
+      var isAdminRow = r.role === 'admin';
+      var badgeCls = approved ? 'approved' : 'pending';
+      var badgeText = (approved ? '승인됨' : '승인 대기') + (isAdminRow ? ' · 관리자' : '');
+      var btnCls = approved ? 'admin-toggle' : 'admin-toggle approve';
+      var btnText = approved ? '승인 취소' : '승인';
+      html += '<tr>' +
+        '<td>' + esc(r.name || '-') + '</td>' +
+        '<td>' + esc(r.company_name || '-') + '</td>' +
+        '<td>' + esc(r.phone || '-') + '</td>' +
+        '<td>' + esc(r.email || '-') + '</td>' +
+        '<td>' + esc(providerLabel(r.provider)) + '</td>' +
+        '<td><span class="admin-badge ' + badgeCls + '">' + badgeText + '</span></td>' +
+        '<td>' + esc(formatDate(r.created_at)) + '</td>' +
+        '<td><button type="button" class="' + btnCls + '" data-toggle-id="' + esc(r.id) + '" data-next="' + (approved ? 'false' : 'true') + '">' + btnText + '</button></td>' +
+        '</tr>';
+    });
+    adminListBody.innerHTML = html;
+  }
+
+  function toggleApproval(id, nextApproved, btn) {
+    if (!sb || !id) return;
+    if (btn) btn.disabled = true;
+    sb.from('profiles')
+      .update({ approved: nextApproved })
+      .eq('id', id)
+      .select('id, approved')
+      .then(function (res) {
+        if (res.error) {
+          if (btn) btn.disabled = false;
+          showAdminFeedback(friendlyAuthError(res.error), true);
+          return;
+        }
+        if (!res.data || !res.data.length) {
+          if (btn) btn.disabled = false;
+          showAdminFeedback('변경 권한이 없거나 회원을 찾을 수 없습니다.', true);
+          return;
+        }
+        showAdminFeedback((nextApproved ? '승인' : '승인 취소') + ' 처리했습니다.', false);
+        if (currentSession && currentSession.user && currentSession.user.id === id && currentProfile) {
+          currentProfile.approved = nextApproved;
+          renderAuthUI();
+        }
+        loadAdminList();
+      }).catch(function (err) {
+        if (btn) btn.disabled = false;
+        showAdminFeedback(friendlyAuthError(err), true);
+      });
+  }
+
+  // ---------- 이벤트 바인딩 ----------
   document.addEventListener('click', function (e) {
     if (!(e.target instanceof Element)) return;
+
+    var closeBtn = e.target.closest('[data-close]');
+    if (closeBtn && modal && !modal.hidden) { closeAuth(); return; }
+
+    var closeAdmin = e.target.closest('[data-close-admin]');
+    if (closeAdmin && adminModal && !adminModal.hidden) { closeAdminModal(); return; }
+
+    var oauthBtn = e.target.closest('[data-oauth="kakao"]');
+    if (oauthBtn) { startKakao(oauthBtn); return; }
+
+    var naverBtn = e.target.closest('[data-naver-notice]');
+    if (naverBtn) { onNaverNotice(naverBtn); return; }
+
+    var toggleBtn = e.target.closest('[data-toggle-id]');
+    if (toggleBtn) {
+      toggleApproval(toggleBtn.getAttribute('data-toggle-id'), toggleBtn.getAttribute('data-next') === 'true', toggleBtn);
+      return;
+    }
+
     var opener = e.target.closest('[data-auth]');
-    if (opener) { openAuth(opener.getAttribute('data-auth'), opener); return; }
-    if (!modal.hidden && e.target.closest('[data-close]')) closeAuth();
+    if (opener) {
+      if (isLoggedIn()) {
+        var p = currentProfile;
+        if (p && p.approved === true) showToast('회원 승인됨 — 단가표 섹션에서 안내를 확인해 주세요.');
+        else showToast('가입 완료! 관리자 승인 후 단가표를 보실 수 있습니다.');
+        var priceSection = document.getElementById('pricelist');
+        if (priceSection && typeof priceSection.scrollIntoView === 'function') priceSection.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      openAuth(opener.getAttribute('data-auth'), opener);
+      return;
+    }
   });
 
-  switchBtn.addEventListener('click', function () { applyMode(mode === 'join' ? 'login' : 'join'); });
-
-  modal.querySelectorAll('.social-btn[data-provider]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var name = btn.getAttribute('data-provider') === 'naver' ? '네이버' : '카카오';
-      feedback.textContent = name + ' 로그인은 시안 모드입니다. 실제 OAuth 인증은 정식 오픈 시 연동됩니다.';
-      feedback.hidden = false;
+  if (switchBtn) {
+    switchBtn.addEventListener('click', function () {
+      applyMode(mode === 'join' ? 'login' : 'join');
     });
-  });
+  }
+
+  if (emailForm) {
+    emailForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (formBusy) return;
+      if (!sb) {
+        showFeedback('인증 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.', true);
+        return;
+      }
+      var email = authEmail ? authEmail.value.trim() : '';
+      var password = authPassword ? authPassword.value : '';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showFeedback('이메일 주소를 정확히 입력해 주세요.', true);
+        if (authEmail) authEmail.focus();
+        return;
+      }
+      if (password.length < 6) {
+        showFeedback('비밀번호는 6자 이상 입력해 주세요.', true);
+        if (authPassword) authPassword.focus();
+        return;
+      }
+      var name = authName ? authName.value.trim() : '';
+      if (mode === 'join' && !name) {
+        showFeedback('성함을 입력해 주세요.', true);
+        if (authName) authName.focus();
+        return;
+      }
+
+      formBusy = true;
+      if (submitBtn) submitBtn.disabled = true;
+
+      var request;
+      if (mode === 'join') {
+        request = sb.auth.signUp({
+          email: email,
+          password: password,
+          options: {
+            data: {
+              name: name,
+              company_name: authCompany ? authCompany.value.trim() : '',
+              phone: authPhone ? authPhone.value.trim() : ''
+            },
+            emailRedirectTo: window.location.origin + '/'
+          }
+        });
+      } else {
+        request = sb.auth.signInWithPassword({ email: email, password: password });
+      }
+
+      request.then(function (res) {
+        formBusy = false;
+        if (submitBtn) submitBtn.disabled = false;
+        if (res && res.error) {
+          showFeedback(friendlyAuthError(res.error), true);
+          return;
+        }
+        if (mode === 'join') {
+          if (res && res.data && res.data.session) {
+            closeAuth();
+            applySession(res.data.session);
+            showToast('가입 완료! 관리자 승인 후 단가표를 보실 수 있습니다.');
+          } else {
+            showFeedback('가입 신청이 완료되었습니다. 이메일로 보낸 확인 링크를 클릭한 뒤 로그인해 주세요. 관리자 승인 후 단가표를 보실 수 있습니다.', false);
+          }
+        } else {
+          if (res && res.data && res.data.session) {
+            closeAuth();
+            applySession(res.data.session);
+            showToast('로그인되었습니다.');
+          } else {
+            showFeedback('로그인 정보를 확인하지 못했습니다. 다시 시도해 주세요.', true);
+          }
+        }
+      }).catch(function (err) {
+        formBusy = false;
+        if (submitBtn) submitBtn.disabled = false;
+        showFeedback(friendlyAuthError(err), true);
+      });
+    });
+  }
+
+  if (btnAdmin) btnAdmin.addEventListener('click', openAdminModal);
+  if (btnLogout) btnLogout.addEventListener('click', doLogout);
+  if (pendingLogout) pendingLogout.addEventListener('click', doLogout);
+  if (adminReload) adminReload.addEventListener('click', loadAdminList);
 
   document.addEventListener('keydown', function (e) {
-    if (modal.hidden) return;
-    if (e.key === 'Escape') { closeAuth(); return; }
+    var activeDialog = null;
+    if (modal && !modal.hidden) activeDialog = dialog;
+    else if (adminModal && !adminModal.hidden) activeDialog = adminDialog;
+    if (!activeDialog) return;
+
+    if (e.key === 'Escape') {
+      if (modal && !modal.hidden) closeAuth();
+      else closeAdminModal();
+      return;
+    }
     if (e.key === 'Tab') {
-      var items = Array.prototype.slice.call(dialog.querySelectorAll('button, a[href], input, [tabindex]:not([tabindex="-1"])')).filter(function (el) { return !el.disabled && el.offsetParent !== null; });
+      var items = Array.prototype.slice.call(activeDialog.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter(function (el) { return !el.disabled && el.offsetParent !== null; });
       if (!items.length) return;
       var first = items[0], last = items[items.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -691,6 +1471,8 @@
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.price-tab'));
   var panel = document.getElementById('pricePanel');
   var mockCat = document.getElementById('mockCat');
+  var pendingCat = document.getElementById('pendingCat');
+  var unlockedCat = document.getElementById('unlockedCat');
 
   function selectTab(tab) {
     tabs.forEach(function (t) {
@@ -698,8 +1480,11 @@
       t.setAttribute('aria-selected', on ? 'true' : 'false');
       t.tabIndex = on ? 0 : -1;
     });
-    panel.setAttribute('aria-labelledby', tab.id);
-    if (mockCat) mockCat.textContent = tab.getAttribute('data-cat');
+    if (panel) panel.setAttribute('aria-labelledby', tab.id);
+    var cat = tab.getAttribute('data-cat');
+    if (mockCat) mockCat.textContent = cat;
+    if (pendingCat) pendingCat.textContent = cat;
+    if (unlockedCat) unlockedCat.textContent = cat;
   }
 
   tabs.forEach(function (tab, i) {
@@ -713,6 +1498,9 @@
       if (next) { e.preventDefault(); selectTab(next); next.focus(); }
     });
   });
+
+  // ---------- 시작 ----------
+  initAuth();
 })();
 </script>
 </body>
