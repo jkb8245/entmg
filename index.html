@@ -443,7 +443,7 @@
     <div class="header-actions">
       <div class="header-guest" id="headerGuest">
         <button type="button" class="btn-auth btn-kakao" data-oauth="kakao">카카오 로그인</button>
-        <button type="button" class="btn-auth btn-naver" data-naver-notice>네이버 로그인</button>
+        <button type="button" class="btn-auth btn-naver" data-oauth="naver">네이버 로그인</button>
         <button type="button" class="btn-auth btn-join" data-auth="join">이메일 가입·로그인</button>
       </div>
       <div class="header-member" id="headerMember" hidden>
@@ -559,7 +559,7 @@
               <h3>회원 전용 단가표</h3>
               <p>거래처 승인 회원 로그인 후 최신 단가표 확인이 가능합니다.</p>
               <div class="lock-buttons">
-                <button type="button" class="social-btn naver" data-naver-notice><span class="social-mark" aria-hidden="true">N</span>네이버로 로그인</button>
+                <button type="button" class="social-btn naver" data-oauth="naver"><span class="social-mark" aria-hidden="true">N</span>네이버로 로그인</button>
                 <button type="button" class="social-btn kakao" data-oauth="kakao">
                   <svg class="social-icon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="#191919" d="M12 3C6.5 3 2 6.6 2 11c0 2.7 1.7 5.1 4.2 6.7-.2 1-.7 2.3-1.4 3.2 1.7-.3 3.5-1.2 4.6-2 .8.2 1.7.3 2.6.3 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
                   카카오로 로그인
@@ -785,7 +785,7 @@
         <svg class="social-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#191919" d="M12 3C6.5 3 2 6.6 2 11c0 2.7 1.7 5.1 4.2 6.7-.2 1-.7 2.3-1.4 3.2 1.7-.3 3.5-1.2 4.6-2 .8.2 1.7.3 2.6.3 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
         카카오로 시작하기
       </button>
-      <button type="button" class="social-btn naver" data-naver-notice><span class="social-mark" aria-hidden="true">N</span>네이버로 시작하기</button>
+      <button type="button" class="social-btn naver" data-oauth="naver"><span class="social-mark" aria-hidden="true">N</span>네이버로 시작하기</button>
     </div>
     <p class="modal-feedback" id="authFeedback" role="status" aria-live="polite" hidden></p>
     <div class="modal-divider"><span>이메일로 간편 가입·로그인</span></div>
@@ -917,7 +917,18 @@
   // ===== Supabase 공개 설정 (공개용 publishable 키만 사용 · 비밀 키는 넣지 않음) =====
   var SUPABASE_URL = 'https://zvsufyoeslaupprpivgg.supabase.co';
   var SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_0vSo-QsS5gpYxzRuo5CBvA_UV4OBs3T';
-  var NAVER_NOTICE = '네이버 로그인은 현재 앱 심사/연동 준비 중입니다. 카카오 또는 이메일로 먼저 가입해 주세요.';
+  var NAVER_AUTH_URL = SUPABASE_URL + '/functions/v1/smart-task';
+  var NAVER_ERROR_MESSAGES = {
+    access_denied: '네이버 로그인이 취소되었습니다.',
+    state: '로그인 요청이 만료되었거나 올바르지 않습니다. 다시 시도해 주세요.',
+    config: '네이버 로그인 설정이 아직 완료되지 않았습니다. 관리자에게 문의해 주세요.',
+    token: '네이버 로그인 확인에 실패했습니다. 잠시 후 다시 시도해 주세요.',
+    userinfo: '네이버 계정 정보를 가져오지 못했습니다. 다시 시도해 주세요.',
+    user: '회원 정보를 준비하지 못했습니다. 잠시 후 다시 시도해 주세요.',
+    profile: '회원 정보를 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.',
+    link: '로그인 연결을 만들지 못했습니다. 잠시 후 다시 시도해 주세요.',
+    server: '네이버 로그인 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.'
+  };
 
   var sb = null;
   try {
@@ -1033,14 +1044,14 @@
   var COPY = {
     join: {
       title: '회원가입',
-      desc: '카카오 계정 또는 이메일로 간편하게 가입하세요.',
+      desc: '카카오·네이버 계정 또는 이메일로 간편하게 가입하세요.',
       switchText: '이미 회원이신가요?',
       switchBtn: '로그인',
       submit: '가입하기'
     },
     login: {
       title: '로그인',
-      desc: '카카오 계정 또는 이메일로 로그인하세요.',
+      desc: '카카오·네이버 계정 또는 이메일로 로그인하세요.',
       switchText: '아직 회원이 아니신가요?',
       switchBtn: '회원가입',
       submit: '로그인'
@@ -1251,7 +1262,7 @@
     });
   }
 
-  // ---------- 카카오 OAuth / 네이버 안내 ----------
+  // ---------- 카카오·네이버 OAuth ----------
   function startKakao(btn) {
     if (!sb) {
       var offlineMsg = '인증 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.';
@@ -1285,12 +1296,27 @@
       });
   }
 
-  function onNaverNotice(btn) {
-    if (modal && !modal.hidden) {
-      showFeedback(NAVER_NOTICE, false);
-      return;
+  function startNaver() {
+    window.location.href = NAVER_AUTH_URL + '?action=login';
+  }
+
+  // ---------- 네이버 로그인 오류 안내 (?auth_error=...) ----------
+  function consumeAuthError() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var code = params.get('auth_error');
+      if (!code) return;
+      params.delete('auth_error');
+      var qs = params.toString();
+      var clean = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
+      if (window.history && typeof window.history.replaceState === 'function') {
+        window.history.replaceState(null, '', clean);
+      }
+      var message = NAVER_ERROR_MESSAGES[code] || NAVER_ERROR_MESSAGES.server;
+      showToast(message, 6000);
+    } catch (err) {
+      // 주소 해석에 실패하면 조용히 넘어갑니다.
     }
-    openAuth('join', btn, NAVER_NOTICE, false);
   }
 
   // ---------- 관리자 회원관리 ----------
@@ -1490,8 +1516,8 @@
     var oauthBtn = e.target.closest('[data-oauth="kakao"]');
     if (oauthBtn) { startKakao(oauthBtn); return; }
 
-    var naverBtn = e.target.closest('[data-naver-notice]');
-    if (naverBtn) { onNaverNotice(naverBtn); return; }
+    var naverBtn = e.target.closest('[data-oauth="naver"]');
+    if (naverBtn) { startNaver(); return; }
 
     var toggleBtn = e.target.closest('[data-toggle-id]');
     if (toggleBtn) {
@@ -1662,6 +1688,7 @@
 
   // ---------- 시작 ----------
   initAuth();
+  consumeAuthError();
 })();
 </script>
 </body>
