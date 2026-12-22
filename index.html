@@ -1170,22 +1170,10 @@
       else showToast(msg, 5200);
     }
 
-    // Supabase 에 카카오 provider 가 아직 등록되지 않았을 때 브라우저가 에러 JSON 페이지로
-    // 이동해 버리지 않도록, 먼저 provider 사용 가능 여부를 확인합니다.
-    var probeUrl = SUPABASE_URL + '/auth/v1/authorize?provider=kakao&skip_http_redirect=true&redirect_to=' + encodeURIComponent(redirectTo);
-    fetch(probeUrl, { headers: { apikey: SUPABASE_PUBLISHABLE_KEY }, cache: 'no-store' })
-      .then(function (res) {
-        if (res.ok) return null;
-        return res.json().catch(function () { return null; }).then(function (body) {
-          throw { message: (body && (body.msg || body.error_description || body.message)) || ('HTTP ' + res.status) };
-        });
-      })
-      .then(function () {
-        return sb.auth.signInWithOAuth({
-          provider: 'kakao',
-          options: { redirectTo: redirectTo }
-        });
-      })
+    sb.auth.signInWithOAuth({
+      provider: 'kakao',
+      options: { redirectTo: redirectTo }
+    })
       .then(function (res) {
         if (res && res.error) {
           kakaoFail(res.error);
