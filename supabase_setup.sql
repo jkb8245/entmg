@@ -55,7 +55,7 @@ begin
       'email'
     ),
     'member',
-    false
+    true
   )
   on conflict (id) do nothing;
   return new;
