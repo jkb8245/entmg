@@ -443,11 +443,11 @@
   .auth-user{display:inline-block;max-width:200px;min-height:44px;line-height:44px;padding:0 4px;font-size:14.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
   .auth-user .auth-state{color:var(--blue-700)}
   .auth-user.auth-pending{color:var(--blue-700)}
-  /* 가입 후 회원 영역 슬림화: 사용자명·로그아웃·회원관리 버튼을 약 1/3 축소 */
-  .header-member{gap:6px}
-  .header-member .auth-user{min-height:30px;line-height:30px;font-size:13px;padding:0 2px}
-  .header-member .btn-auth{min-height:30px;padding:4px 12px;font-size:12.5px;line-height:1.25;border-radius:999px}
-  .main-nav .nav-work{min-height:30px;padding:4px 11px;font-size:12.5px;line-height:1.25;border-radius:999px;border:1px solid #C7D8EA;background:#fff;color:var(--blue-900)}
+  /* 가입 후 회원 영역 초슬림화: v10(로그아웃 44px) 대비 약 70% 작게 — 높이 24px 얇은 필 버튼 */
+  .header-member{gap:4px}
+  .header-member .auth-user{min-height:24px;line-height:1.1;font-size:11.5px;padding:0 2px}
+  .header-member .btn-auth{flex:0 0 auto;width:auto;min-height:22px;height:24px;padding:2px 7px;font-size:11px;line-height:1;border-radius:999px}
+  .main-nav .nav-work{flex:0 0 auto;width:auto;min-height:22px;height:24px;padding:2px 7px;font-size:11px;line-height:1;border-radius:999px;border:1px solid #C7D8EA;background:#fff;color:var(--blue-900)}
   .main-nav .nav-work:hover{background:var(--blue-050);border-color:#A9C4DF;color:var(--blue-900)}
 
   @media (max-width:1280px) and (min-width:1101px){
@@ -468,9 +468,9 @@
     .header-actions{flex:1 0 100%;margin-left:0;margin-top:8px}
     .header-guest,.header-member{width:100%;gap:6px}
     .header-guest .btn-auth{flex:1 1 0;min-width:0;padding:0 8px;font-size:14px}
-    .header-member{justify-content:flex-end;flex-wrap:nowrap;gap:5px}
-    .header-member .auth-user{flex:0 1 auto;min-width:0;max-width:100%;text-align:right;min-height:26px;line-height:26px;font-size:12px;padding:0 2px}
-    .header-member .btn-auth{flex:0 0 auto;min-height:28px;padding:4px 10px;font-size:12px;border-radius:999px}
+    .header-member{justify-content:flex-end;flex-wrap:nowrap;gap:4px}
+    .header-member .auth-user{flex:0 1 auto;min-width:0;max-width:100%;text-align:right;min-height:24px;line-height:1.1;font-size:11.5px;padding:0 2px}
+    .header-member .btn-auth{flex:0 0 auto;width:auto;min-height:22px;height:24px;padding:2px 7px;font-size:11px;line-height:1;border-radius:999px}
   }
   @media (max-width:600px){
     .header-guest .btn-auth{font-size:12.5px;padding:0 5px}
