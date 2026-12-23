@@ -502,38 +502,44 @@
   .work-card-go{flex:0 0 auto;font-size:14px;font-weight:800;color:var(--blue-600);white-space:nowrap}
   .work-note{margin:14px 0 0;font-size:12.5px;color:#6B7280;text-align:center}
 
-  /* ---------- 회원 전용 도매 단가표 모달 (화이트 · 연회색 #F4F6F9 · 단일 네이비 #1E3A5F) ---------- */
+  /* ---------- 회원 전용 도매 단가표 모달 (화이트 · 연회색 #EDF2F7 · 진한 로열 네이비 #0F2D54) ---------- */
   .price-modal{max-width:1160px;background:#fff;border-radius:22px;padding:28px 26px 22px}
   .price-modal h2{margin:0 0 6px;font-size:24px;font-weight:800;letter-spacing:-.02em;color:#111827}
-  .price-toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 12px;border-bottom:1px solid #E5E9F0}
+  .price-toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 12px;border-bottom:1px solid #CBD5E1}
   .price-filter{display:flex;flex-wrap:wrap;gap:4px}
-  .price-filter-btn{min-height:42px;padding:0 14px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:#64748B;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;transition:color .15s ease,border-color .15s ease}
-  .price-filter-btn:hover{color:#1E3A5F}
-  .price-filter-btn[aria-pressed="true"]{color:#1E3A5F;border-bottom-color:#1E3A5F}
+  .price-filter-btn{min-height:42px;padding:0 14px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:#475569;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;transition:color .15s ease,border-color .15s ease,background .15s ease}
+  .price-filter-btn:hover{color:#0F2D54}
+  .price-filter-btn[aria-pressed="true"]{background:#0F2D54;color:#fff;border-bottom-color:#0F2D54;font-weight:800;border-radius:8px 8px 0 0}
+  .price-filter-btn:focus-visible{outline:2px solid #0F2D54;outline-offset:-2px}
   .price-search{flex:1 1 240px;min-width:180px;max-width:320px;padding-bottom:6px}
-  .price-search input{width:100%;min-height:40px;padding:0 12px;border:1px solid #DCE2EA;border-radius:10px;background:#fff;font:inherit;font-size:14px;color:#111827}
-  .price-search input::placeholder{color:#94A3B8}
-  .price-search input:focus{outline:none;border-color:#1E3A5F;box-shadow:0 0 0 3px rgba(30,58,95,.14)}
-  .price-result-meta{margin:0 0 8px;font-size:13px;font-weight:600;color:#64748B}
-  .price-table-wrap{overflow:auto;border:1px solid #E5E9F0;border-radius:12px;max-height:56vh;-webkit-overflow-scrolling:touch;background:#fff}
+  .price-search input{width:100%;min-height:40px;padding:0 12px;border:1px solid #CBD5E1;border-radius:10px;background:#fff;font:inherit;font-size:14px;color:#0F172A}
+  .price-search input::placeholder{color:#64748B}
+  .price-search input:focus{outline:none;border-color:#0F2D54;box-shadow:0 0 0 3px rgba(15,45,84,.18)}
+  .price-result-meta{margin:0 0 8px;font-size:13px;font-weight:700;color:#334155}
+  .price-table-wrap{overflow:auto;border:1px solid #CBD5E1;border-radius:12px;max-height:56vh;-webkit-overflow-scrolling:touch;background:#fff}
   .price-table{width:100%;border-collapse:collapse;min-width:1060px;font-size:13px;font-variant-numeric:tabular-nums}
-  .price-table thead th{position:sticky;top:0;z-index:2;background:#1E3A5F;color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.01em;text-align:right;padding:11px 12px;white-space:nowrap}
+  .price-table thead th{position:sticky;top:0;z-index:2;background:#0F2D54;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.01em;text-align:right;padding:11px 12px;white-space:nowrap}
   .price-table thead th.pl-left{text-align:left}
-  .price-table tbody td{padding:11px 12px;border-top:1px solid #EEF1F5;vertical-align:middle;color:#1F2937;white-space:nowrap;text-align:right;background:#fff}
+  .price-table tbody td{padding:11px 12px;border-top:1px solid #E2E8F0;vertical-align:middle;color:#1E293B;white-space:nowrap;text-align:right;background:#fff}
   .price-table tbody tr:first-child td{border-top:0}
-  .price-table tbody tr:hover td{background:#F4F6F9}
+  .price-table tbody tr:hover td{background:#F1F5F9}
   .price-table td.pl-left{text-align:left}
   .price-table td.pl-model{white-space:normal;min-width:210px}
-  .price-table td.pl-model strong{display:block;font-size:13.5px;font-weight:700;color:#0F172A;line-height:1.4;letter-spacing:-.01em}
-  .price-sub{display:block;margin-top:2px;font-size:11.5px;font-weight:500;color:#7A8798;line-height:1.45}
-  .price-sub.price-note{color:#7A8798}
-  .price-cat{display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 8px;border-radius:6px;background:#F4F6F9;color:#475569;font-size:11.5px;font-weight:700}
-  .price-table .pl-main{font-weight:800;color:#1E3A5F}
-  .price-table .pl-null{color:#C2CBD6}
-  .price-grade{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;border:1px solid #EFD9B4;background:#FDF7EC;color:#9A6414;font-size:12px;font-weight:700}
-  .price-grade.plain{display:inline;height:auto;padding:0;border:0;background:transparent;color:#475569;font-size:13px;font-weight:600}
-  .price-state-msg{padding:30px 12px;text-align:center;color:#64748B;font-size:14.5px;line-height:1.6;border:1px dashed #D5DDE8;border-radius:12px;background:#F8FAFC}
-  .price-modal-note{margin:12px 0 0;font-size:12.5px;color:#64748B;line-height:1.6}
+  .price-table td.pl-model strong{display:block;font-size:13.5px;font-weight:800;color:#0F172A;line-height:1.4;letter-spacing:-.01em}
+  .price-sub{display:block;margin-top:2px;font-size:11.5px;font-weight:600;color:#64748B;line-height:1.45}
+  .price-sub.price-note{color:#64748B}
+  .price-cat{display:inline-flex;align-items:center;justify-content:center;height:23px;padding:0 9px;border-radius:999px;border:0;background:#475569;color:#FFFFFF;font-size:11.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+  .price-cat.cat-stand{background:#1D4ED8}
+  .price-cat.cat-wall{background:#0F766E}
+  .price-cat.cat-ceil{background:#6D28D9}
+  .price-cat.cat-opt{background:#475569}
+  .price-table .pl-main{font-weight:800;color:#0F2D54}
+  .price-table .pl-amt{font-weight:700;color:#1E293B}
+  .price-table .pl-null{color:#94A3B8}
+  .price-grade{display:inline-flex;align-items:center;height:23px;padding:0 9px;border-radius:999px;border:0;background:#EA580C;color:#FFFFFF;font-size:11.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 1px 3px rgba(234,88,12,.35)}
+  .price-grade.plain{display:inline;height:auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#334155;font-size:13px;font-weight:700}
+  .price-state-msg{padding:30px 12px;text-align:center;color:#475569;font-size:14.5px;line-height:1.6;border:1px dashed #94A3B8;border-radius:12px;background:#F8FAFC}
+  .price-modal-note{margin:12px 0 0;font-size:12.5px;color:#475569;line-height:1.6}
 
   /* ---------- 2027년 모델명 변경 공지 모달 ---------- */
   .n27-modal{max-width:1060px;background:#fff}
@@ -624,27 +630,34 @@
     .work-gate{padding:24px 4px 16px}
     .work-gate-text{font-size:15.5px}
   }
-  @media (max-width:760px){
+  @media (max-width:768px){
     .price-modal{padding:24px 16px calc(18px + env(safe-area-inset-bottom))}
     .price-toolbar{gap:8px}
-    .price-filter{gap:0;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+    .price-filter{gap:4px;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
     .price-filter::-webkit-scrollbar{display:none}
-    .price-filter-btn{padding:0 11px;font-size:13.5px}
+    .price-filter-btn{padding:0 12px;font-size:13.5px}
+    .price-filter-btn[aria-pressed="true"]{border-radius:8px}
     .price-search{flex:1 1 100%;max-width:none;padding-bottom:0}
-    .price-table-wrap{max-height:58vh;border:0;border-radius:0;overflow-y:auto;overflow-x:hidden}
+    .price-table-wrap{max-height:58vh;border:0;border-radius:14px;overflow-y:auto;overflow-x:hidden;background:#F1F5F9;padding:10px}
     .price-table{display:block;min-width:0;width:100%}
     .price-table thead{display:none}
-    .price-table tbody{display:grid;gap:10px}
-    .price-table tbody tr{display:block;border:1px solid #E5E9F0;border-radius:12px;padding:4px 12px;background:#fff}
+    .price-table tbody{display:grid;gap:12px}
+    .price-table tbody tr{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;border:1.5px solid #CBD5E1;border-radius:14px;padding:10px 14px;background:#FFFFFF;box-shadow:0 1px 2px rgba(15,23,42,.08)}
     .price-table tbody tr:hover td{background:transparent}
-    .price-table tbody td{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #F0F3F7;text-align:right;white-space:normal;font-size:13px}
+    .price-table tbody td{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex:1 1 100%;order:4;padding:10px 0;border-top:1px solid #E2E8F0;text-align:right;white-space:normal;font-size:14px;line-height:1.45;color:#0F172A}
     .price-table tbody tr td:first-child{border-top:0}
-    .price-table tbody td::before{content:attr(data-label);flex:0 0 auto;color:#7A8798;font-size:12px;font-weight:600;text-align:left;padding-right:8px}
-    .price-table tbody td.pl-cat{display:inline-flex;border-top:0;padding:6px 0 2px;justify-content:flex-start;width:auto}
+    .price-table tbody td::before{content:attr(data-label);flex:0 0 auto;color:#475569;font-size:12.5px;font-weight:600;text-align:left;padding-right:8px}
+    .price-table tbody td.pl-cat{order:1;flex:0 0 auto;display:inline-flex;border-top:0;padding:0;width:auto}
     .price-table tbody td.pl-cat::before{display:none}
-    .price-table tbody td.pl-model{display:block;text-align:left;border-top:0;padding:0 0 8px}
+    .price-table tbody td.pl-grade-badge{order:2;flex:0 0 auto;display:inline-flex;border-top:0;padding:0;width:auto}
+    .price-table tbody td.pl-grade-badge::before{display:none}
+    .price-table tbody td.pl-model{order:3;flex:1 1 100%;display:block;text-align:left;border-top:0;padding:8px 0 6px}
     .price-table tbody td.pl-model::before{display:none}
-    .price-table tbody td.pl-model strong{font-size:15px}
+    .price-table tbody td.pl-model strong{font-size:16px;font-weight:800;color:#0F172A;line-height:1.35}
+    .price-table tbody td .pl-main{font-size:17px;font-weight:800;color:#000000;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+    .price-table tbody td .pl-amt{font-size:15px;font-weight:700;color:#0F172A;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+    .price-table tbody td.pl-cat .price-cat,.price-table tbody td.pl-grade-badge .price-grade{height:25px;padding:0 10px;font-size:12.5px}
+    .price-table tbody td .price-sub{font-size:12px;font-weight:600;color:#475569}
     .n27-modal{padding:24px 16px calc(18px + env(safe-area-inset-bottom))}
     .n27-modal h2{font-size:21px}
     .n27-search{flex:1 1 100%;max-width:none}
@@ -1144,7 +1157,7 @@
       </table>
     </div>
     <div class="price-state-msg" id="priceStateMsg" role="status" aria-live="polite">불러오는 중…</div>
-    <p class="price-modal-note">※ 2026년 12월 도매 단가표 (ERP 재고 반영) 기준입니다. 계산값 = 자재포함 + 설치비×1.3(일부 품목 1.5), 천원올림은 계산값을 천원 단위로 올림한 금액입니다. 소비자가는 참고용이며, 정확한 견적·재고는 단가문의 031-565-7371 / 설치문의 010-5254-4496로 문의해 주세요.</p>
+    <p class="price-modal-note">※ 2026년 12월 도매 단가표 기준입니다. 계산값 = 자재포함 + 설치비×1.3(일부 품목 1.5), 천원올림은 계산값을 천원 단위로 올림한 금액입니다. 소비자가는 참고용이며, 정확한 견적·재고는 단가문의 031-565-7371 / 설치문의 010-5254-4496로 문의해 주세요.</p>
   </div>
 </div>
 
@@ -2389,24 +2402,28 @@
       if (r.section) sub += '<span class="price-sub">' + esc(r.section) + '</span>';
       if (r.note) sub += '<span class="price-sub price-note">' + esc(r.note) + '</span>';
       var rateTip = r.install_rate ? ('자재포함 + 설치비×' + r.install_rate) : '';
+      var catKey = String(r.category || '');
+      var catCls = catKey.indexOf('스탠드') !== -1 ? ' cat-stand' : catKey.indexOf('벽걸이') !== -1 ? ' cat-wall' : catKey.indexOf('천장형') !== -1 ? ' cat-ceil' : ' cat-opt';
+      var gradeRaw = (r.energy_grade === null || r.energy_grade === undefined) ? '' : String(r.energy_grade).trim();
+      var gradeBadge = gradeRaw !== '' && (gradeRaw === '1' || gradeRaw.indexOf('1/') === 0);
       html += '<tr>' +
-        '<td class="pl-left pl-cat" data-label="구분"' + hiddenAttr('category') + '><span class="price-cat">' + esc(r.category || '-') + '</span></td>' +
+        '<td class="pl-left pl-cat" data-label="구분"' + hiddenAttr('category') + '><span class="price-cat' + catCls + '">' + esc(r.category || '-') + '</span></td>' +
         '<td class="pl-left pl-model" data-label="모델명"' + hiddenAttr('model_name') + '><strong>' + esc(r.model_name || '-') + '</strong>' + sub + '</td>' +
         '<td data-label="평형"' + hiddenAttr('capacity') + '>' + (r.capacity ? esc(r.capacity) : '<span class="pl-null">-</span>') + '</td>' +
-        '<td data-label="자재제외"' + hiddenAttr('price_without_material') + '>' + priceCell(r.price_without_material) + '</td>' +
-        '<td data-label="자재"' + hiddenAttr('material_price') + '>' + priceCell(r.material_price) + '</td>' +
+        '<td data-label="자재제외"' + hiddenAttr('price_without_material') + '>' + priceCell(r.price_without_material, 'pl-amt') + '</td>' +
+        '<td data-label="자재"' + hiddenAttr('material_price') + '>' + priceCell(r.material_price, 'pl-amt') + '</td>' +
         '<td data-label="자재포함"' + hiddenAttr('price_with_material') + '>' + priceCell(r.price_with_material, 'pl-main') + '</td>' +
-        '<td data-label="소비자가"' + hiddenAttr('consumer_price') + '>' + priceCell(r.consumer_price) + '</td>' +
-        '<td data-label="등급"' + hiddenAttr('energy_grade') + '>' + priceGradeCell(r.energy_grade) + '</td>' +
-        '<td data-label="설치비"' + hiddenAttr('install_fee') + '>' + priceCell(r.install_fee) + '</td>' +
-        '<td data-label="계산값"' + hiddenAttr('install_calc') + ' title="' + esc(rateTip) + '">' + priceCell(r.install_calc) + '</td>' +
-        '<td data-label="천원올림"' + hiddenAttr('install_rounded') + '>' + priceCell(r.install_rounded) + '</td>' +
+        '<td data-label="소비자가"' + hiddenAttr('consumer_price') + '>' + priceCell(r.consumer_price, 'pl-amt') + '</td>' +
+        '<td class="' + (gradeBadge ? 'pl-grade-badge' : 'pl-grade-plain') + '" data-label="등급"' + hiddenAttr('energy_grade') + '>' + priceGradeCell(r.energy_grade) + '</td>' +
+        '<td data-label="설치비"' + hiddenAttr('install_fee') + '>' + priceCell(r.install_fee, 'pl-amt') + '</td>' +
+        '<td data-label="계산값"' + hiddenAttr('install_calc') + ' title="' + esc(rateTip) + '">' + priceCell(r.install_calc, 'pl-amt') + '</td>' +
+        '<td data-label="천원올림"' + hiddenAttr('install_rounded') + '>' + priceCell(r.install_rounded, 'pl-amt') + '</td>' +
         '</tr>';
     });
     priceTableBody.innerHTML = html;
     priceTableWrap.hidden = false;
     if (priceStateMsg) priceStateMsg.hidden = true;
-    if (priceResultMeta) priceResultMeta.textContent = '총 ' + list.length + '개 모델' + (priceRows.length !== list.length ? ' (전체 ' + priceRows.length + '개)' : '') + ' · 2026년 12월 도매 단가표 (ERP 재고 반영)';
+    if (priceResultMeta) priceResultMeta.textContent = '총 ' + list.length + '개 모델' + (priceRows.length !== list.length ? ' (전체 ' + priceRows.length + '개)' : '') + ' · 2026년 12월 도매 단가표';
   }
 
   function openPriceModal(trigger) {
