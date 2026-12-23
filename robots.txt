@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://entmg.co.kr/sitemap.xml
