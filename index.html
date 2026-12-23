@@ -529,6 +529,46 @@
   .admin-toggle:disabled{opacity:.55;cursor:default}
   .admin-empty{padding:28px 12px;text-align:center;color:var(--muted);font-size:14px}
 
+  /* ---------- 회원관리: 간편 가입(마케팅 동의) 탭 · 필터 · CSV ---------- */
+  .admin-tabs{display:flex;gap:8px;margin:0 0 12px;border-bottom:1px solid var(--line)}
+  .admin-tab{min-height:42px;padding:0 14px;border:1px solid #D6E2EF;border-bottom:0;border-radius:12px 12px 0 0;background:var(--bg);color:#41546B;font-family:var(--font);font-size:14px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+  .admin-tab[aria-selected="true"]{background:#fff;color:var(--blue-900);border-color:#BFD3E8;box-shadow:inset 0 3px 0 var(--blue-600)}
+  .admin-tab-count{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:#E1EEFB;color:var(--blue-800);font-size:11.5px;font-weight:800}
+  .admin-tab[aria-selected="true"] .admin-tab-count{background:var(--blue-900);color:#fff}
+  .admin-toolbar-wrap{flex-wrap:wrap;justify-content:flex-start}
+  .admin-filter{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+  .admin-filter-btn{min-height:32px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:#41546B;font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .admin-filter-btn[aria-pressed="true"]{background:var(--blue-900);color:#fff}
+  .admin-actions{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+  .admin-csv-btn{min-height:36px;padding:0 12px;border:0;border-radius:10px;background:#0F6E5A;color:#fff;font-family:var(--font);font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .admin-csv-btn:hover{filter:brightness(1.07)}
+  .admin-csv-btn:disabled{opacity:.55;cursor:default}
+  .admin-badge.consent-yes{background:#DCFCE7;color:#166534}
+  .admin-badge.consent-no{background:#EEF2F7;color:#64748B}
+  .admin-lead-table{min-width:820px}
+  @media (max-width:520px){
+    .admin-tab{padding:0 10px;font-size:13px}
+    .admin-actions{margin-left:0;width:100%;justify-content:flex-end}
+  }
+
+  /* ---------- 간편 1단계 거래처 등록 (lead signup) ---------- */
+  .lead-modal .modal-desc{margin-bottom:14px}
+  .lead-consent{display:flex;align-items:flex-start;gap:10px;margin:2px 0 0;padding:12px 12px;border:1px solid #BFD3E8;border-radius:14px;background:#F5FAFF;cursor:pointer}
+  .lead-consent input{flex:0 0 auto;width:20px;height:20px;margin:2px 0 0;accent-color:#0E4B8A;cursor:pointer}
+  .lead-consent-text{display:flex;flex-direction:column;gap:3px}
+  .lead-consent-text strong{font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+  .lead-consent-text small{font-size:12.5px;line-height:1.45;color:var(--muted)}
+  .lead-privacy{margin:2px 0 0;font-size:12px;line-height:1.45;color:#64748B}
+  .lead-opt{font-weight:600;color:#64748B;font-size:12px}
+  .lead-admin-switch{margin-top:12px;font-size:13px}
+  .lock-buttons-single{grid-template-columns:1fr}
+  .lock-lead-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:0 14px;border:0;border-radius:14px;background:linear-gradient(145deg,#1971C2,#0E4B8A);color:#fff;font-family:var(--font);font-size:16.5px;font-weight:800;letter-spacing:-.01em;cursor:pointer;box-shadow:0 10px 22px rgba(14,75,138,.24);transition:filter .15s ease,transform .06s ease}
+  .lock-lead-btn:hover{filter:brightness(1.06)}
+  .lock-lead-btn:active{transform:scale(.985)}
+  .header-guest .btn-lead{background:linear-gradient(145deg,#1971C2,#0E4B8A);border-color:#0E4B8A;color:#fff}
+  .header-guest .btn-lead:hover{filter:brightness(1.06)}
+  .footer-admin-link{font-family:inherit;cursor:pointer;opacity:.82}
+
   /* ---------- 업무용 모달 (사내 관리자 전용) ---------- */
   .work-modal{max-width:720px}
   .work-gate{display:flex;flex-direction:column;align-items:center;gap:14px;padding:30px 12px 22px;text-align:center}
@@ -958,9 +998,7 @@
 
     <div class="header-actions">
       <div class="header-guest" id="headerGuest">
-        <button type="button" class="btn-auth btn-kakao" data-oauth="kakao">카카오 로그인</button>
-        <button type="button" class="btn-auth btn-naver" data-oauth="naver">네이버 로그인</button>
-        <button type="button" class="btn-auth btn-join" data-auth="join">이메일 가입·로그인</button>
+        <button type="button" class="btn-auth btn-join btn-lead" data-lead-signup>회원가입 / 단가표 열람</button>
       </div>
       <div class="header-member" id="headerMember" hidden>
         <span class="auth-user auth-pending" id="authPendingText" hidden>로그인 처리 중…</span>
@@ -1075,10 +1113,34 @@
     return true;
   }
 
+  function readLeadEarly() {
+    try {
+      var d = JSON.parse(window.localStorage.getItem('entmg_lead') || 'null');
+      if (d && d.token) return d;
+    } catch (err) {}
+    return null;
+  }
+  function showLeadEarly(lead) {
+    guest.hidden = true;
+    member.hidden = false;
+    if (pendingText) pendingText.hidden = true;
+    if (btnAdmin) btnAdmin.hidden = true;
+    if (userName) {
+      var nm = lead.company || (lead.phone ? String(lead.phone).replace(/[^0-9]/g, '').replace(/^(\d{2,3})(\d{3,4})(\d{4})$/, '$1-****-$3') : '') || '간편 등록';
+      userName.hidden = false;
+      userName.innerHTML = esc(nm) + '님 <span class="auth-state">(간편 열람)</span>';
+      userName.setAttribute('title', nm + '님 (간편 열람)');
+    }
+    if (btnLogout) { btnLogout.hidden = false; btnLogout.textContent = '등록 해제'; }
+    root.setAttribute('data-auth-early', 'lead');
+  }
+
   try {
     if (hasOAuthCallback()) { showPending(); return; }
     var stored = readStoredSession();
     if (isUsableSession(stored) && showMember(stored)) return;
+    var earlyLead = readLeadEarly();
+    if (earlyLead) { showLeadEarly(earlyLead); return; }
     root.setAttribute('data-auth-early', 'guest');
   } catch (err) {
     root.setAttribute('data-auth-early', 'guest');
@@ -1131,11 +1193,11 @@
         <div class="notice-feature-main">
           <span class="notice-feature-kicker">회원 안내</span>
           <h3 class="notice-feature-title" id="noticeFeatureTitle">회원전용 단가표 열람방법</h3>
-          <p class="notice-feature-lead">회원 가입시 바로 보실수 있습니다.</p>
-          <p class="notice-feature-desc">거래처 승인 회원으로 로그인하시면 자재·설치비 포함 도매 단가표를 카테고리별로 바로 확인하실 수 있습니다.</p>
+          <p class="notice-feature-lead">전화번호·이메일만 입력하면 바로 보실 수 있습니다.</p>
+          <p class="notice-feature-desc">비밀번호 없이 간편 등록하시면 자재·설치비 포함 도매 단가표를 카테고리별로 바로 확인하실 수 있습니다.</p>
         </div>
         <div class="notice-feature-actions">
-          <button type="button" class="n-feature-btn primary" data-auth="join">회원가입·로그인</button>
+          <button type="button" class="n-feature-btn primary" data-lead-signup>간편 등록 · 단가표 보기</button>
           <button type="button" class="n-feature-btn outline" id="noticePriceBtn">단가표 보기</button>
         </div>
       </div>
@@ -1206,7 +1268,7 @@
     <div class="container">
       <div class="section-head">
         <h2>단가표</h2>
-        <p>품목별 최신 단가표입니다. 거래처 승인 회원 로그인 후 최신 단가표 확인이 가능합니다.</p>
+        <p>품목별 최신 단가표입니다. 전화번호·이메일 간편 등록 후 최신 단가표 확인이 가능합니다.</p>
       </div>
       <div class="price-card">
         <div class="price-tabs" role="tablist" aria-label="단가표 카테고리">
@@ -1238,17 +1300,12 @@
                 </svg>
               </div>
               <span class="lock-cat" id="mockCat">벽걸이 냉난방기</span>
-              <h3>회원 전용 단가표</h3>
-              <p>거래처 승인 회원 로그인 후 최신 단가표 확인이 가능합니다.</p>
-              <div class="lock-buttons">
-                <button type="button" class="social-btn naver" data-oauth="naver"><span class="social-mark" aria-hidden="true">N</span>네이버로 로그인</button>
-                <button type="button" class="social-btn kakao" data-oauth="kakao">
-                  <svg class="social-icon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="#191919" d="M12 3C6.5 3 2 6.6 2 11c0 2.7 1.7 5.1 4.2 6.7-.2 1-.7 2.3-1.4 3.2 1.7-.3 3.5-1.2 4.6-2 .8.2 1.7.3 2.6.3 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
-                  카카오로 로그인
-                </button>
-                <button type="button" class="social-btn email-btn" data-auth="join">이메일로 가입·로그인</button>
+              <h3>거래처 간편 등록하고 단가표 보기</h3>
+              <p>전화번호와 이메일만 입력하면 도매 단가표를 바로 확인하실 수 있습니다.</p>
+              <div class="lock-buttons lock-buttons-single">
+                <button type="button" class="lock-lead-btn" data-lead-signup>간편 등록 · 단가표 바로 보기</button>
               </div>
-              <p class="lock-note">단가표 열람 권한은 거래처 승인 회원에게만 부여됩니다.</p>
+              <p class="lock-note">비밀번호 없이 1분이면 열람 · 재방문 시 자동 기억</p>
             </div>
           </div>
 
@@ -1281,14 +1338,14 @@
                 </svg>
               </div>
               <span class="lock-cat" id="unlockedCat">벽걸이 냉난방기</span>
-              <h3>회원 인증이 완료되었습니다.</h3>
+              <h3 id="unlockedTitle">회원 인증이 완료되었습니다.</h3>
               <p id="unlockedWho">회원 승인됨</p>
-              <p class="unlock-guide">승인된 거래처 회원입니다. 아래 <b>단가표 보기</b>를 누르면 도매 단가표(자재·설치비 포함)를 바로 확인하실 수 있습니다.</p>
+              <p class="unlock-guide" id="unlockedGuide">승인된 거래처 회원입니다. 아래 <b>단가표 보기</b>를 누르면 도매 단가표(자재·설치비 포함)를 바로 확인하실 수 있습니다.</p>
               <div class="state-actions">
                 <button type="button" class="state-btn primary" id="unlockedPriceBtn">단가표 보기</button>
                 <a class="state-btn outline" href="tel:031-565-7371">단가문의 031-565-7371</a>
               </div>
-              <p class="lock-note">거래처 단가표는 승인된 회원에게만 개별 안내됩니다.</p>
+              <p class="lock-note" id="unlockedNote">거래처 단가표는 승인된 회원에게만 개별 안내됩니다.</p>
             </div>
           </div>
         </div>
@@ -1349,6 +1406,7 @@
       <div class="footer-links">
         <a class="footer-link" href="./spec/" target="_blank" rel="noopener">캐리어 스펙 조회 앱 ↗</a>
         <a class="footer-link footer-link-blog" href="https://blog.naver.com/jkb8245" target="_blank" rel="noopener">네이버 블로그 ↗</a>
+        <button type="button" class="footer-link footer-admin-link" id="footerAdminLogin">관리자 로그인</button>
       </div>
     </div>
     <div class="footer-bottom">
@@ -1358,7 +1416,58 @@
   </div>
 </footer>
 
-<!-- ===== 회원가입 / 로그인 모달 ===== -->
+<!-- ===== 간편 1단계 거래처 등록 모달 (비밀번호 없음 · 카카오/네이버 없음) ===== -->
+<div class="modal-layer" id="leadSignupModal" hidden>
+  <div class="modal-backdrop" data-close-lead></div>
+  <div class="modal lead-modal" role="dialog" aria-modal="true" aria-labelledby="leadTitle" aria-describedby="leadDesc">
+    <button type="button" class="modal-close" data-close-lead aria-label="닫기">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="modal-brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="emgLead" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1971C2"/><stop offset="1" stop-color="#0E4B8A"/>
+          </linearGradient>
+        </defs>
+        <rect width="48" height="48" rx="13" fill="url(#emgLead)"/>
+        <path d="M11 17.5C17.5 11.5 27 10.5 36 16" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M15 25.5C21 20.8 28.5 20.3 37 24.5" fill="none" stroke="#A9D3FF" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M11 33.5C17.5 28.5 27 27.8 36 32.5" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+      </svg>
+      <span>이앤티명지(주) 거래처 간편 등록</span>
+    </div>
+    <h2 id="leadTitle">단가표 바로 보기</h2>
+    <p class="modal-desc" id="leadDesc">전화번호와 이메일만 입력하면 <b>도매 단가표</b>를 바로 확인하실 수 있습니다. 비밀번호는 필요 없습니다.</p>
+    <form class="auth-form" id="leadSignupForm" novalidate>
+      <div class="auth-field">
+        <label for="leadPhone">전화번호 <span class="req" aria-hidden="true">*</span></label>
+        <input type="tel" id="leadPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-1234-5678" required aria-required="true">
+      </div>
+      <div class="auth-field">
+        <label for="leadEmail">이메일 <span class="req" aria-hidden="true">*</span></label>
+        <input type="email" id="leadEmail" name="email" autocomplete="email" inputmode="email" placeholder="example@company.co.kr" required aria-required="true">
+      </div>
+      <div class="auth-field">
+        <label for="leadCompany">업체명 / 이름 <span class="lead-opt">(선택)</span></label>
+        <input type="text" id="leadCompany" name="company_name" autocomplete="organization" placeholder="예: 구리공조 / 홍길동">
+      </div>
+      <label class="lead-consent" for="leadConsent">
+        <input type="checkbox" id="leadConsent" name="marketing_consent">
+        <span class="lead-consent-text">
+          <strong>이벤트·단가 안내 수신 동의 (선택)</strong>
+          <small>캐리어 이벤트·변경 단가 등 유용한 소식을 문자·이메일로 보내드립니다. 체크하지 않아도 단가표를 바로 보실 수 있습니다.</small>
+        </span>
+      </label>
+      <p class="lead-privacy">입력하신 전화번호·이메일은 거래처 확인과 단가표 열람, 수신 동의한 경우에 한해 이벤트·단가 안내에만 사용합니다.</p>
+      <p class="modal-feedback" id="leadFeedback" role="status" aria-live="polite" hidden></p>
+      <button type="submit" class="auth-submit" id="leadSubmitBtn">저장하고 단가표 바로 보기</button>
+    </form>
+    <p class="modal-switch lead-admin-switch"><button type="button" class="link-btn" id="leadAdminLogin">관리자 로그인</button></p>
+  </div>
+</div>
+
+<!-- ===== 회원가입 / 로그인 모달 (관리자·기존 회원용) ===== -->
 <div class="modal-layer" id="authModal" hidden>
   <div class="modal-backdrop" data-close></div>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle" aria-describedby="authDesc">
@@ -1489,29 +1598,66 @@
       <span>이앤티명지(주) 관리자</span>
     </div>
     <h2 id="adminTitle">회원관리</h2>
-    <p class="modal-desc">가입 회원 목록입니다. 가입 정보를 확인한 뒤 승인 또는 승인 취소를 선택하세요.</p>
-    <div class="admin-toolbar">
-      <span class="admin-summary" id="adminSummary">불러오는 중…</span>
-      <button type="button" class="link-btn" id="adminReload">새로고침</button>
+    <p class="modal-desc">간편 가입 거래처(마케팅 수신 동의)와 승인 회원 계정을 한곳에서 관리합니다.</p>
+    <div class="admin-tabs" role="tablist" aria-label="회원관리 구분">
+      <button type="button" class="admin-tab" role="tab" id="adminTabLeads" data-admin-tab="leads" aria-selected="true" aria-controls="adminLeadsPane">간편 가입 거래처 <span class="admin-tab-count" id="adminLeadTabCount">0</span></button>
+      <button type="button" class="admin-tab" role="tab" id="adminTabProfiles" data-admin-tab="profiles" aria-selected="false" aria-controls="adminProfilesPane" tabindex="-1">회원 계정 <span class="admin-tab-count" id="adminProfileTabCount">0</span></button>
     </div>
-    <div class="admin-table-wrap">
-      <table class="admin-table">
-        <thead>
-          <tr>
-            <th>성함</th>
-            <th>상호</th>
-            <th>연락처</th>
-            <th>이메일</th>
-            <th>가입경로</th>
-            <th>승인 상태</th>
-            <th>가입일</th>
-            <th>관리</th>
-          </tr>
-        </thead>
-        <tbody id="adminListBody"></tbody>
-      </table>
+
+    <div class="admin-pane" id="adminLeadsPane" role="tabpanel" aria-labelledby="adminTabLeads">
+      <div class="admin-toolbar admin-toolbar-wrap">
+        <div class="admin-filter" role="group" aria-label="마케팅 동의 필터">
+          <button type="button" class="admin-filter-btn" data-lead-filter="all" aria-pressed="true">전체</button>
+          <button type="button" class="admin-filter-btn" data-lead-filter="consent" aria-pressed="false">마케팅 동의만</button>
+        </div>
+        <span class="admin-summary" id="adminLeadSummary">불러오는 중…</span>
+        <div class="admin-actions">
+          <button type="button" class="admin-csv-btn" id="adminLeadCsv">CSV 엑셀 다운로드</button>
+          <button type="button" class="link-btn" id="adminLeadReload">새로고침</button>
+        </div>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table admin-lead-table">
+          <thead>
+            <tr>
+              <th>업체명/이름</th>
+              <th>전화번호</th>
+              <th>이메일</th>
+              <th>마케팅 동의</th>
+              <th>동의일시</th>
+              <th>가입일</th>
+            </tr>
+          </thead>
+          <tbody id="adminLeadBody"></tbody>
+        </table>
+      </div>
+      <p class="modal-feedback" id="adminLeadFeedback" role="status" aria-live="polite" hidden></p>
     </div>
-    <p class="modal-feedback" id="adminFeedback" role="status" aria-live="polite" hidden></p>
+
+    <div class="admin-pane" id="adminProfilesPane" role="tabpanel" aria-labelledby="adminTabProfiles" hidden>
+      <div class="admin-toolbar">
+        <span class="admin-summary" id="adminSummary">불러오는 중…</span>
+        <button type="button" class="link-btn" id="adminReload">새로고침</button>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>성함</th>
+              <th>상호</th>
+              <th>연락처</th>
+              <th>이메일</th>
+              <th>가입경로</th>
+              <th>승인 상태</th>
+              <th>가입일</th>
+              <th>관리</th>
+            </tr>
+          </thead>
+          <tbody id="adminListBody"></tbody>
+        </table>
+      </div>
+      <p class="modal-feedback" id="adminFeedback" role="status" aria-live="polite" hidden></p>
+    </div>
   </div>
 </div>
 
@@ -1880,6 +2026,17 @@
     return d.getFullYear() + '.' + m + '.' + day;
   }
 
+  function formatDateTime(iso) {
+    if (!iso) return '-';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '-';
+    var hh = String(d.getHours());
+    var mm = String(d.getMinutes());
+    if (hh.length < 2) hh = '0' + hh;
+    if (mm.length < 2) mm = '0' + mm;
+    return formatDate(iso) + ' ' + hh + ':' + mm;
+  }
+
   function providerLabel(provider) {
     var v = String(provider || '').toLowerCase();
     if (v === 'kakao') return '카카오';
@@ -1957,6 +2114,32 @@
   var adminSummary = document.getElementById('adminSummary');
   var adminFeedback = document.getElementById('adminFeedback');
   var adminReload = document.getElementById('adminReload');
+  var adminLeadBody = document.getElementById('adminLeadBody');
+  var adminLeadSummary = document.getElementById('adminLeadSummary');
+  var adminLeadFeedback = document.getElementById('adminLeadFeedback');
+  var adminLeadCsv = document.getElementById('adminLeadCsv');
+  var adminLeadReload = document.getElementById('adminLeadReload');
+  var adminLeadTabCount = document.getElementById('adminLeadTabCount');
+  var adminProfileTabCount = document.getElementById('adminProfileTabCount');
+  var adminLeadsPane = document.getElementById('adminLeadsPane');
+  var adminProfilesPane = document.getElementById('adminProfilesPane');
+  var adminTabs = adminModal ? Array.prototype.slice.call(adminModal.querySelectorAll('[data-admin-tab]')) : [];
+  var adminLeadRows = [];
+  var adminLeadFilter = 'all';
+
+  var leadModal = document.getElementById('leadSignupModal');
+  var leadDialog = leadModal ? leadModal.querySelector('.modal') : null;
+  var leadForm = document.getElementById('leadSignupForm');
+  var leadPhone = document.getElementById('leadPhone');
+  var leadEmail = document.getElementById('leadEmail');
+  var leadCompany = document.getElementById('leadCompany');
+  var leadConsent = document.getElementById('leadConsent');
+  var leadFeedback = document.getElementById('leadFeedback');
+  var leadSubmitBtn = document.getElementById('leadSubmitBtn');
+  var leadAdminLogin = document.getElementById('leadAdminLogin');
+  var footerAdminLogin = document.getElementById('footerAdminLogin');
+  var leadBusy = false;
+  var leadTrigger = null;
 
   var workModal = document.getElementById('workModal');
   var workDialog = workModal ? workModal.querySelector('.modal') : null;
@@ -2202,8 +2385,93 @@
   };
 
   function syncBodyLock() {
-    var open = (modal && !modal.hidden) || (profileCompleteModal && !profileCompleteModal.hidden) || (adminModal && !adminModal.hidden) || (workModal && !workModal.hidden) || (priceModal && !priceModal.hidden) || (priceZoomModal && !priceZoomModal.hidden) || (pwaModal && !pwaModal.hidden) || (model2027Modal && !model2027Modal.hidden);
+    var open = (modal && !modal.hidden) || (leadModal && !leadModal.hidden) || (profileCompleteModal && !profileCompleteModal.hidden) || (adminModal && !adminModal.hidden) || (workModal && !workModal.hidden) || (priceModal && !priceModal.hidden) || (priceZoomModal && !priceZoomModal.hidden) || (pwaModal && !pwaModal.hidden) || (model2027Modal && !model2027Modal.hidden);
     document.body.classList.toggle('modal-open', !!open);
+  }
+
+  // ---------- 간편 1단계 거래처 등록 (비밀번호 없음 · localStorage 기억) ----------
+  var LEAD_KEY = 'entmg_lead';
+  var leadProfile = (function () {
+    try {
+      var d = JSON.parse(window.localStorage.getItem(LEAD_KEY) || 'null');
+      if (d && typeof d === 'object' && d.token) return d;
+    } catch (err) {}
+    return null;
+  })();
+
+  function readLead() {
+    try {
+      var d = JSON.parse(window.localStorage.getItem(LEAD_KEY) || 'null');
+      if (d && typeof d === 'object' && d.token) { leadProfile = d; return d; }
+    } catch (err) {}
+    return null;
+  }
+  function saveLead(data) {
+    leadProfile = data;
+    try { window.localStorage.setItem(LEAD_KEY, JSON.stringify(data)); } catch (err) {}
+  }
+  function clearLead() {
+    leadProfile = null;
+    try { window.localStorage.removeItem(LEAD_KEY); } catch (err) {}
+  }
+  function hasLeadAccess() {
+    if (!leadProfile || !leadProfile.token) readLead();
+    return !!(leadProfile && leadProfile.token);
+  }
+  function leadDisplayName(lead) {
+    if (!lead) return '거래처';
+    if (lead.company) return String(lead.company);
+    var d = String(lead.phone || '').replace(/[^0-9]/g, '');
+    if (d.length === 11) return d.slice(0, 3) + '-****-' + d.slice(7);
+    if (d.length === 10) return d.slice(0, 3) + '-***-' + d.slice(6);
+    return d || '간편 등록';
+  }
+  function showLeadFeedback(text, isError) {
+    if (!leadFeedback) return;
+    leadFeedback.textContent = text;
+    leadFeedback.hidden = false;
+    leadFeedback.classList.toggle('is-error', !!isError);
+  }
+  function clearLeadFeedback() {
+    if (!leadFeedback) return;
+    leadFeedback.hidden = true;
+    leadFeedback.textContent = '';
+    leadFeedback.classList.remove('is-error');
+  }
+  function leadFriendlyError(err) {
+    var raw = '';
+    if (err) raw = err.message || err.msg || err.error_description || err.error || '';
+    var low = String(raw).toLowerCase();
+    var code = err && err.code ? String(err.code) : '';
+    if (code === 'PGRST202' || low.indexOf('could not find the function') !== -1 || low.indexOf('does not exist') !== -1 || low.indexOf('schema cache') !== -1 || code === 'PGRST205') {
+      return '간편 등록 서버 설정이 아직 완료되지 않았습니다. 잠시 후 다시 시도하시거나 031-565-7371로 연락해 주세요.';
+    }
+    if (low.indexOf('형식') !== -1 || low.indexOf('입력해 주세요') !== -1) return raw;
+    if (low.indexOf('failed to fetch') !== -1 || low.indexOf('networkerror') !== -1 || low.indexOf('load failed') !== -1) return '네트워크에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.';
+    if (low.indexOf('rate limit') !== -1 || low.indexOf('too many') !== -1) return '잠시 후 다시 시도해 주세요.';
+    return '등록을 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+  }
+  function openLeadModal(trigger) {
+    if (!leadModal) return;
+    leadTrigger = trigger || null;
+    clearLeadFeedback();
+    leadModal.hidden = false;
+    syncBodyLock();
+    window.setTimeout(function () {
+      if (leadPhone && typeof leadPhone.focus === 'function') leadPhone.focus();
+    }, 30);
+  }
+  function closeLeadModal() {
+    if (!leadModal || leadModal.hidden) return;
+    leadModal.hidden = true;
+    if (leadFeedback) { leadFeedback.hidden = true; leadFeedback.textContent = ''; }
+    syncBodyLock();
+    if (leadTrigger && typeof leadTrigger.focus === 'function') leadTrigger.focus();
+    leadTrigger = null;
+  }
+  function openAdminLogin(trigger) {
+    if (leadModal && !leadModal.hidden) closeLeadModal();
+    openAuth('login', trigger, '관리자 계정으로 로그인해 주세요.', false);
   }
 
   function showFeedback(text, isError) {
@@ -2433,22 +2701,49 @@
     return { __uid: uid, name: cachedProfileMeta.name, company_name: cachedProfileMeta.company_name || '', role: cachedProfileMeta.role || 'member', approved: cachedProfileMeta.approved === true, _cached: true };
   }
 
+  var unlockedTitle = document.getElementById('unlockedTitle');
+  var unlockedGuide = document.getElementById('unlockedGuide');
+  var unlockedNote = document.getElementById('unlockedNote');
+
   function renderAuthUI() {
     var loggedIn = isLoggedIn();
+    var lead = (!loggedIn && hasLeadAccess()) ? leadProfile : null;
+    var active = loggedIn || !!lead;
     if (workModal && !workModal.hidden && !isAdminUser()) closeWorkModal();
-    if (priceModal && !priceModal.hidden && !loggedIn) closePriceModal();
-    if (headerGuest) headerGuest.hidden = loggedIn;
-    if (headerMember) headerMember.hidden = !loggedIn;
-    if (document.documentElement) document.documentElement.setAttribute('data-auth-early', loggedIn ? 'member' : 'guest');
+    if (priceModal && !priceModal.hidden && !active) closePriceModal();
+    if (headerGuest) headerGuest.hidden = active;
+    if (headerMember) headerMember.hidden = !active;
+    if (document.documentElement) document.documentElement.setAttribute('data-auth-early', loggedIn ? 'member' : (lead ? 'lead' : 'guest'));
     if (authPendingText) authPendingText.hidden = true;
     if (authUserName) authUserName.hidden = false;
-    if (btnLogout) btnLogout.hidden = false;
+    if (btnLogout) { btnLogout.hidden = false; btnLogout.textContent = lead ? '등록 해제' : '로그아웃'; }
 
-    if (!loggedIn) {
+    if (!active) {
       if (priceMock) priceMock.hidden = false;
       if (priceLock) priceLock.hidden = false;
       if (pricePending) pricePending.hidden = true;
       if (priceUnlocked) priceUnlocked.hidden = true;
+      return;
+    }
+
+    if (lead) {
+      var leadName = leadDisplayName(lead);
+      if (authUserName) {
+        authUserName.innerHTML = esc(leadName) + '님 <span class="auth-state">(간편 열람)</span>';
+        authUserName.setAttribute('title', leadName + '님 (간편 열람)');
+      }
+      if (btnAdmin) btnAdmin.hidden = true;
+      if (priceMock) priceMock.hidden = true;
+      if (priceLock) priceLock.hidden = true;
+      if (pricePending) pricePending.hidden = true;
+      if (priceUnlocked) {
+        priceUnlocked.hidden = false;
+        if (unlockedTitle) unlockedTitle.textContent = '단가표 열람이 가능합니다.';
+        if (unlockedGuide) unlockedGuide.innerHTML = '간편 등록이 완료되었습니다. 아래 <b>단가표 보기</b>를 누르면 도매 단가표(자재·설치비 포함)를 바로 확인하실 수 있습니다.';
+        if (unlockedNote) unlockedNote.textContent = '이 브라우저에서는 다시 묻지 않고 단가표가 바로 열립니다.';
+        var lwho = document.getElementById('unlockedWho');
+        if (lwho) lwho.textContent = leadName + ' 님' + (lead.email ? ' · ' + lead.email : '') + ' · 간편 등록';
+      }
       return;
     }
 
@@ -2478,6 +2773,9 @@
     if (approved && !profileMissingContact(profile)) {
       if (pricePending) pricePending.hidden = true;
       if (priceUnlocked) priceUnlocked.hidden = false;
+      if (unlockedTitle) unlockedTitle.textContent = '회원 인증이 완료되었습니다.';
+      if (unlockedGuide) unlockedGuide.innerHTML = '승인된 거래처 회원입니다. 아래 <b>단가표 보기</b>를 누르면 도매 단가표(자재·설치비 포함)를 바로 확인하실 수 있습니다.';
+      if (unlockedNote) unlockedNote.textContent = '거래처 단가표는 승인된 회원에게만 개별 안내됩니다.';
       var who = document.getElementById('unlockedWho');
       if (who) who.textContent = name + ' 님' + (profile.company_name ? ' · ' + profile.company_name : '') + ' · 회원 승인됨';
     } else {
@@ -2731,7 +3029,9 @@
   }
 
   function doLogout() {
-    if (!sb) return;
+    var hadSession = !!(currentSession && currentSession.user);
+    var hadLead = hasLeadAccess();
+    clearLead();
     if (btnLogout) btnLogout.disabled = true;
     if (pendingLogout) pendingLogout.disabled = true;
     // 버튼 클릭 즉시 화면을 로그인(게스트) 상태로 되돌리고, 서버 로그아웃은 이어서 처리
@@ -2743,9 +3043,16 @@
     profileCompleteTrigger = null;
     if (priceModal && !priceModal.hidden) closePriceModal();
     if (adminModal && !adminModal.hidden) closeAdminModal();
+    if (leadModal && !leadModal.hidden) closeLeadModal();
     closeProfileComplete();
     resetPriceListState();
     renderAuthUI();
+    if (!hadSession || !sb || !sb.auth) {
+      if (btnLogout) btnLogout.disabled = false;
+      if (pendingLogout) pendingLogout.disabled = false;
+      showToast(hadLead ? '간편 등록 정보가 초기화되었습니다.' : '로그아웃되었습니다.');
+      return;
+    }
     sb.auth.signOut().then(function (res) {
       if (res && res.error) showToast('로그아웃 중 문제가 발생했습니다.');
       else showToast('로그아웃되었습니다.');
@@ -2823,6 +3130,35 @@
     adminFeedback.classList.toggle('is-error', !!isError);
   }
 
+  function setAdminTab(name) {
+    var tab = name === 'profiles' ? 'profiles' : 'leads';
+    adminTabs.forEach(function (t) {
+      var on = t.getAttribute('data-admin-tab') === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    if (adminLeadsPane) adminLeadsPane.hidden = tab !== 'leads';
+    if (adminProfilesPane) adminProfilesPane.hidden = tab !== 'profiles';
+  }
+
+  function showAdminLeadFeedback(text, isError) {
+    if (!adminLeadFeedback) return;
+    adminLeadFeedback.textContent = text;
+    adminLeadFeedback.hidden = false;
+    adminLeadFeedback.classList.toggle('is-error', !!isError);
+  }
+
+  function adminLeadError(err) {
+    var raw = '';
+    if (err) raw = err.message || err.msg || err.error_description || err.error || '';
+    var low = String(raw).toLowerCase();
+    var code = err && err.code ? String(err.code) : '';
+    if (code === 'PGRST205' || code === '42P01' || low.indexOf('price_leads') !== -1 || low.indexOf('does not exist') !== -1 || low.indexOf('schema cache') !== -1) {
+      return '간편 가입 거래처 DB 설정이 아직 완료되지 않았습니다. Supabase SQL Editor에서 entmg_simple_signup_setup.sql 을 실행해 주세요.';
+    }
+    return friendlyAuthError(err);
+  }
+
   function openAdminModal() {
     if (!sb) { showToast('인증 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.'); return; }
     if (!isAdminUser()) {
@@ -2831,7 +3167,9 @@
     }
     if (!adminModal) return;
     if (adminFeedback) { adminFeedback.hidden = true; adminFeedback.textContent = ''; }
+    if (adminLeadFeedback) { adminLeadFeedback.hidden = true; adminLeadFeedback.textContent = ''; }
     adminModal.hidden = false;
+    setAdminTab('leads');
     syncBodyLock();
     loadAdminList();
   }
@@ -2842,7 +3180,126 @@
     syncBodyLock();
   }
 
+  // ----- 간편 가입 거래처(price_leads) 목록 -----
+  function loadAdminLeads() {
+    if (!sb || !adminLeadBody) return;
+    if (adminLeadSummary) adminLeadSummary.textContent = '불러오는 중…';
+    sb.from('price_leads')
+      .select('id,company_name,phone,email,marketing_consent,marketing_consented_at,created_at')
+      .order('created_at', { ascending: false })
+      .then(function (res) {
+        if (res.error) {
+          adminLeadRows = [];
+          if (adminLeadTabCount) adminLeadTabCount.textContent = '0';
+          showAdminLeadFeedback(adminLeadError(res.error), true);
+          renderAdminLeads();
+          return;
+        }
+        adminLeadRows = res.data || [];
+        if (adminLeadFeedback) { adminLeadFeedback.hidden = true; adminLeadFeedback.textContent = ''; }
+        renderAdminLeads();
+      }).catch(function (err) {
+        adminLeadRows = [];
+        if (adminLeadTabCount) adminLeadTabCount.textContent = '0';
+        showAdminLeadFeedback(adminLeadError(err), true);
+        renderAdminLeads();
+      });
+  }
+
+  function filteredAdminLeads() {
+    var rows = adminLeadRows || [];
+    if (adminLeadFilter === 'consent') return rows.filter(function (r) { return r.marketing_consent === true; });
+    return rows;
+  }
+
+  function renderAdminLeads() {
+    if (!adminLeadBody) return;
+    var all = adminLeadRows || [];
+    var consented = all.filter(function (r) { return r.marketing_consent === true; }).length;
+    if (adminLeadTabCount) adminLeadTabCount.textContent = String(all.length);
+    var shown = filteredAdminLeads();
+    if (adminLeadSummary) {
+      adminLeadSummary.textContent = adminLeadFilter === 'consent'
+        ? ('마케팅 동의 ' + consented + '명 (전체 ' + all.length + '명)')
+        : ('전체 ' + all.length + '명 · 마케팅 동의 ' + consented + '명');
+    }
+    if (adminModal) {
+      Array.prototype.forEach.call(adminModal.querySelectorAll('[data-lead-filter]'), function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-lead-filter') === adminLeadFilter ? 'true' : 'false');
+      });
+    }
+    if (!shown.length) {
+      adminLeadBody.innerHTML = '<tr><td colspan="6" class="admin-empty">' + (adminLeadFilter === 'consent' ? '마케팅 수신에 동의한 거래처가 없습니다.' : '등록된 간편 가입 거래처가 없습니다.') + '</td></tr>';
+      return;
+    }
+    var html = '';
+    shown.forEach(function (r) {
+      var yes = r.marketing_consent === true;
+      html += '<tr>' +
+        '<td>' + esc(r.company_name || '-') + '</td>' +
+        '<td>' + esc(r.phone || '-') + '</td>' +
+        '<td>' + esc(r.email || '-') + '</td>' +
+        '<td><span class="admin-badge ' + (yes ? 'consent-yes' : 'consent-no') + '">' + (yes ? 'O' : 'X') + '</span></td>' +
+        '<td>' + esc(formatDateTime(r.marketing_consented_at)) + '</td>' +
+        '<td>' + esc(formatDate(r.created_at)) + '</td>' +
+        '</tr>';
+    });
+    adminLeadBody.innerHTML = html;
+  }
+
+  function csvCell(v) {
+    var s = v == null ? '' : String(v);
+    if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function csvDateTime(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var mm = String(d.getMonth() + 1); var dd = String(d.getDate());
+    var hh = String(d.getHours()); var mi = String(d.getMinutes());
+    if (mm.length < 2) mm = '0' + mm;
+    if (dd.length < 2) dd = '0' + dd;
+    if (hh.length < 2) hh = '0' + hh;
+    if (mi.length < 2) mi = '0' + mi;
+    return d.getFullYear() + '-' + mm + '-' + dd + ' ' + hh + ':' + mi;
+  }
+
+  function downloadAdminLeadsCsv() {
+    var rows = filteredAdminLeads();
+    var lines = [['업체명/이름', '전화번호', '이메일', '마케팅 동의', '동의일시', '가입일'].map(csvCell).join(',')];
+    rows.forEach(function (r) {
+      lines.push([
+        r.company_name || '',
+        r.phone || '',
+        r.email || '',
+        r.marketing_consent === true ? 'O' : 'X',
+        r.marketing_consented_at ? csvDateTime(r.marketing_consented_at) : '',
+        csvDateTime(r.created_at)
+      ].map(csvCell).join(','));
+    });
+    var csv = '\uFEFF' + lines.join('\r\n') + '\r\n';
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var now = new Date();
+    var mm = String(now.getMonth() + 1); var dd = String(now.getDate());
+    if (mm.length < 2) mm = '0' + mm;
+    if (dd.length < 2) dd = '0' + dd;
+    var stamp = now.getFullYear() + mm + dd;
+    var fileName = 'entmg_간편가입거래처_' + (adminLeadFilter === 'consent' ? '마케팅동의_' : '') + stamp + '.csv';
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    showToast('CSV 파일을 내려받았습니다. (엑셀에서 바로 열립니다)', 3600);
+  }
+
   function loadAdminList() {
+    loadAdminLeads();
     if (!sb || !adminListBody) return;
     if (adminSummary) adminSummary.textContent = '불러오는 중…';
     sb.from('profiles')
@@ -2871,6 +3328,7 @@
     var rows = adminRows || [];
     var pending = 0;
     rows.forEach(function (r) { if (r.approved !== true) pending += 1; });
+    if (adminProfileTabCount) adminProfileTabCount.textContent = String(rows.length);
     if (adminSummary) adminSummary.textContent = '전체 ' + rows.length + '명 · 승인 대기 ' + pending + '명';
     if (!rows.length) {
       adminListBody.innerHTML = '<tr><td colspan="8" class="admin-empty">등록된 회원이 없습니다.</td></tr>';
@@ -3245,29 +3703,49 @@
     var raw = '';
     if (err) raw = err.message || err.msg || err.error_description || err.error || '';
     var low = String(raw).toLowerCase();
-    if (low.indexOf('does not exist') !== -1 || low.indexOf('not find') !== -1 || low.indexOf('schema cache') !== -1) {
+    if (low.indexOf('does not exist') !== -1 || low.indexOf('not find') !== -1 || low.indexOf('could not find the function') !== -1 || low.indexOf('schema cache') !== -1) {
       return '단가표 준비 중입니다. 단가표 데이터베이스 설정(SQL 실행)이 아직 완료되지 않았습니다.';
     }
     if (low.indexOf('permission') !== -1 || low.indexOf('row-level security') !== -1 || low.indexOf('jwt') !== -1 || low.indexOf('unauthorized') !== -1) {
-      return '단가표를 열람할 권한이 없습니다. 승인된 회원으로 로그인해 주세요.';
+      return '단가표를 열람할 권한이 없습니다. 다시 간편 등록하거나 승인된 회원으로 로그인해 주세요.';
     }
     return '단가표를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';
+  }
+
+  // 로그인 회원 → price_list 직접 조회 / 간편 등록 거래처 → 토큰 검증 RPC 로 조회
+  function fetchPriceListRequest() {
+    if (isLoggedIn()) {
+      return sb.from('price_list')
+        .select('sort_order,category,section,model_name,model_code,capacity,price_without_material,material_price,price_with_material,consumer_price,energy_grade,install_fee,install_calc,install_rounded,install_rate,note')
+        .order('sort_order', { ascending: true });
+    }
+    if (hasLeadAccess() && leadProfile && leadProfile.token) {
+      return sb.rpc('get_price_list_by_lead', { p_token: leadProfile.token });
+    }
+    return null;
   }
 
   function loadPriceList() {
     if (priceLoading) return;
     if (!sb) { setPriceStateMessage('인증 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.'); return; }
+    var request = fetchPriceListRequest();
+    if (!request) {
+      setPriceStateMessage('전화번호·이메일 간편 등록 후 도매 단가표를 열람하실 수 있습니다.');
+      return;
+    }
     priceLoading = true;
     setPriceStateMessage('단가표를 불러오는 중…');
-    sb.from('price_list')
-      .select('sort_order,category,section,model_name,model_code,capacity,price_without_material,material_price,price_with_material,consumer_price,energy_grade,install_fee,install_calc,install_rounded,install_rate,note')
-      .order('sort_order', { ascending: true })
+    request
       .then(function (res) {
         priceLoading = false;
         if (res && res.error) { setPriceStateMessage(priceFriendlyError(res.error)); return; }
         priceRows = (res && res.data) ? res.data : [];
         priceLoaded = true;
         if (!priceRows.length) {
+          if (!isLoggedIn() && hasLeadAccess()) {
+            setPriceStateMessage('간편 등록 정보를 확인하지 못했습니다. 등록을 해제한 뒤 다시 등록해 주세요.');
+            return;
+          }
           var pending = !(currentProfile && currentProfile.approved === true);
           setPriceStateMessage(pending
             ? '관리자 승인 후 도매 단가표를 열람하실 수 있습니다.'
@@ -3405,12 +3883,13 @@
 
   function openPriceModal(trigger) {
     lastPriceTrigger = trigger || null;
-    if (!isLoggedIn()) {
-      openAuth('login', trigger, '회원 로그인 후 도매 단가표를 확인하실 수 있습니다.', false);
+    // 간편 1단계 등록: 로그인도 간편 등록도 아니면 단가표 대신 3칸 등록 모달을 띄운다.
+    if (!isLoggedIn() && !hasLeadAccess()) {
+      openLeadModal(trigger);
       return;
     }
     // 이중 차단: 회원의 이메일 또는 전화번호가 비어 있으면 단가표 대신 필수 정보 완성 모달을 먼저 띄운다.
-    if (profileMissingContact(currentProfile)) {
+    if (isLoggedIn() && profileMissingContact(currentProfile)) {
       openProfileComplete(true, trigger);
       return;
     }
@@ -4063,6 +4542,29 @@
     var closeBtn = e.target.closest('[data-close]');
     if (closeBtn && modal && !modal.hidden) { closeAuth(); return; }
 
+    var closeLead = e.target.closest('[data-close-lead]');
+    if (closeLead && leadModal && !leadModal.hidden) { closeLeadModal(); return; }
+
+    var leadSignupBtn = e.target.closest('[data-lead-signup]');
+    if (leadSignupBtn) {
+      if (isLoggedIn() || hasLeadAccess()) openPriceModal(leadSignupBtn);
+      else openLeadModal(leadSignupBtn);
+      return;
+    }
+
+    var adminTabBtn = e.target.closest('[data-admin-tab]');
+    if (adminTabBtn && adminModal && !adminModal.hidden) {
+      setAdminTab(adminTabBtn.getAttribute('data-admin-tab'));
+      return;
+    }
+
+    var leadFilterBtn = e.target.closest('[data-lead-filter]');
+    if (leadFilterBtn && adminModal && !adminModal.hidden) {
+      adminLeadFilter = leadFilterBtn.getAttribute('data-lead-filter') === 'consent' ? 'consent' : 'all';
+      renderAdminLeads();
+      return;
+    }
+
     var closeAdmin = e.target.closest('[data-close-admin]');
     if (closeAdmin && adminModal && !adminModal.hidden) { closeAdminModal(); return; }
 
@@ -4182,6 +4684,7 @@
         if (priceSection && typeof priceSection.scrollIntoView === 'function') priceSection.scrollIntoView({ behavior: 'smooth' });
         return;
       }
+      if (hasLeadAccess()) { openPriceModal(opener); return; }
       openAuth(opener.getAttribute('data-auth'), opener);
       return;
     }
@@ -4286,6 +4789,77 @@
     });
   }
 
+  if (leadForm) {
+    leadForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (leadBusy) return;
+      if (!sb) {
+        showLeadFeedback('인증 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.', true);
+        return;
+      }
+      var phone = leadPhone ? leadPhone.value.trim() : '';
+      var email = leadEmail ? leadEmail.value.trim() : '';
+      var company = leadCompany ? leadCompany.value.trim() : '';
+      var consent = !!(leadConsent && leadConsent.checked);
+      if (!phone) {
+        showLeadFeedback('전화번호를 입력해 주세요.', true);
+        if (leadPhone) leadPhone.focus();
+        return;
+      }
+      if (!isValidPhone(phone)) {
+        showLeadFeedback('전화번호 형식이 올바르지 않습니다. 예: 010-1234-5678, 02-123-4567, 031-1234-5678', true);
+        if (leadPhone) leadPhone.focus();
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showLeadFeedback('이메일 주소를 정확히 입력해 주세요. (예: example@company.co.kr)', true);
+        if (leadEmail) leadEmail.focus();
+        return;
+      }
+      leadBusy = true;
+      if (leadSubmitBtn) { leadSubmitBtn.disabled = true; leadSubmitBtn.textContent = '저장 중…'; }
+      var trig = leadTrigger;
+      sb.rpc('register_price_lead', {
+        p_phone: phone,
+        p_email: email,
+        p_company: company,
+        p_consent: consent
+      }).then(function (res) {
+        leadBusy = false;
+        if (leadSubmitBtn) { leadSubmitBtn.disabled = false; leadSubmitBtn.textContent = '저장하고 단가표 바로 보기'; }
+        if (res && res.error) {
+          showLeadFeedback(leadFriendlyError(res.error), true);
+          return;
+        }
+        var row = Array.isArray(res && res.data) ? res.data[0] : (res && res.data);
+        if (!row || !row.access_token) {
+          showLeadFeedback('등록 정보를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.', true);
+          return;
+        }
+        saveLead({
+          id: row.id || null,
+          token: row.access_token,
+          phone: phone,
+          email: email,
+          company: company,
+          marketing_consent: row.marketing_consent === true,
+          marketing_consented_at: row.marketing_consented_at || null,
+          created_at: row.created_at || new Date().toISOString()
+        });
+        closeLeadModal();
+        renderAuthUI();
+        showToast(row.marketing_consent === true
+          ? '등록 완료! 이벤트·단가 안내 수신에 동의하셨습니다. 단가표를 바로 보여드릴게요.'
+          : '등록 완료! 단가표를 바로 보여드릴게요.', 3600);
+        openPriceModal(trig);
+      }).catch(function (err) {
+        leadBusy = false;
+        if (leadSubmitBtn) { leadSubmitBtn.disabled = false; leadSubmitBtn.textContent = '저장하고 단가표 바로 보기'; }
+        showLeadFeedback(leadFriendlyError(err), true);
+      });
+    });
+  }
+
   if (profileCompleteForm) {
     profileCompleteForm.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -4376,6 +4950,10 @@
   if (btnLogout) btnLogout.addEventListener('click', doLogout);
   if (pendingLogout) pendingLogout.addEventListener('click', doLogout);
   if (adminReload) adminReload.addEventListener('click', loadAdminList);
+  if (adminLeadReload) adminLeadReload.addEventListener('click', loadAdminLeads);
+  if (adminLeadCsv) adminLeadCsv.addEventListener('click', downloadAdminLeadsCsv);
+  if (footerAdminLogin) footerAdminLogin.addEventListener('click', function () { openAdminLogin(footerAdminLogin); });
+  if (leadAdminLogin) leadAdminLogin.addEventListener('click', function () { openAdminLogin(leadAdminLogin); });
   if (heroPriceBtn) heroPriceBtn.addEventListener('click', function () { openPriceModal(heroPriceBtn); });
   if (unlockedPriceBtn) unlockedPriceBtn.addEventListener('click', function () { openPriceModal(unlockedPriceBtn); });
   if (noticePriceBtn) noticePriceBtn.addEventListener('click', function () { openPriceModal(noticePriceBtn); });
@@ -4417,6 +4995,7 @@
     var activeDialog = null;
     if (profileCompleteModal && !profileCompleteModal.hidden) activeDialog = profileCompleteDialog;
     else if (modal && !modal.hidden) activeDialog = dialog;
+    else if (leadModal && !leadModal.hidden) activeDialog = leadDialog;
     else if (adminModal && !adminModal.hidden) activeDialog = adminDialog;
     else if (workModal && !workModal.hidden) activeDialog = workDialog;
     else if (priceZoomModal && !priceZoomModal.hidden) activeDialog = priceZoomDialog;
@@ -4429,6 +5008,7 @@
       // 필수 정보 완성 모달은 Esc로 닫아 우회할 수 없습니다. (저장 성공 또는 로그아웃만 닫기 가능)
       if (profileCompleteModal && !profileCompleteModal.hidden) { return; }
       if (modal && !modal.hidden) closeAuth();
+      else if (leadModal && !leadModal.hidden) closeLeadModal();
       else if (adminModal && !adminModal.hidden) closeAdminModal();
       else if (workModal && !workModal.hidden) closeWorkModal();
       else if (priceZoomModal && !priceZoomModal.hidden) closePriceZoom();
