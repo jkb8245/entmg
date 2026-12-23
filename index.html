@@ -561,6 +561,51 @@
   .price-table .pl-null{color:#94A3B8}
   .price-grade{display:inline-flex;align-items:center;height:16px;padding:0 5px;border-radius:999px;border:0;background:#EA580C;color:#FFFFFF;font-size:9.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;line-height:1;box-shadow:0 1px 2px rgba(234,88,12,.30)}
   .price-grade.plain{display:inline;height:auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#334155;font-size:10.5px;font-weight:600}
+
+  /* ---------- 단가표 분류: 세부 칩(스탠드/벽걸이) ---------- */
+  .price-subfilter{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-2px 0 10px}
+  .price-chip{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 12px;border:1px solid #CBD5E1;border-radius:999px;background:#fff;color:#475569;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s ease,color .15s ease,border-color .15s ease}
+  .price-chip:hover{background:#F1F5F9;color:#0F2D54}
+  .price-chip[aria-pressed="true"]{color:#fff;font-weight:800}
+  .price-chip[data-price-shape="전체"][aria-pressed="true"]{background:#0F2D54;border-color:#0F2D54}
+  .price-chip[data-price-shape="스탠드"][aria-pressed="true"]{background:#1D4ED8;border-color:#1D4ED8}
+  .price-chip[data-price-shape="벽걸이"][aria-pressed="true"]{background:#0F766E;border-color:#0F766E}
+  .price-chip-dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+  .price-chip-dot.dot-stand{background:#1D4ED8}
+  .price-chip-dot.dot-wall{background:#0F766E}
+  .price-chip[aria-pressed="true"] .price-chip-dot{background:#fff}
+
+  /* ---------- 단가표 그룹 헤더 (한 장 표 & 카드 공통) ---------- */
+  .price-table tbody tr.price-group-row td{padding:5px 6px;background:#0F2D54;color:#fff;border:1px solid #0F2D54;text-align:left;font-size:11px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;line-height:1.25}
+  .price-table tbody tr.price-group-row:hover td{background:#0F2D54}
+  .price-table tbody tr.price-group-row.grp-ceil td{background:#6D28D9;border-color:#6D28D9}
+  .price-table tbody tr.price-group-row.grp-ceil:hover td{background:#6D28D9}
+  .price-table tbody tr.price-group-row.grp-opt td{background:#E2E8F0;border-color:#CBD5E1;color:#475569;font-size:10px;font-weight:700}
+  .price-table tbody tr.price-group-row.grp-opt:hover td{background:#E2E8F0}
+  .price-group-count{margin-left:6px;font-size:10px;font-weight:700;opacity:.82}
+  .price-table tbody tr.price-subgroup-row td{padding:4px 6px;background:#F1F5F9;border:1px solid #CBD5E1;text-align:left;white-space:nowrap;line-height:1.25}
+  .price-table tbody tr.price-subgroup-row:hover td{background:#F1F5F9}
+  .price-shape-badge{display:inline-flex;align-items:center;justify-content:center;height:15px;padding:0 5px;border-radius:4px;color:#fff;font-size:9px;font-weight:800;line-height:1;letter-spacing:-.01em;vertical-align:middle}
+  .price-shape-badge.shape-stand{background:#1D4ED8}
+  .price-shape-badge.shape-wall{background:#0F766E}
+  .price-subgroup-row .price-group-count{color:#334155;opacity:.9}
+  .price-table tbody tr[data-ri]{cursor:pointer}
+  .price-table tbody tr[data-ri]:focus-visible{outline:2px solid #0F2D54;outline-offset:-2px}
+
+  /* ---------- 카드 보기에서의 그룹 헤더 ---------- */
+  .price-modal.view-card .price-table tbody tr.price-group-row{display:block;border:0;border-radius:10px;padding:8px 12px;background:#0F2D54;box-shadow:none;column-gap:0}
+  .price-modal.view-card .price-table tbody tr.price-group-row.grp-ceil{background:#6D28D9}
+  .price-modal.view-card .price-table tbody tr.price-group-row.grp-opt{background:#E2E8F0}
+  .price-modal.view-card .price-table tbody tr.price-group-row td{display:flex;align-items:center;gap:8px;justify-content:flex-start;width:auto;padding:0;border:0;background:transparent;color:#fff;font-size:14.5px;font-weight:800;text-align:left}
+  .price-modal.view-card .price-table tbody tr.price-group-row.grp-opt td{color:#475569}
+  .price-modal.view-card .price-table tbody tr.price-group-row td::before{display:none}
+  .price-modal.view-card .price-table tbody tr.price-group-row:hover td{background:transparent}
+  .price-modal.view-card .price-table tbody tr.price-subgroup-row{display:block;border:0;border-left:3px solid #1D4ED8;border-radius:8px;padding:6px 12px;background:#F1F5F9;box-shadow:none;column-gap:0}
+  .price-modal.view-card .price-table tbody tr.price-subgroup-row.sub-wall{border-left-color:#0F766E}
+  .price-modal.view-card .price-table tbody tr.price-subgroup-row td{display:flex;align-items:center;gap:8px;justify-content:flex-start;width:auto;padding:0;border:0;background:transparent;color:#334155;font-size:13px;font-weight:700;text-align:left}
+  .price-modal.view-card .price-table tbody tr.price-subgroup-row td::before{display:none}
+  .price-modal.view-card .price-table tbody tr.price-subgroup-row:hover td{background:transparent}
+  .price-modal.view-card .price-shape-badge{height:19px;padding:0 7px;font-size:11px;border-radius:5px}
   .price-state-msg{padding:30px 12px;text-align:center;color:#475569;font-size:14.5px;line-height:1.6;border:1px dashed #94A3B8;border-radius:12px;background:#F8FAFC}
   .price-modal-note{margin:12px 0 0;font-size:12.5px;color:#475569;line-height:1.6}
 
@@ -586,6 +631,34 @@
   .price-modal.view-card .price-table tbody td.pl-cat .price-cat,.price-modal.view-card .price-table tbody td.pl-grade-badge .price-grade{height:25px;padding:0 10px;font-size:12.5px;border-radius:999px}
   .price-modal.view-card .price-sub{display:block;margin-top:2px;font-size:12px;font-weight:600;color:#475569;line-height:1.45}
   .price-modal.view-card .price-sub.price-note{color:#475569}
+
+  /* ---------- 단가표 행 확대 보기 모달 (클릭/탭 → 그 모델만 크게) ---------- */
+  .modal-layer.price-zoom-layer{z-index:110}
+  .price-zoom-modal{max-width:440px;width:100%;padding:26px 22px 20px;background:#fff;border-radius:22px;border:1px solid #CBD5E1;box-shadow:0 30px 80px rgba(5,24,48,.45)}
+  .pzoom-badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding-right:40px}
+  .pzoom-badge{display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 10px;border-radius:7px;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;line-height:1}
+  .pzoom-badge.pz-group{background:#0F2D54}
+  .pzoom-badge.pz-group.pz-cool{background:#1E3A8A}
+  .pzoom-badge.pz-stand{background:#1D4ED8}
+  .pzoom-badge.pz-wall{background:#0F766E}
+  .pzoom-badge.pz-ceil{background:#6D28D9}
+  .pzoom-badge.pz-opt{background:#475569}
+  .pzoom-badge.pz-grade{background:#EA580C}
+  .pzoom-model{margin:0 0 6px;font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.28;color:#0F172A;word-break:break-word}
+  .pzoom-summary{margin:0 0 2px;font-size:15.5px;font-weight:800;color:#334155}
+  .pzoom-section{margin:0 0 14px;font-size:12.5px;font-weight:600;color:#64748B;line-height:1.5}
+  .pzoom-main{display:flex;flex-direction:column;gap:2px;margin:0 0 10px;padding:13px 16px;border-radius:14px;background:#F8FAFC;border:1px solid #CBD5E1}
+  .pzoom-main-label{font-size:13px;font-weight:800;color:#334155;letter-spacing:.02em}
+  .pzoom-main-value{font-size:32px;font-weight:900;color:#000000;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .pzoom-sub{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+  .pzoom-sub-item{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;border:1px solid #E2E8F0;background:#fff}
+  .pzoom-sub-label{font-size:12.5px;font-weight:700;color:#64748B}
+  .pzoom-sub-value{font-size:20px;font-weight:700;color:#0F172A;font-variant-numeric:tabular-nums;line-height:1.2}
+  .pzoom-actions{display:grid;grid-template-columns:1fr auto;gap:8px}
+  .pzoom-tel{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 14px;border-radius:12px;background:#0F2D54;color:#fff;font-size:15px;font-weight:800;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .pzoom-tel:hover{background:#0B2445}
+  .pzoom-close{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:12px;border:1px solid #CBD5E1;background:#fff;color:#334155;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .pzoom-close:hover{background:#F1F5F9}
 
   /* ---------- 2027년 모델명 변경 공지 모달 ---------- */
   .n27-modal{max-width:1060px;background:#fff}
@@ -681,21 +754,30 @@
     .price-toolbar{gap:8px}
     .price-filter{gap:4px;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
     .price-filter::-webkit-scrollbar{display:none}
-    .price-filter-btn{padding:0 12px;font-size:13.5px}
+    .price-filter-btn{padding:0 12px;font-size:13.5px;min-height:40px}
     .price-filter-btn[aria-pressed="true"]{border-radius:8px}
     .price-search{flex:1 1 100%;max-width:none;padding-bottom:0}
-    .price-meta-row{gap:6px}
+    .price-search input{min-height:38px}
+    .price-meta-row{gap:6px;flex-wrap:nowrap}
+    .price-result-meta{flex:1 1 auto;min-width:0;line-height:1.3}
     .price-view-btn{min-height:34px;padding:0 12px;font-size:12.5px}
-    .price-modal .modal-desc{font-size:13.5px;line-height:1.5;margin:0 0 10px}
+    .price-modal .modal-desc{font-size:13px;line-height:1.45;margin:0 0 8px}
+    .price-modal .modal-brand{margin-bottom:8px}
     /* 한 장 표: 모바일에서도 한 화면에 최대한 많은 행이 보이도록 촘촘하게 */
     .price-table-wrap{max-height:62vh;border-radius:8px}
     .price-table{font-size:10.5px}
-    .price-table thead th{font-size:10px;padding:4px 5px}
+    .price-table thead th{font-size:10px;padding:6px 5px}
+    .price-table tbody td{padding:8px 5px}
     .price-table td.pl-model strong{font-size:10.5px}
     .price-table .pl-main{font-size:11px}
-    .price-cat{height:14px;padding:0 4px;font-size:9px;border-radius:4px}
-    .price-grade{height:14px;padding:0 4px;font-size:9px}
-    .price-grade.plain{font-size:10px;height:auto;padding:0;border-radius:0}
+    .price-cat{height:16px;padding:0 4px;font-size:9px;border-radius:4px}
+    .price-grade{height:16px;padding:0 4px;font-size:9px}
+    .price-grade.plain{font-size:10.5px;height:auto;padding:0;border-radius:0}
+    .price-table tbody tr.price-group-row td{padding:5px 5px;font-size:10.5px}
+    .price-table tbody tr.price-subgroup-row td{padding:4px 5px}
+    .price-table tbody tr.price-group-row.grp-opt td{font-size:9.5px}
+    .price-chip{min-height:30px;padding:0 11px;font-size:12px}
+    .price-subfilter{margin:-4px 0 8px}
     .price-modal.view-card .price-table-wrap{max-height:58vh}
     .n27-modal{padding:24px 16px calc(18px + env(safe-area-inset-bottom))}
     .n27-modal h2{font-size:21px}
@@ -713,11 +795,27 @@
     .n27-table tbody td.n27-model::before{display:none}
     .n27-table tbody td.n27-model strong{font-size:15px}
   }
+  @media (max-width:480px){
+    /* 한 장 표: 390px 폭에서도 가로 스크롤 없이 한 폭에 쏙 (구분 배지는 그룹 헤더가 대신 표시) */
+    .price-modal.view-sheet{padding:14px 6px calc(18px + env(safe-area-inset-bottom))}
+    .price-modal.view-sheet h2{font-size:20px;margin-bottom:4px}
+    .price-modal.view-sheet .price-view-btn{min-height:32px}
+    .price-modal.view-sheet .price-subfilter{margin:-2px 0 8px}
+    .price-modal.view-sheet .price-table th[data-col="category"],
+    .price-modal.view-sheet .price-table td.pl-cat{display:none}
+    .price-modal.view-sheet .price-table tbody td{padding:8px 4px}
+    .price-modal.view-sheet .price-table thead th{padding:6px 4px}
+    .price-modal.view-sheet .price-table td.pl-model{white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+    .price-modal.view-sheet .price-table td.pl-model strong{font-size:10.5px;line-height:1.2}
+  }
   @media (max-width:520px){
     .modal{max-height:92vh}
     .modal-wide{max-width:none;padding:24px 16px calc(18px + env(safe-area-inset-bottom))}
     .admin-table-wrap{max-height:46vh}
     .price-modal h2{font-size:21px}
+    .modal-layer.price-zoom-layer{align-items:center;padding:14px}
+    .price-zoom-modal{max-width:440px;border-radius:22px;padding:24px 18px calc(16px + env(safe-area-inset-bottom))}
+    .pzoom-model{font-size:22px}
   }
 </style>
 </head>
@@ -1177,16 +1275,20 @@
     <h2 id="priceTitle">도매 단가표</h2>
     <p class="modal-desc">자재·설치비 포함 도매 단가표입니다. 승인된 거래처 회원만 열람할 수 있으며, 대외 공개·무단 전재를 금합니다.</p>
     <div class="price-toolbar">
-      <div class="price-filter" role="group" aria-label="구분 필터">
-        <button type="button" class="price-filter-btn" data-price-cat="전체" aria-pressed="true">전체</button>
-        <button type="button" class="price-filter-btn" data-price-cat="스탠드" aria-pressed="false">스탠드</button>
-        <button type="button" class="price-filter-btn" data-price-cat="벽걸이" aria-pressed="false">벽걸이</button>
-        <button type="button" class="price-filter-btn" data-price-cat="천장형" aria-pressed="false">천장형</button>
-        <button type="button" class="price-filter-btn" data-price-cat="옵션" aria-pressed="false">옵션</button>
+      <div class="price-filter" role="group" aria-label="분류 필터">
+        <button type="button" class="price-filter-btn" data-price-group="전체" aria-pressed="true">전체</button>
+        <button type="button" class="price-filter-btn" data-price-group="냉난방기" aria-pressed="false">냉난방기</button>
+        <button type="button" class="price-filter-btn" data-price-group="냉전" aria-pressed="false">냉전</button>
+        <button type="button" class="price-filter-btn" data-price-group="천장형" aria-pressed="false">천장형</button>
       </div>
       <div class="price-search">
         <input type="search" id="priceSearch" placeholder="모델명·키워드 검색 (예: 6평 벽걸이 냉전, 1등급, 천장형 23평)" autocomplete="off" enterkeyhint="search" aria-label="모델명 검색">
       </div>
+    </div>
+    <div class="price-subfilter" id="priceSubFilter" role="group" aria-label="세부 분류" hidden>
+      <button type="button" class="price-chip" data-price-shape="전체" aria-pressed="true">전체</button>
+      <button type="button" class="price-chip" data-price-shape="스탠드" aria-pressed="false"><span class="price-chip-dot dot-stand"></span>스탠드</button>
+      <button type="button" class="price-chip" data-price-shape="벽걸이" aria-pressed="false"><span class="price-chip-dot dot-wall"></span>벽걸이</button>
     </div>
     <div class="price-meta-row">
       <p class="price-result-meta" id="priceResultMeta" aria-live="polite"></p>
@@ -1217,6 +1319,32 @@
     </div>
     <div class="price-state-msg" id="priceStateMsg" role="status" aria-live="polite">불러오는 중…</div>
     <p class="price-modal-note">※ 2026년 12월 도매 단가표 기준입니다. 계산값 = 자재포함 + 설치비×1.3(일부 품목 1.5), 천원올림은 계산값을 천원 단위로 올림한 금액입니다. 소비자가는 참고용이며, 정확한 견적·재고는 단가문의 031-565-7371 / 설치문의 010-5254-4496로 문의해 주세요.</p>
+  </div>
+</div>
+
+<!-- ===== 단가표 행 확대 보기 모달 ===== -->
+<div class="modal-layer price-zoom-layer" id="priceZoomModal" hidden>
+  <div class="modal-backdrop" data-close-pzoom></div>
+  <div class="modal price-zoom-modal" role="dialog" aria-modal="true" aria-labelledby="priceZoomTitle">
+    <button type="button" class="modal-close" data-close-pzoom aria-label="닫기">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="pzoom-badges" id="priceZoomBadges"></div>
+    <h3 class="pzoom-model" id="priceZoomTitle"></h3>
+    <p class="pzoom-summary" id="priceZoomSummary"></p>
+    <p class="pzoom-section" id="priceZoomSection"></p>
+    <div class="pzoom-main">
+      <span class="pzoom-main-label">자재포함</span>
+      <strong class="pzoom-main-value" id="priceZoomMain">-</strong>
+    </div>
+    <div class="pzoom-sub">
+      <div class="pzoom-sub-item"><span class="pzoom-sub-label">자재제외</span><strong class="pzoom-sub-value" id="priceZoomWithout">-</strong></div>
+      <div class="pzoom-sub-item"><span class="pzoom-sub-label">자재</span><strong class="pzoom-sub-value" id="priceZoomMaterial">-</strong></div>
+    </div>
+    <div class="pzoom-actions">
+      <a class="pzoom-tel" href="tel:031-565-7371">단가문의 031-565-7371</a>
+      <button type="button" class="pzoom-close" data-close-pzoom>닫기</button>
+    </div>
   </div>
 </div>
 
@@ -1511,6 +1639,16 @@
 
   var priceModal = document.getElementById('priceModal');
   var priceDialog = priceModal ? priceModal.querySelector('.modal') : null;
+  var priceZoomModal = document.getElementById('priceZoomModal');
+  var priceZoomDialog = priceZoomModal ? priceZoomModal.querySelector('.price-zoom-modal') : null;
+  var priceZoomBadges = document.getElementById('priceZoomBadges');
+  var priceZoomTitle = document.getElementById('priceZoomTitle');
+  var priceZoomSummary = document.getElementById('priceZoomSummary');
+  var priceZoomSection = document.getElementById('priceZoomSection');
+  var priceZoomMain = document.getElementById('priceZoomMain');
+  var priceZoomWithout = document.getElementById('priceZoomWithout');
+  var priceZoomMaterial = document.getElementById('priceZoomMaterial');
+  var lastPriceZoomTrigger = null;
   var priceSearch = document.getElementById('priceSearch');
   var priceTableWrap = document.getElementById('priceTableWrap');
   var priceTableBody = document.getElementById('priceTableBody');
@@ -1702,7 +1840,7 @@
   };
 
   function syncBodyLock() {
-    var open = (modal && !modal.hidden) || (adminModal && !adminModal.hidden) || (workModal && !workModal.hidden) || (priceModal && !priceModal.hidden) || (pwaModal && !pwaModal.hidden) || (model2027Modal && !model2027Modal.hidden);
+    var open = (modal && !modal.hidden) || (adminModal && !adminModal.hidden) || (workModal && !workModal.hidden) || (priceModal && !priceModal.hidden) || (priceZoomModal && !priceZoomModal.hidden) || (pwaModal && !pwaModal.hidden) || (model2027Modal && !model2027Modal.hidden);
     document.body.classList.toggle('modal-open', !!open);
   }
 
@@ -2352,9 +2490,14 @@
   var priceRows = [];
   var priceLoaded = false;
   var priceLoading = false;
-  var priceCategory = '전체';
+  var priceGroup = '전체';
+  var priceShape = '전체';
   var priceKeyword = '';
   var priceView = 'sheet';
+  var PRICE_GROUP_ORDER = ['냉난방기', '냉전', '천장형', '옵션', '기타'];
+  var PRICE_SHAPE_ORDER = ['스탠드', '벽걸이'];
+  var PRICE_COOL_PREFIXES = ['DASB-', 'EASB-', 'DAMC-', 'CPV-A', 'CP-755', 'CP-1008AX', 'CP-1508AX', 'CP-2008AX', 'DLCF', 'DARB-', 'DARC-', 'AARB-', 'IARB-'];
+  var PRICE_HP_PREFIXES = ['CX-', 'CP-1008HX', 'CP-1508HX', 'DAMQ-', 'DSQC', 'DSQD', 'CSV-', 'DARP-', 'DARQ-', 'DALQ-'];
 
   // 모델별 검색 키워드 매핑 (11월 단가표 노란색 셀 키워드 · 가격 정보 없음)
   var PRICE_KEYWORDS = {"DARB-0061GAWSD":["1등급 벽걸이 냉전","1등급 벽걸이","6평벽걸이냉전"],"DARB-0081GAWSD":["1등급 벽걸이 냉전","1등급 벽걸이","8평벽걸이냉전"],"DASB-0163XAWMD":["16평냉전 스탠드","가정용16평 스탠드"],"DARC-0081CAWSD":["1등급 벽걸이 냉전","1등급 벽걸이","8평벽걸이냉전"],"DASB-0181XAWMD":["18평냉전 스탠드","가정용18평 스탠드"],"DARC-0101CAWSD":["1등급 벽걸이 냉전","1등급 벽걸이","10평벽걸이냉전"],"DASB-0231XAWMD":["23평냉전 스탠드","가정용23평 스탠드"],"DARB-0062GDWSD":["5등급 벽걸이 6평","6평 벽걸이 냉전"],"IARB-0062FAWSD":["5등급 벽걸이 6평","6평 벽걸이 냉전"],"DASB-0163XAWMDGH":["16평냉전 투인원","가정용16평 투인원"],"AARB-0081FAWSD":["5등급 벽걸이 8평","8평 벽걸이 냉전"],"DASB-0181XAWMDGH":["18평냉전 투인원","가정용18평 투인원"],"DASB-0231XAWMDGH":["23평냉전 투인원","가정용23평 투인원"],"EASB-0161RHAMD":["1등급 16평 냉전 스탠드","가정용 1등급 스탠드"],"DARB-0102GDWSD":["5등급 벽걸이 10평","10평 벽걸이 냉전"],"EASB-0161RHAMDG":["1등급 16평 냉전 투인원","가정용 1등급 투인원"],"DARB-0132GDWSD":["13평벽걸이 냉전","벽걸이냉전 13평","벽걸이 냉전"],"DAMC-0653DAWSD":["16평 냉전스탠드","16평 업소용 냉전스탠드"],"DARB-0162GDWSD":["16평벽걸이 냉전","벽걸이냉전 16평","벽걸이 냉전"],"DAMC-0723DAWSD":["18평 냉전스탠드","18평 업소용 냉전스탠드"],"CSV-Q077A":["1등급 벽걸이냉난방기","7평 1등급 벽걸이냉난방기","벽걸이냉난방기 1등급"],"CSV-Q097A":["1등급 벽걸이냉난방기","9평 1등급 벽걸이냉난방기","벽걸이냉난방기1등급"],"CSV-Q076B":["5등급 벽걸이냉난방기","7평 5등급 벽걸이냉난방기","벽걸이냉난방기 5등급"],"DAMC-1101EAWSD":["30평 냉전스탠드","30평 업소용 냉전스탠드"],"CSV-Q096B":["5등급 벽걸이냉난방기","9평 5등급 벽걸이냉난방기","벽걸이냉난방기 5등급"],"DAMC-1451EAWSX":["40평 냉전스탠드","40평 업소용 냉전스탠드"],"CSV-Q117A":["1등급 벽걸이냉난방기","11평 1등급 벽걸이냉난방기","벽걸이냉난방기1등급"],"CP-755AXE":["정속형 58평 냉전 스탠드 58이나 60평 스탠드냉전"],"CSV-Q116B":["실내코드 11평 벽걸이냉난방기","11평 냉난방기 벽걸이"],"CP-1008AXD":["정속형 85평 스탠드냉전 대형 스탠드 냉전"],"CP-1508AXD":["정속형 115평 대형 냉전스탠드","대형 스탠드 냉전"],"CSV-Q136B":["실내코드 13평 벽걸이냉난방기","13평 벽걸이 냉난방기"],"CP-2008AX":["정속형 165평 대형 냉전 스탠드","대형 냉전 스탠드"],"CSV-Q166B":["실내코드 16평 벽걸이냉난방기","16평 냉난방기 벽걸이"],"DARP-0071GAWSD":["5등급 벽걸이냉난방기","7평 5등급 벽걸이냉난방기","벽걸이냉난방기 5등급"],"DARP-0091GAWSD":["5등급 벽걸이냉난방기","9평 5등급 벽걸이냉난방기","벽걸이냉난방기 5등급"],"DLCF2301LAWWSX":["60평 인버터 냉전 스탠드","인버터 냉전 스탠드","대형 스탠드"],"DLCF2901LAWWSX":["80평 인버터 냉전 스탠드","인버터 냉전 스탠드","대형 스탠드"],"DARP-0121GAWSD":["5등급 벽걸이냉난방기","12평 5등급 벽걸이냉난방기","벽걸이냉난방기 5등급"],"DARP-0141GAWSD":["5등급 벽걸이냉난방기","14평 5등급 벽걸이냉난방기","벽걸이냉난방기 5등급"],"CX-1005FX":["85평 히트펌프 85평 스탠드냉난방기","대형냉난방기 스탠드"],"DARP-0161GAWSD":["5등급 벽걸이냉난방기","16평 5등급 벽걸이냉난방기","벽걸이냉난방기 5등급"],"CP-1008HX":["85평 전기식 85평 스탠드냉난방기","대형냉난방기 스탠드"],"CP-1508HXD":["115평 전기식 115평 스탠드냉난방기","대형냉난방기 스탠드"],"DATQ-0851GASD":["천장형 23평","천장형 23평 냉난방기"],"DATQ1101GAWWSX":["천장형 30평","천장형 30평 냉난방기"],"DAMQ-0653DAWSD":["16평 냉난방기","16평 스탠드 냉난방기"],"DTQE401LAWWSX":["천장형 40평","천장형 40평 냉난방기"],"DAMQ-0723DAWSD":["18평 냉난방기","18평 스탠드 냉난방기","18평 냉난방기 업소용"],"DATQ-1451GAWSX":["천장형 40평","천장형 40평 냉난방기"],"DAMQ-0853DAWSD":["23평 냉난방기","23평 스탠드 냉난방기","23평 냉난방기 업소용"],"DSQC161XAWWSD":["16평 냉난방기","16평 스탠드 냉난방기","에어로냉난방기"],"DSQD181XAWWSD":["18평 냉난방기","18평 스탠드 냉난방기","에어로냉난방기"],"DSQD231XAWWSD":["23평 냉난방기","23평 스탠드 냉난방기","에어로냉난방기"],"DAMQ-0902LAWSD":["25평 스탠드 냉난방기 25평","냉난방기 25평"],"DAMQ-1101EAWSD":["30평 스탠드 냉난방기 스탠드냉난방기 30평","단상 스탠드냉난방기"],"DAMQ-1101EAWSX":["30평 스탠드 냉난방기 스탠드냉난방기 30평","삼상 스탠드냉난방기"],"DALQ-2302LAWSX":["60평 인버터 냉난방기","60평 스탠드 냉난방기"],"DAMQ-1452KAWSX":["40평 스탠드 냉난방기 스탠드냉난방기 40평","스탠드냉난방기"],"DAMQ-1451EAWSX":["40평 스탠드 냉난방기 스탠드냉난방기 40평","삼상 스탠드냉난방기"],"DALQ-2902LAWSX":["80평 인버터 냉난방기","80평 스탠드 냉난방기"]};
@@ -2480,10 +2623,41 @@
   }
 
   function syncPriceFilterButtons() {
-    var btns = document.querySelectorAll('[data-price-cat]');
+    var btns = document.querySelectorAll('[data-price-group]');
     Array.prototype.forEach.call(btns, function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-price-cat') === priceCategory ? 'true' : 'false');
+      b.setAttribute('aria-pressed', b.getAttribute('data-price-group') === priceGroup ? 'true' : 'false');
     });
+    var sub = document.getElementById('priceSubFilter');
+    var showSub = (priceGroup === '냉난방기' || priceGroup === '냉전');
+    if (sub) sub.hidden = !showSub;
+    var sbtns = document.querySelectorAll('[data-price-shape]');
+    Array.prototype.forEach.call(sbtns, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-price-shape') === priceShape ? 'true' : 'false');
+    });
+  }
+
+  // 행 자동 분류: section·category·model_name 만으로 판별 (SQL 수정 없음)
+  //  천장형 → 옵션 → 냉전(냉전·냉방전용 또는 냉전 모델코드) → 냉난방기(냉난방·히트펌프 또는 냉난방 모델코드)
+  function priceClassOf(r) {
+    if (r._priceClass) return r._priceClass;
+    var cat = String(r.category || '').trim();
+    var sec = String(r.section || '');
+    var name = String(r.model_name || '').trim().toUpperCase();
+    var shape = (cat === '스탠드' || cat === '벽걸이' || cat === '천장형' || cat === '옵션') ? cat : (cat || '기타');
+    var cls;
+    if (cat === '천장형' || /천장|천정/.test(sec)) {
+      cls = { group: '천장형', shape: '천장형' };
+    } else if (cat === '옵션') {
+      cls = { group: '옵션', shape: '옵션' };
+    } else if (/냉전|냉방전용/.test(sec) || PRICE_COOL_PREFIXES.some(function (p) { return name.indexOf(p) === 0; })) {
+      cls = { group: '냉전', shape: shape };
+    } else if (/냉난방|히트펌프/.test(sec) || PRICE_HP_PREFIXES.some(function (p) { return name.indexOf(p) === 0; })) {
+      cls = { group: '냉난방기', shape: shape };
+    } else {
+      cls = { group: '기타', shape: shape };
+    }
+    r._priceClass = cls;
+    return cls;
   }
 
   function priceFriendlyError(err) {
@@ -2537,12 +2711,14 @@
     var hasQuery = !!(qNorm || qModel);
     var scored = [];
     priceRows.forEach(function (r, idx) {
-      if (priceCategory !== '전체' && r.category !== priceCategory) return;
-      if (!hasQuery) { scored.push({ r: r, idx: idx, modelHit: false, score: 0 }); return; }
+      var cls = priceClassOf(r);
+      if (priceGroup !== '전체' && cls.group !== priceGroup) return;
+      if ((priceGroup === '냉난방기' || priceGroup === '냉전') && priceShape !== '전체' && cls.shape !== priceShape) return;
+      if (!hasQuery) { scored.push({ r: r, idx: idx, cls: cls, modelHit: false, score: 0 }); return; }
       var doc = priceSearchDoc(r);
       var modelHit = !!qModel && (doc.modelName.indexOf(qModel) !== -1 || doc.modelCode.indexOf(qModel) !== -1);
       var score = priceMatchScore(doc, tokens, qNorm);
-      if (modelHit || score >= 0.5) scored.push({ r: r, idx: idx, modelHit: modelHit, score: score });
+      if (modelHit || score >= 0.5) scored.push({ r: r, idx: idx, cls: cls, modelHit: modelHit, score: score });
     });
     if (!scored.length) {
       setPriceStateMessage('조건에 맞는 모델이 없습니다. 검색어나 구분을 바꿔 보세요.');
@@ -2554,8 +2730,19 @@
         if (b.score !== a.score) return b.score - a.score;
         return a.idx - b.idx;
       });
+    } else {
+      scored.sort(function (a, b) {
+        var ga = PRICE_GROUP_ORDER.indexOf(a.cls.group); if (ga < 0) ga = 99;
+        var gb = PRICE_GROUP_ORDER.indexOf(b.cls.group); if (gb < 0) gb = 99;
+        if (ga !== gb) return ga - gb;
+        var sa = (a.cls.group === '냉난방기' || a.cls.group === '냉전') ? PRICE_SHAPE_ORDER.indexOf(a.cls.shape) : 0;
+        var sb = (b.cls.group === '냉난방기' || b.cls.group === '냉전') ? PRICE_SHAPE_ORDER.indexOf(b.cls.shape) : 0;
+        if (sa < 0) sa = 9;
+        if (sb < 0) sb = 9;
+        if (sa !== sb) return sa - sb;
+        return a.idx - b.idx;
+      });
     }
-    var list = scored.map(function (x) { return x.r; });
     var colVis = {};
     Array.prototype.forEach.call(document.querySelectorAll('.price-table thead th[data-col]'), function (th) {
       var key = th.getAttribute('data-col');
@@ -2567,8 +2754,43 @@
       th.hidden = !on;
     });
     function hiddenAttr(key) { return colVis[key] === false ? ' hidden' : ''; }
+    var visibleColCount = 0;
+    Object.keys(colVis).forEach(function (k) { if (colVis[k] !== false) visibleColCount++; });
+    if (visibleColCount < 1) visibleColCount = 1;
+
+    var groupTotals = {}, subTotals = {};
+    if (!hasQuery) {
+      scored.forEach(function (x) {
+        groupTotals[x.cls.group] = (groupTotals[x.cls.group] || 0) + 1;
+        if (x.cls.group === '냉난방기' || x.cls.group === '냉전') {
+          var sk = x.cls.group + '|' + x.cls.shape;
+          subTotals[sk] = (subTotals[sk] || 0) + 1;
+        }
+      });
+    }
+
     var html = '';
-    list.forEach(function (r) {
+    var lastGroup = '', lastShape = '';
+    var list = scored;
+    scored.forEach(function (x) {
+      var r = x.r, cls = x.cls;
+      if (!hasQuery) {
+        if (cls.group !== lastGroup) {
+          lastGroup = cls.group;
+          lastShape = '';
+          var gCls = cls.group === '냉난방기' ? 'grp-hp' : cls.group === '냉전' ? 'grp-cool' : cls.group === '천장형' ? 'grp-ceil' : cls.group === '옵션' ? 'grp-opt' : 'grp-etc';
+          var gLabel = cls.group === '냉전' ? '냉전 (냉방전용)' : cls.group;
+          html += '<tr class="price-group-row ' + gCls + '" data-group="' + esc(cls.group) + '"><td colspan="' + visibleColCount + '"><span class="price-group-title">' + esc(gLabel) + '</span><span class="price-group-count">' + (groupTotals[cls.group] || 0) + '개</span></td></tr>';
+        }
+        if (cls.group === '냉난방기' || cls.group === '냉전') {
+          if (cls.shape !== lastShape) {
+            lastShape = cls.shape;
+            var sCls = cls.shape === '스탠드' ? 'shape-stand' : cls.shape === '벽걸이' ? 'shape-wall' : 'shape-etc';
+            var subTag = cls.shape === '스탠드' ? 'sub-stand' : cls.shape === '벽걸이' ? 'sub-wall' : 'sub-etc';
+            html += '<tr class="price-subgroup-row ' + subTag + '" data-group="' + esc(cls.group) + '" data-shape="' + esc(cls.shape) + '"><td colspan="' + visibleColCount + '"><span class="price-shape-badge ' + sCls + '">' + esc(cls.shape || '기타') + '</span><span class="price-group-count">' + (subTotals[cls.group + '|' + cls.shape] || 0) + '개</span></td></tr>';
+          }
+        }
+      }
       var sub = '';
       if (r.section) sub += '<span class="price-sub">' + esc(r.section) + '</span>';
       if (r.note) sub += '<span class="price-sub price-note">' + esc(r.note) + '</span>';
@@ -2578,9 +2800,10 @@
       var gradeRaw = (r.energy_grade === null || r.energy_grade === undefined) ? '' : String(r.energy_grade).trim();
       var gradeBadge = gradeRaw !== '' && (gradeRaw === '1' || gradeRaw.indexOf('1/') === 0);
       var modelTip = [r.section, r.note].filter(Boolean).join(' · ');
-      html += '<tr>' +
+      var modelHtml = esc(r.model_name || '-').replace(/\(/g, '<wbr>(');
+      html += '<tr data-ri="' + x.idx + '" tabindex="0">' +
         '<td class="pl-left pl-cat" data-label="구분"' + hiddenAttr('category') + '><span class="price-cat' + catCls + '">' + esc(r.category || '-') + '</span></td>' +
-        '<td class="pl-left pl-model" data-label="모델명"' + hiddenAttr('model_name') + (modelTip ? ' title="' + esc(modelTip) + '"' : '') + '><strong>' + esc(r.model_name || '-') + '</strong>' + sub + '</td>' +
+        '<td class="pl-left pl-model" data-label="모델명"' + hiddenAttr('model_name') + (modelTip ? ' title="' + esc(modelTip) + '"' : '') + '><strong>' + modelHtml + '</strong>' + sub + '</td>' +
         '<td data-label="평형"' + hiddenAttr('capacity') + '>' + (r.capacity ? esc(r.capacity) : '<span class="pl-null">-</span>') + '</td>' +
         '<td data-label="자재제외"' + hiddenAttr('price_without_material') + '>' + priceCell(r.price_without_material, 'pl-amt') + '</td>' +
         '<td data-label="자재"' + hiddenAttr('material_price') + '>' + priceCell(r.material_price, 'pl-amt') + '</td>' +
@@ -2607,30 +2830,88 @@
     if (!priceModal) return;
     priceModal.hidden = false;
     syncBodyLock();
-    priceCategory = '전체';
+    priceGroup = '전체';
+    priceShape = '전체';
     priceKeyword = '';
     priceView = 'sheet';
     if (priceSearch) priceSearch.value = '';
     syncPriceFilterButtons();
     syncPriceView();
+    if (priceTableWrap) priceTableWrap.scrollTop = 0;
     if (priceLoaded) { renderPriceTable(); return; }
     loadPriceList();
   }
 
   function closePriceModal() {
     if (!priceModal || priceModal.hidden) return;
+    closePriceZoom();
     priceModal.hidden = true;
     syncBodyLock();
     if (lastPriceTrigger && typeof lastPriceTrigger.focus === 'function') lastPriceTrigger.focus();
     lastPriceTrigger = null;
   }
 
+  // 행 클릭(탭) → 그 모델 1건만 크게 확대
+  function openPriceZoom(idx, trigger) {
+    var r = priceRows[idx];
+    if (!r || !priceZoomModal) return;
+    var cls = priceClassOf(r);
+    var badges = '';
+    if (cls.group === '천장형') {
+      badges += '<span class="pzoom-badge pz-ceil">천장형</span>';
+    } else if (cls.group === '옵션') {
+      badges += '<span class="pzoom-badge pz-opt">옵션</span>';
+    } else if (cls.group === '냉난방기' || cls.group === '냉전') {
+      badges += '<span class="pzoom-badge pz-group' + (cls.group === '냉전' ? ' pz-cool' : '') + '">' + esc(cls.group) + '</span>';
+      var shapeCls = cls.shape === '스탠드' ? 'pz-stand' : cls.shape === '벽걸이' ? 'pz-wall' : cls.shape === '천장형' ? 'pz-ceil' : 'pz-opt';
+      badges += '<span class="pzoom-badge ' + shapeCls + '">' + esc(cls.shape || cls.group) + '</span>';
+    } else {
+      badges += '<span class="pzoom-badge pz-group">' + esc(cls.group) + '</span>';
+    }
+    var gradeRaw = (r.energy_grade === null || r.energy_grade === undefined) ? '' : String(r.energy_grade).trim();
+    if (gradeRaw === '1' || gradeRaw.indexOf('1/') === 0) {
+      badges += '<span class="pzoom-badge pz-grade">' + esc(gradeRaw === '1' ? '1등급' : gradeRaw + '등급') + '</span>';
+    }
+    if (priceZoomBadges) priceZoomBadges.innerHTML = badges;
+    if (priceZoomTitle) priceZoomTitle.textContent = r.model_name || '-';
+    var summary = [];
+    if (r.capacity) summary.push(/[0-9]$/.test(String(r.capacity).trim()) ? String(r.capacity).trim() + '평' : String(r.capacity).trim());
+    if (gradeRaw) summary.push(gradeRaw === 'X' ? '등급 정보 없음' : gradeRaw + '등급');
+    if (priceZoomSummary) {
+      priceZoomSummary.textContent = summary.join(' · ');
+      priceZoomSummary.hidden = !summary.length;
+    }
+    var secText = [r.section, r.note].filter(Boolean).join(' · ');
+    if (priceZoomSection) {
+      priceZoomSection.textContent = secText;
+      priceZoomSection.hidden = !secText;
+    }
+    if (priceZoomMain) priceZoomMain.textContent = fmtWon(r.price_with_material) || '-';
+    if (priceZoomWithout) priceZoomWithout.textContent = fmtWon(r.price_without_material) || '-';
+    if (priceZoomMaterial) priceZoomMaterial.textContent = fmtWon(r.material_price) || '-';
+    lastPriceZoomTrigger = trigger || null;
+    priceZoomModal.hidden = false;
+    syncBodyLock();
+    var closeEl = priceZoomModal.querySelector('.pzoom-close');
+    if (closeEl && typeof closeEl.focus === 'function') { try { closeEl.focus(); } catch (err) {} }
+  }
+
+  function closePriceZoom() {
+    if (!priceZoomModal || priceZoomModal.hidden) return;
+    priceZoomModal.hidden = true;
+    syncBodyLock();
+    if (lastPriceZoomTrigger && typeof lastPriceZoomTrigger.focus === 'function') lastPriceZoomTrigger.focus();
+    lastPriceZoomTrigger = null;
+  }
+
   function resetPriceListState() {
     priceRows = [];
     priceLoaded = false;
     priceLoading = false;
-    priceCategory = '전체';
+    priceGroup = '전체';
+    priceShape = '전체';
     priceKeyword = '';
+    if (priceZoomModal && !priceZoomModal.hidden) { priceZoomModal.hidden = true; }
     if (priceTableBody) priceTableBody.innerHTML = '';
     if (priceTableWrap) priceTableWrap.hidden = true;
     if (priceResultMeta) priceResultMeta.textContent = '';
@@ -3056,6 +3337,36 @@
     var closePrice = e.target.closest('[data-close-price]');
     if (closePrice && priceModal && !priceModal.hidden) { closePriceModal(); return; }
 
+    var closePZoom = e.target.closest('[data-close-pzoom]');
+    if (closePZoom && priceZoomModal && !priceZoomModal.hidden) { closePriceZoom(); return; }
+
+    var priceGroupRow = e.target.closest('#priceTableBody tr.price-group-row[data-group]');
+    if (priceGroupRow && priceModal && !priceModal.hidden) {
+      priceGroup = priceGroupRow.getAttribute('data-group') || '전체';
+      priceShape = '전체';
+      syncPriceFilterButtons();
+      renderPriceTable();
+      if (priceTableWrap) priceTableWrap.scrollTop = 0;
+      return;
+    }
+
+    var priceSubRow = e.target.closest('#priceTableBody tr.price-subgroup-row[data-group][data-shape]');
+    if (priceSubRow && priceModal && !priceModal.hidden) {
+      var pg = priceSubRow.getAttribute('data-group');
+      priceGroup = (pg === '냉난방기' || pg === '냉전') ? pg : '전체';
+      priceShape = priceGroup !== '전체' ? (priceSubRow.getAttribute('data-shape') || '전체') : '전체';
+      syncPriceFilterButtons();
+      renderPriceTable();
+      if (priceTableWrap) priceTableWrap.scrollTop = 0;
+      return;
+    }
+
+    var priceRowEl = e.target.closest('#priceTableBody tr[data-ri]');
+    if (priceRowEl && priceModal && !priceModal.hidden) {
+      openPriceZoom(Number(priceRowEl.getAttribute('data-ri')), priceRowEl);
+      return;
+    }
+
     var closePwa = e.target.closest('[data-close-pwa]');
     if (closePwa && pwaModal && !pwaModal.hidden) { pwaCloseGuide(); return; }
 
@@ -3069,14 +3380,26 @@
     if (priceViewBtn) {
       priceView = priceViewBtn.getAttribute('data-price-view') === 'card' ? 'card' : 'sheet';
       syncPriceView();
+      if (priceTableWrap) priceTableWrap.scrollTop = 0;
       return;
     }
 
-    var priceCatBtn = e.target.closest('[data-price-cat]');
-    if (priceCatBtn) {
-      priceCategory = priceCatBtn.getAttribute('data-price-cat') || '전체';
+    var priceGroupBtn = e.target.closest('[data-price-group]');
+    if (priceGroupBtn) {
+      priceGroup = priceGroupBtn.getAttribute('data-price-group') || '전체';
+      priceShape = '전체';
       syncPriceFilterButtons();
       renderPriceTable();
+      if (priceTableWrap) priceTableWrap.scrollTop = 0;
+      return;
+    }
+
+    var priceShapeBtn = e.target.closest('[data-price-shape]');
+    if (priceShapeBtn) {
+      priceShape = priceShapeBtn.getAttribute('data-price-shape') || '전체';
+      syncPriceFilterButtons();
+      renderPriceTable();
+      if (priceTableWrap) priceTableWrap.scrollTop = 0;
       return;
     }
 
@@ -3213,10 +3536,19 @@
   if (model2027Search) model2027Search.addEventListener('input', renderModel2027Table);
 
   document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.closest) {
+      var focusedRow = e.target.closest('#priceTableBody tr[data-ri]');
+      if (focusedRow && priceModal && !priceModal.hidden && (!priceZoomModal || priceZoomModal.hidden)) {
+        e.preventDefault();
+        openPriceZoom(Number(focusedRow.getAttribute('data-ri')), focusedRow);
+        return;
+      }
+    }
     var activeDialog = null;
     if (modal && !modal.hidden) activeDialog = dialog;
     else if (adminModal && !adminModal.hidden) activeDialog = adminDialog;
     else if (workModal && !workModal.hidden) activeDialog = workDialog;
+    else if (priceZoomModal && !priceZoomModal.hidden) activeDialog = priceZoomDialog;
     else if (priceModal && !priceModal.hidden) activeDialog = priceDialog;
     else if (pwaModal && !pwaModal.hidden) activeDialog = pwaDialog;
     else if (model2027Modal && !model2027Modal.hidden) activeDialog = model2027Dialog;
@@ -3226,6 +3558,7 @@
       if (modal && !modal.hidden) closeAuth();
       else if (adminModal && !adminModal.hidden) closeAdminModal();
       else if (workModal && !workModal.hidden) closeWorkModal();
+      else if (priceZoomModal && !priceZoomModal.hidden) closePriceZoom();
       else if (priceModal && !priceModal.hidden) closePriceModal();
       else if (pwaModal && !pwaModal.hidden) pwaCloseGuide();
       else if (model2027Modal && !model2027Modal.hidden) closeModel2027Modal();
