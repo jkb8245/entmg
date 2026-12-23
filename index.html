@@ -560,7 +560,10 @@
 
   /* ---------- 간편 1단계 거래처 등록 (lead signup) ---------- */
   .lead-modal .modal-desc{margin-bottom:14px}
-  .lead-consent{display:flex;align-items:flex-start;gap:10px;margin:2px 0 0;padding:12px 12px;border:1px solid #BFD3E8;border-radius:14px;background:#F5FAFF;cursor:pointer}
+  .lead-consent{display:flex;align-items:flex-start;gap:10px;margin:2px 0 0;padding:12px 12px;border:1px solid #BFD3E8;border-radius:14px;background:#F5FAFF;cursor:pointer;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease}
+  .lead-consent.is-required-error{border-color:#F97316;background:#FFF7ED;box-shadow:0 0 0 3px rgba(249,115,22,.2)}
+  .lead-consent.is-required-error .lead-consent-text strong{color:#C2410C}
+  .lead-consent .lead-req{color:#DC2626;font-weight:800;font-size:12.5px;margin-left:2px}
   .lead-consent input{flex:0 0 auto;width:20px;height:20px;margin:2px 0 0;accent-color:#0E4B8A;cursor:pointer}
   .lead-consent-text{display:flex;flex-direction:column;gap:3px}
   .lead-consent-text strong{font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
@@ -1505,11 +1508,11 @@
           </div>
         </div>
       </details>
-      <label class="lead-consent" for="leadConsent">
-        <input type="checkbox" id="leadConsent" name="marketing_consent">
+      <label class="lead-consent" id="leadConsentBox" for="leadConsent">
+        <input type="checkbox" id="leadConsent" name="marketing_consent" required aria-required="true">
         <span class="lead-consent-text">
-          <strong>이벤트·단가 안내 수신 동의 (선택)</strong>
-          <small>캐리어 이벤트·변경 단가 등 유용한 소식을 문자·이메일로 보내드립니다. 체크하지 않아도 단가표를 바로 보실 수 있습니다.</small>
+          <strong>이벤트·단가 안내 수신 동의 <span class="lead-req">(필수)</span></strong>
+          <small>캐리어 이벤트·변경 단가 등 유용한 소식을 문자·이메일로 보내드립니다. 동의해 주셔야 간편 가입이 완료됩니다.</small>
         </span>
       </label>
       <p class="lead-privacy">입력하신 전화번호(이메일을 입력하신 경우 이메일)는 거래처 확인과 단가표 열람, 수신 동의한 경우에 한해 이벤트·단가 안내에만 사용합니다.</p>
@@ -2619,6 +2622,8 @@
     if (!leadModal) return;
     leadTrigger = trigger || null;
     clearLeadFeedback();
+    var consentBox = document.getElementById('leadConsentBox');
+    if (consentBox) consentBox.classList.remove('is-required-error');
     leadModal.hidden = false;
     syncBodyLock();
     window.setTimeout(function () {
@@ -4862,6 +4867,15 @@
     });
   }
 
+  if (leadConsent) {
+    leadConsent.addEventListener('change', function () {
+      if (leadConsent.checked) {
+        var consentBox = document.getElementById('leadConsentBox');
+        if (consentBox) consentBox.classList.remove('is-required-error');
+      }
+    });
+  }
+
   // 세 가입 입력칸(#leadPhone·#authPhone·#pcPhone) 모두 입력 중 자동 하이픈 + 엄격 검증
   attachKrMobileInput(leadPhone);
   attachKrMobileInput(authPhone);
@@ -4990,6 +5004,14 @@
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         showLeadFeedback('이메일 주소 형식이 올바르지 않습니다. 비워 두셔도 등록됩니다. (예: example@company.co.kr)', true);
         if (leadEmail) leadEmail.focus();
+        return;
+      }
+      // 마케팅 수신 동의(필수): 미체크 시 가입 차단 + 체크박스 영역 강조
+      if (!consent) {
+        showLeadFeedback('마케팅 수신 동의 부탁드려요!', true);
+        var consentBox = document.getElementById('leadConsentBox');
+        if (consentBox) consentBox.classList.add('is-required-error');
+        if (leadConsent && typeof leadConsent.focus === 'function') leadConsent.focus();
         return;
       }
       leadBusy = true;
