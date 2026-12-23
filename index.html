@@ -1193,7 +1193,7 @@
         <div class="notice-feature-main">
           <span class="notice-feature-kicker">회원 안내</span>
           <h3 class="notice-feature-title" id="noticeFeatureTitle">회원전용 단가표 열람방법</h3>
-          <p class="notice-feature-lead">전화번호·이메일만 입력하면 바로 보실 수 있습니다.</p>
+          <p class="notice-feature-lead">전화번호만 입력하면 바로 보실 수 있습니다.</p>
           <p class="notice-feature-desc">비밀번호 없이 간편 등록하시면 자재·설치비 포함 도매 단가표를 카테고리별로 바로 확인하실 수 있습니다.</p>
         </div>
         <div class="notice-feature-actions">
@@ -1268,7 +1268,7 @@
     <div class="container">
       <div class="section-head">
         <h2>단가표</h2>
-        <p>품목별 최신 단가표입니다. 전화번호·이메일 간편 등록 후 최신 단가표 확인이 가능합니다.</p>
+        <p>품목별 최신 단가표입니다. 전화번호 간편 등록 후 최신 단가표 확인이 가능합니다.</p>
       </div>
       <div class="price-card">
         <div class="price-tabs" role="tablist" aria-label="단가표 카테고리">
@@ -1301,7 +1301,7 @@
               </div>
               <span class="lock-cat" id="mockCat">벽걸이 냉난방기</span>
               <h3>거래처 간편 등록하고 단가표 보기</h3>
-              <p>전화번호와 이메일만 입력하면 도매 단가표를 바로 확인하실 수 있습니다.</p>
+              <p>전화번호만 입력하면 도매 단가표를 바로 확인하실 수 있습니다.</p>
               <div class="lock-buttons lock-buttons-single">
                 <button type="button" class="lock-lead-btn" data-lead-signup>간편 등록 · 단가표 바로 보기</button>
               </div>
@@ -1438,19 +1438,19 @@
       <span>이앤티명지(주) 거래처 간편 등록</span>
     </div>
     <h2 id="leadTitle">단가표 바로 보기</h2>
-    <p class="modal-desc" id="leadDesc">전화번호와 이메일만 입력하면 <b>도매 단가표</b>를 바로 확인하실 수 있습니다. 비밀번호는 필요 없습니다.</p>
+    <p class="modal-desc" id="leadDesc"><b>전화번호</b>만 입력하면 <b>도매 단가표</b>를 바로 확인하실 수 있습니다. 업체명·이메일은 선택입니다. 비밀번호는 필요 없습니다.</p>
     <form class="auth-form" id="leadSignupForm" novalidate>
       <div class="auth-field">
         <label for="leadPhone">전화번호 <span class="req" aria-hidden="true">*</span></label>
-        <input type="tel" id="leadPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-1234-5678" required aria-required="true">
-      </div>
-      <div class="auth-field">
-        <label for="leadEmail">이메일 <span class="req" aria-hidden="true">*</span></label>
-        <input type="email" id="leadEmail" name="email" autocomplete="email" inputmode="email" placeholder="example@company.co.kr" required aria-required="true">
+        <input type="tel" id="leadPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-1234-5678" required aria-required="true" autofocus>
       </div>
       <div class="auth-field">
         <label for="leadCompany">업체명 / 이름 <span class="lead-opt">(선택)</span></label>
         <input type="text" id="leadCompany" name="company_name" autocomplete="organization" placeholder="예: 구리공조 / 홍길동">
+      </div>
+      <div class="auth-field">
+        <label for="leadEmail">이메일 <span class="lead-opt">(선택)</span></label>
+        <input type="email" id="leadEmail" name="email" autocomplete="email" inputmode="email" placeholder="example@company.co.kr">
       </div>
       <label class="lead-consent" for="leadConsent">
         <input type="checkbox" id="leadConsent" name="marketing_consent">
@@ -1459,9 +1459,9 @@
           <small>캐리어 이벤트·변경 단가 등 유용한 소식을 문자·이메일로 보내드립니다. 체크하지 않아도 단가표를 바로 보실 수 있습니다.</small>
         </span>
       </label>
-      <p class="lead-privacy">입력하신 전화번호·이메일은 거래처 확인과 단가표 열람, 수신 동의한 경우에 한해 이벤트·단가 안내에만 사용합니다.</p>
+      <p class="lead-privacy">입력하신 전화번호(이메일을 입력하신 경우 이메일)는 거래처 확인과 단가표 열람, 수신 동의한 경우에 한해 이벤트·단가 안내에만 사용합니다.</p>
       <p class="modal-feedback" id="leadFeedback" role="status" aria-live="polite" hidden></p>
-      <button type="submit" class="auth-submit" id="leadSubmitBtn">저장하고 단가표 바로 보기</button>
+      <button type="submit" class="auth-submit" id="leadSubmitBtn">저장하고 홈페이지로 이동</button>
     </form>
     <p class="modal-switch lead-admin-switch"><button type="button" class="link-btn" id="leadAdminLogin">관리자 로그인</button></p>
   </div>
@@ -2391,6 +2391,22 @@
 
   // ---------- 간편 1단계 거래처 등록 (비밀번호 없음 · localStorage 기억) ----------
   var LEAD_KEY = 'entmg_lead';
+  // 이메일은 선택 입력: 비었을 때는 기존 register_price_lead(p_email 필수 검증)도 통과하도록
+  // 예약 도메인(.invalid) 자리표시자를 보낸다. 관리자 화면에서는 '-'로 표시하고 CSV는 빈 칸.
+  var LEAD_EMAIL_PLACEHOLDER = 'noemail@entmg.invalid';
+  function isLeadPlaceholderEmail(v) {
+    return /@entmg\.invalid$/i.test(String(v == null ? '' : v).trim());
+  }
+  function leadEmailText(v) {
+    var s = String(v == null ? '' : v).trim();
+    if (!s || isLeadPlaceholderEmail(s)) return '-';
+    return s;
+  }
+  function leadEmailCsv(v) {
+    var s = String(v == null ? '' : v).trim();
+    if (!s || isLeadPlaceholderEmail(s)) return '';
+    return s;
+  }
   var leadProfile = (function () {
     try {
       var d = JSON.parse(window.localStorage.getItem(LEAD_KEY) || 'null');
@@ -3238,7 +3254,7 @@
       html += '<tr>' +
         '<td>' + esc(r.company_name || '-') + '</td>' +
         '<td>' + esc(r.phone || '-') + '</td>' +
-        '<td>' + esc(r.email || '-') + '</td>' +
+        '<td>' + esc(leadEmailText(r.email)) + '</td>' +
         '<td><span class="admin-badge ' + (yes ? 'consent-yes' : 'consent-no') + '">' + (yes ? 'O' : 'X') + '</span></td>' +
         '<td>' + esc(formatDateTime(r.marketing_consented_at)) + '</td>' +
         '<td>' + esc(formatDate(r.created_at)) + '</td>' +
@@ -3273,7 +3289,7 @@
       lines.push([
         r.company_name || '',
         r.phone || '',
-        r.email || '',
+        leadEmailCsv(r.email),
         r.marketing_consent === true ? 'O' : 'X',
         r.marketing_consented_at ? csvDateTime(r.marketing_consented_at) : '',
         csvDateTime(r.created_at)
@@ -3730,7 +3746,7 @@
     if (!sb) { setPriceStateMessage('인증 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.'); return; }
     var request = fetchPriceListRequest();
     if (!request) {
-      setPriceStateMessage('전화번호·이메일 간편 등록 후 도매 단가표를 열람하실 수 있습니다.');
+      setPriceStateMessage('전화번호 간편 등록 후 도매 단가표를 열람하실 수 있습니다.');
       return;
     }
     priceLoading = true;
@@ -4811,22 +4827,22 @@
         if (leadPhone) leadPhone.focus();
         return;
       }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showLeadFeedback('이메일 주소를 정확히 입력해 주세요. (예: example@company.co.kr)', true);
+      // 이메일은 선택: 비워도 통과, 입력했을 때만 간단한 형식 검사
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showLeadFeedback('이메일 주소 형식이 올바르지 않습니다. 비워 두셔도 등록됩니다. (예: example@company.co.kr)', true);
         if (leadEmail) leadEmail.focus();
         return;
       }
       leadBusy = true;
       if (leadSubmitBtn) { leadSubmitBtn.disabled = true; leadSubmitBtn.textContent = '저장 중…'; }
-      var trig = leadTrigger;
       sb.rpc('register_price_lead', {
         p_phone: phone,
-        p_email: email,
+        p_email: email || LEAD_EMAIL_PLACEHOLDER,
         p_company: company,
         p_consent: consent
       }).then(function (res) {
         leadBusy = false;
-        if (leadSubmitBtn) { leadSubmitBtn.disabled = false; leadSubmitBtn.textContent = '저장하고 단가표 바로 보기'; }
+        if (leadSubmitBtn) { leadSubmitBtn.disabled = false; leadSubmitBtn.textContent = '저장하고 홈페이지로 이동'; }
         if (res && res.error) {
           showLeadFeedback(leadFriendlyError(res.error), true);
           return;
@@ -4848,13 +4864,13 @@
         });
         closeLeadModal();
         renderAuthUI();
-        showToast(row.marketing_consent === true
-          ? '등록 완료! 이벤트·단가 안내 수신에 동의하셨습니다. 단가표를 바로 보여드릴게요.'
-          : '등록 완료! 단가표를 바로 보여드릴게요.', 3600);
-        openPriceModal(trig);
+        showToast('등록이 완료되었습니다! 이제 단가표와 스펙을 바로 보실 수 있습니다.', 3600);
+        // 바로 단가표 팝업으로 넘기지 않고 홈페이지 메인으로 이동한다.
+        // 이후 메인에서 '단가표 보기'를 누르면 localStorage['entmg_lead']로 다시 묻지 않고 바로 열린다.
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (err) { window.scrollTo(0, 0); }
       }).catch(function (err) {
         leadBusy = false;
-        if (leadSubmitBtn) { leadSubmitBtn.disabled = false; leadSubmitBtn.textContent = '저장하고 단가표 바로 보기'; }
+        if (leadSubmitBtn) { leadSubmitBtn.disabled = false; leadSubmitBtn.textContent = '저장하고 홈페이지로 이동'; }
         showLeadFeedback(leadFriendlyError(err), true);
       });
     });
