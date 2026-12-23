@@ -5045,7 +5045,7 @@
         });
         closeLeadModal();
         renderAuthUI();
-        showToast('등록이 완료되었습니다! 이제 단가표와 스펙을 바로 보실 수 있습니다.', 3600);
+        showToast('가입되셨습니다!', 2500, { welcome: true });
         // 바로 단가표 팝업으로 넘기지 않고 홈페이지 메인으로 이동한다.
         // 이후 메인에서 '단가표 보기'를 누르면 localStorage['entmg_lead']로 다시 묻지 않고 바로 열린다.
         try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (err) { window.scrollTo(0, 0); }
