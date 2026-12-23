@@ -243,6 +243,10 @@
   .notice-feature-lead{margin:0 0 6px;font-size:19px;font-weight:800;color:#1E3A5F;line-height:1.4}
   .notice-feature-desc{margin:0;font-size:14.5px;color:#4B5563;line-height:1.6;max-width:660px}
   .notice-feature-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .notice-feature-oauth{flex:1 0 100%;display:flex;align-items:center;justify-content:space-between;gap:14px 18px;flex-wrap:wrap;padding:16px 18px;background:#F0F6FC;border:1px solid #BFD6EC;border-radius:14px}
+  .notice-feature-oauth-copy{margin:0;flex:1 1 280px;min-width:0;font-size:15.5px;font-weight:800;color:#0E4B8A;line-height:1.5;letter-spacing:-.01em}
+  .notice-feature-oauth-btns{display:flex;gap:10px;flex-wrap:wrap;flex:0 1 auto}
+  .notice-feature-oauth-btns .social-btn{width:auto;flex:0 0 auto;min-height:48px;padding:0 16px;font-size:15px;white-space:nowrap}
   .n-feature-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:14px;border:1px solid transparent;font-family:inherit;font-size:15.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s ease,border-color .15s ease,transform .06s ease}
   .n-feature-btn:active{transform:scale(.98)}
   .n-feature-btn.primary{background:#1E3A5F;color:#fff;border-color:#1E3A5F}
@@ -294,6 +298,10 @@
     .notice-feature-desc{font-size:14px}
     .notice-feature-actions{width:100%}
     .notice-feature-actions .n-feature-btn{flex:1 1 calc(50% - 5px);padding:0 10px;font-size:14.5px}
+    .notice-feature-oauth{padding:14px 12px;gap:12px}
+    .notice-feature-oauth-copy{flex:1 1 100%;font-size:14.5px}
+    .notice-feature-oauth-btns{flex:1 1 100%;width:100%}
+    .notice-feature-oauth-btns .social-btn{flex:1 1 100%;width:100%;padding:0 12px;font-size:15px}
     .notice-card{padding:18px 16px 16px}
     .notice-title{font-size:16.5px}
     .notice-text{font-size:14.5px}
@@ -1051,6 +1059,8 @@
   'use strict';
   var AUTH_KEY = 'sb-zvsufyoeslaupprpivgg-auth-token';
   var PROFILE_CACHE_KEY = 'entmg_profile_meta';
+  var LAST_ACTIVITY_KEY = 'entmg_last_activity';
+  var IDLE_TIMEOUT_MS = 15 * 60 * 1000; // 15분 무활동 자동 로그아웃
   var root = document.documentElement;
 
   function readJsonRaw(raw) {
@@ -1169,6 +1179,26 @@
   }
 
   try {
+    // 15분 무활동 자동 로그아웃: 첫 페인트 전(0ms) 조기 체크
+    // 페이지 재방문 시 localStorage['entmg_last_activity']가 15분 이상 경과했으면
+    // entmg_lead 삭제 + 헤더를 처음부터 비회원(게스트)으로 렌더한다.
+    // (Supabase signOut·프로필 캐시 정리·안내 토스트는 main 스크립트가 이어서 처리)
+    if (!hasOAuthCallback()) {
+      var lastRaw = null;
+      try { lastRaw = window.localStorage.getItem(LAST_ACTIVITY_KEY); } catch (err) {}
+      var lastTs = lastRaw != null ? Number(lastRaw) : 0;
+      if (lastRaw != null && isFinite(lastTs) && lastTs > 0 && (Date.now() - lastTs) >= IDLE_TIMEOUT_MS) {
+        var prevLead = readLeadEarly();
+        var prevStored = readStoredSession();
+        var prevHadSession = isUsableSession(prevStored) && !!(prevStored.user && prevStored.user.id);
+        try { window.localStorage.removeItem('entmg_lead'); } catch (err) {}
+        window.__entmgIdleExpired = { hadLead: !!prevLead, hadSession: !!prevHadSession };
+        guest.hidden = false;
+        member.hidden = true;
+        root.setAttribute('data-auth-early', 'guest');
+        return;
+      }
+    }
     if (hasOAuthCallback()) { showPending(); return; }
     var stored = readStoredSession();
     if (isUsableSession(stored) && showMember(stored)) return;
@@ -1232,6 +1262,17 @@
         <div class="notice-feature-actions">
           <button type="button" class="n-feature-btn primary" data-lead-signup>간편 등록 · 단가표 보기</button>
           <button type="button" class="n-feature-btn outline" id="noticePriceBtn">단가표 보기</button>
+        </div>
+        <div class="notice-feature-oauth">
+          <p class="notice-feature-oauth-copy">카카오도 함께 가입해 주세요. 저희가 직접 관리해 드리겠습니다.</p>
+          <div class="notice-feature-oauth-btns">
+            <button type="button" class="social-btn kakao" data-oauth="kakao">
+              <svg class="social-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#191919" d="M12 3C6.5 3 2 6.6 2 11c0 2.7 1.7 5.1 4.2 6.7-.2 1-.7 2.3-1.4 3.2 1.7-.3 3.5-1.2 4.6-2 .8.2 1.7.3 2.6.3 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
+              카카오로 시작하기
+              <span class="speed-badge">3초면 가입 완료!</span>
+            </button>
+            <button type="button" class="social-btn naver" data-oauth="naver"><span class="social-mark" aria-hidden="true">N</span>네이버로 시작하기</button>
+          </div>
         </div>
       </div>
 
@@ -2971,6 +3012,7 @@
     // 같은 사용자의 세션·프로필이 이미 반영된 상태라면 중복 조회/재렌더를 생략한다
     if (nextUid && prevUid === nextUid && currentProfile && !currentProfile._pending && !currentProfile._cached && !(prevSession && prevSession.optimistic)) {
       if (opts.celebrate && !hasWelcomed(nextUid)) { markWelcomed(nextUid); celebrateSignup(); }
+      if (opts.celebrate) markActivityNow();
       return;
     }
 
@@ -2990,6 +3032,9 @@
       renderAuthUI();
       return;
     }
+
+    // 로그인·가입 완료 직후(또는 마지막 활동 기록이 없는 기존 세션이면) 무활동 타이머를 지금부터 시작한다.
+    if (opts.celebrate || !readLastActivity()) markActivityNow();
 
     var uid = currentSession.user.id;
 
@@ -3090,6 +3135,25 @@
   }
 
   function initAuth() {
+    var earlyIdle = window.__entmgIdleExpired || null;
+    window.__entmgIdleExpired = null;
+    if (earlyIdle) {
+      // 0ms 헤더 스크립트가 페이지 재방문 시 15분 무활동 만료를 감지했다.
+      // 저장된 세션을 되살리지 않고 즉시 로그아웃(sb.auth.signOut 포함) 처리한 뒤,
+      // 이 페이지에서 새로 로그인하는 경우만 받도록 인증 리스너만 등록한다.
+      expireIdleSession({ hadSession: !!earlyIdle.hadSession, hadLead: !!earlyIdle.hadLead });
+      if (!sb) return;
+      sb.auth.onAuthStateChange(function (event, session) {
+        window.setTimeout(function () {
+          if (session && session.user) {
+            applySession(session, { celebrate: event === 'SIGNED_IN' });
+          } else if (event === 'SIGNED_OUT' || event === 'INITIAL_SESSION') {
+            applySession(null);
+          }
+        }, 0);
+      });
+      return;
+    }
     var cb = readAuthCallback();
     var callbackPending = cb.hasHashAuth || cb.hasCode;
     var optimisticHash = false;
@@ -3200,6 +3264,7 @@
     var hadSession = !!(currentSession && currentSession.user);
     var hadLead = hasLeadAccess();
     clearLead();
+    removeLastActivity();
     if (btnLogout) btnLogout.disabled = true;
     if (pendingLogout) pendingLogout.disabled = true;
     // 버튼 클릭 즉시 화면을 로그인(게스트) 상태로 되돌리고, 서버 로그아웃은 이어서 처리
@@ -3231,6 +3296,99 @@
       if (btnLogout) btnLogout.disabled = false;
       if (pendingLogout) pendingLogout.disabled = false;
     });
+  }
+
+  // ---------- 15분 무활동 자동 로그아웃 ----------
+  var IDLE_TIMEOUT_MS = 15 * 60 * 1000;
+  var IDLE_CHECK_INTERVAL_MS = 15000;
+  var ACTIVITY_THROTTLE_MS = 5000;
+  var LAST_ACTIVITY_KEY = 'entmg_last_activity';
+  var IDLE_LOGOUT_MESSAGE = '15분 동안 이용이 없어 자동 로그아웃되었습니다.';
+  var lastActivityWriteAt = 0;
+  var idleTimer = null;
+
+  function readLastActivity() {
+    try {
+      var raw = window.localStorage.getItem(LAST_ACTIVITY_KEY);
+      if (raw == null) return 0;
+      var n = Number(raw);
+      return isFinite(n) && n > 0 ? n : 0;
+    } catch (err) { return 0; }
+  }
+
+  function removeLastActivity() {
+    try { window.localStorage.removeItem(LAST_ACTIVITY_KEY); } catch (err) {}
+  }
+
+  function markActivityNow() {
+    lastActivityWriteAt = Date.now();
+    try { window.localStorage.setItem(LAST_ACTIVITY_KEY, String(lastActivityWriteAt)); } catch (err) {}
+  }
+
+  function touchActivity() {
+    if (!isLoggedIn() && !hasLeadAccess()) return;
+    var now = Date.now();
+    var last = readLastActivity();
+    // 이미 15분 이상 지났다면 활동으로 되살리지 않고 즉시 자동 로그아웃한다.
+    if (last && (now - last) >= IDLE_TIMEOUT_MS) { expireIdleSession(); return; }
+    if (lastActivityWriteAt && (now - lastActivityWriteAt) < ACTIVITY_THROTTLE_MS) return;
+    markActivityNow();
+  }
+
+  function checkIdleTimeout() {
+    if (!isLoggedIn() && !hasLeadAccess()) return;
+    var last = readLastActivity();
+    if (!last) { markActivityNow(); return; }
+    if ((Date.now() - last) >= IDLE_TIMEOUT_MS) expireIdleSession();
+  }
+
+  function expireIdleSession(opts) {
+    opts = opts || {};
+    var hadSession = opts.hadSession !== undefined ? !!opts.hadSession : isLoggedIn();
+    var hadLead = opts.hadLead !== undefined ? !!opts.hadLead : hasLeadAccess();
+    if (!hadSession && !hadLead) {
+      removeLastActivity();
+      return false;
+    }
+    // 간편 가입(entmg_lead)과 카카오·네이버·이메일(관리자 포함) 세션 모두 즉시 정리
+    clearLead();
+    removeLastActivity();
+    clearProfileMeta();
+    sessionSeq += 1;
+    currentSession = null;
+    currentProfile = null;
+    profileCompleteWantPrice = false;
+    profileCompleteTrigger = null;
+    if (priceModal && !priceModal.hidden) closePriceModal();
+    if (priceZoomModal && !priceZoomModal.hidden) closePriceZoom();
+    if (adminModal && !adminModal.hidden) closeAdminModal();
+    if (leadModal && !leadModal.hidden) closeLeadModal();
+    if (workModal && !workModal.hidden) closeWorkModal();
+    if (model2027Modal && !model2027Modal.hidden) closeModel2027Modal();
+    closeProfileComplete();
+    resetPriceListState();
+    renderAuthUI();
+    if (hadSession && sb && sb.auth) {
+      try {
+        var p = sb.auth.signOut();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      } catch (err) {}
+    }
+    showToast(IDLE_LOGOUT_MESSAGE, 5000);
+    return true;
+  }
+
+  function installIdleWatchers() {
+    var events = ['pointerdown', 'keydown', 'touchstart', 'scroll', 'click'];
+    for (var i = 0; i < events.length; i++) {
+      window.addEventListener(events[i], touchActivity, { passive: true, capture: true });
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') checkIdleTimeout();
+    });
+    window.addEventListener('focus', function () { checkIdleTimeout(); });
+    if (idleTimer) window.clearInterval(idleTimer);
+    idleTimer = window.setInterval(checkIdleTimeout, IDLE_CHECK_INTERVAL_MS);
   }
 
   // ---------- 카카오·네이버 OAuth ----------
@@ -5043,6 +5201,7 @@
           marketing_consented_at: row.marketing_consented_at || null,
           created_at: row.created_at || new Date().toISOString()
         });
+        markActivityNow();
         closeLeadModal();
         renderAuthUI();
         showToast('가입되셨습니다!', 2500, { welcome: true });
@@ -5264,6 +5423,7 @@
   });
 
   // ---------- 시작 ----------
+  installIdleWatchers();
   initAuth();
   consumeAuthError();
 })();
