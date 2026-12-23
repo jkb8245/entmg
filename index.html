@@ -193,9 +193,9 @@
     .hero-actions{gap:10px}
     .hero-actions .btn{flex:1 1 calc(50% - 5px);padding:0 10px;font-size:14.5px;min-height:50px}
     .hero-actions .btn-hero-blog{flex:1 1 100%}
-    .hero-actions .btn-tel{min-height:54px;padding:6px 8px}
-    .hero-actions .btn-tel-label{font-size:13.5px}
-    .hero-actions .btn-tel-num{font-size:12.5px}
+    .hero-actions .btn-tel{min-height:62px;padding:8px 8px}
+    .hero-actions .btn-tel-label{font-size:15.5px;font-weight:800}
+    .hero-actions .btn-tel-num{font-size:15px;font-weight:800;opacity:1}
   }
 
   /* ---------- Sections ---------- */
@@ -382,7 +382,8 @@
   @media (max-width:640px){
     .site-footer{padding:40px 0 calc(28px + env(safe-area-inset-bottom))}
     .footer-top{flex-direction:column;gap:18px}
-    .footer-info{font-size:14px;line-height:1.8}
+    .footer-info{font-size:15px;font-weight:700;line-height:1.85}
+    .footer-info a{font-weight:800}
   }
 
   /* ---------- Auth modal ---------- */
@@ -420,6 +421,7 @@
   .btn-admin:hover{background:var(--blue-700);border-color:var(--blue-700)}
   .auth-user{display:inline-block;max-width:200px;min-height:44px;line-height:44px;padding:0 4px;font-size:14.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
   .auth-user .auth-state{color:var(--blue-700)}
+  .auth-user.auth-pending{color:var(--blue-700)}
 
   @media (max-width:1280px) and (min-width:1101px){
     .header-inner{gap:10px;padding:0 16px}
@@ -551,7 +553,7 @@
   .price-table td.pl-model{white-space:nowrap;min-width:0}
   .price-table td.pl-model strong{display:inline;font-size:10.5px;font-weight:700;color:#0F172A;line-height:1.2;letter-spacing:-.01em}
   .price-sub{display:none}
-  .price-cat{display:inline-flex;align-items:center;justify-content:center;height:16px;padding:0 4px;border-radius:4px;border:0;background:#475569;color:#FFFFFF;font-size:9.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;line-height:1}
+  .price-cat{display:inline-flex;align-items:center;justify-content:center;min-height:20px;padding:2px 6px;border-radius:5px;border:0;background:#475569;color:#FFFFFF;font-size:11px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;line-height:1.15}
   .price-cat.cat-stand{background:#1D4ED8}
   .price-cat.cat-wall{background:#0F766E}
   .price-cat.cat-ceil{background:#6D28D9}
@@ -559,7 +561,7 @@
   .price-table .pl-main{font-weight:800;color:#000000}
   .price-table .pl-amt{font-weight:600;color:#1E293B}
   .price-table .pl-null{color:#94A3B8}
-  .price-grade{display:inline-flex;align-items:center;height:16px;padding:0 5px;border-radius:999px;border:0;background:#EA580C;color:#FFFFFF;font-size:9.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;line-height:1;box-shadow:0 1px 2px rgba(234,88,12,.30)}
+  .price-grade{display:inline-flex;align-items:center;min-height:20px;padding:2px 7px;border-radius:999px;border:0;background:#EA580C;color:#FFFFFF;font-size:11px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;line-height:1.15;box-shadow:0 1px 2px rgba(234,88,12,.30)}
   .price-grade.plain{display:inline;height:auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#334155;font-size:10.5px;font-weight:600}
 
   /* ---------- 단가표 분류: 세부 칩(스탠드/벽걸이) ---------- */
@@ -576,16 +578,16 @@
   .price-chip[aria-pressed="true"] .price-chip-dot{background:#fff}
 
   /* ---------- 단가표 그룹 헤더 (한 장 표 & 카드 공통) ---------- */
-  .price-table tbody tr.price-group-row td{padding:5px 6px;background:#0F2D54;color:#fff;border:1px solid #0F2D54;text-align:left;font-size:11px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;line-height:1.25}
+  .price-table tbody tr.price-group-row td{padding:6px 6px;background:#0F2D54;color:#fff;border:1px solid #0F2D54;text-align:left;font-size:13px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;line-height:1.25}
   .price-table tbody tr.price-group-row:hover td{background:#0F2D54}
   .price-table tbody tr.price-group-row.grp-ceil td{background:#6D28D9;border-color:#6D28D9}
   .price-table tbody tr.price-group-row.grp-ceil:hover td{background:#6D28D9}
-  .price-table tbody tr.price-group-row.grp-opt td{background:#E2E8F0;border-color:#CBD5E1;color:#475569;font-size:10px;font-weight:700}
+  .price-table tbody tr.price-group-row.grp-opt td{background:#E2E8F0;border-color:#CBD5E1;color:#475569;font-size:12px;font-weight:800}
   .price-table tbody tr.price-group-row.grp-opt:hover td{background:#E2E8F0}
-  .price-group-count{margin-left:6px;font-size:10px;font-weight:700;opacity:.82}
-  .price-table tbody tr.price-subgroup-row td{padding:4px 6px;background:#F1F5F9;border:1px solid #CBD5E1;text-align:left;white-space:nowrap;line-height:1.25}
+  .price-group-count{margin-left:6px;font-size:11.5px;font-weight:700;opacity:.85}
+  .price-table tbody tr.price-subgroup-row td{padding:5px 6px;background:#F1F5F9;border:1px solid #CBD5E1;text-align:left;white-space:nowrap;line-height:1.25}
   .price-table tbody tr.price-subgroup-row:hover td{background:#F1F5F9}
-  .price-shape-badge{display:inline-flex;align-items:center;justify-content:center;height:15px;padding:0 5px;border-radius:4px;color:#fff;font-size:9px;font-weight:800;line-height:1;letter-spacing:-.01em;vertical-align:middle}
+  .price-shape-badge{display:inline-flex;align-items:center;justify-content:center;min-height:25px;padding:4px 10px;border-radius:6px;color:#fff;font-size:13px;font-weight:800;line-height:1.1;letter-spacing:-.01em;vertical-align:middle}
   .price-shape-badge.shape-stand{background:#1D4ED8}
   .price-shape-badge.shape-wall{background:#0F766E}
   .price-subgroup-row .price-group-count{color:#334155;opacity:.9}
@@ -596,18 +598,22 @@
   .price-modal.view-card .price-table tbody tr.price-group-row{display:block;border:0;border-radius:10px;padding:8px 12px;background:#0F2D54;box-shadow:none;column-gap:0}
   .price-modal.view-card .price-table tbody tr.price-group-row.grp-ceil{background:#6D28D9}
   .price-modal.view-card .price-table tbody tr.price-group-row.grp-opt{background:#E2E8F0}
-  .price-modal.view-card .price-table tbody tr.price-group-row td{display:flex;align-items:center;gap:8px;justify-content:flex-start;width:auto;padding:0;border:0;background:transparent;color:#fff;font-size:14.5px;font-weight:800;text-align:left}
+  .price-modal.view-card .price-table tbody tr.price-group-row td{display:flex;align-items:center;gap:8px;justify-content:flex-start;width:auto;padding:0;border:0;background:transparent;color:#fff;font-size:16px;font-weight:800;text-align:left}
   .price-modal.view-card .price-table tbody tr.price-group-row.grp-opt td{color:#475569}
   .price-modal.view-card .price-table tbody tr.price-group-row td::before{display:none}
   .price-modal.view-card .price-table tbody tr.price-group-row:hover td{background:transparent}
   .price-modal.view-card .price-table tbody tr.price-subgroup-row{display:block;border:0;border-left:3px solid #1D4ED8;border-radius:8px;padding:6px 12px;background:#F1F5F9;box-shadow:none;column-gap:0}
   .price-modal.view-card .price-table tbody tr.price-subgroup-row.sub-wall{border-left-color:#0F766E}
-  .price-modal.view-card .price-table tbody tr.price-subgroup-row td{display:flex;align-items:center;gap:8px;justify-content:flex-start;width:auto;padding:0;border:0;background:transparent;color:#334155;font-size:13px;font-weight:700;text-align:left}
+  .price-modal.view-card .price-table tbody tr.price-subgroup-row td{display:flex;align-items:center;gap:8px;justify-content:flex-start;width:auto;padding:0;border:0;background:transparent;color:#334155;font-size:14px;font-weight:700;text-align:left}
   .price-modal.view-card .price-table tbody tr.price-subgroup-row td::before{display:none}
   .price-modal.view-card .price-table tbody tr.price-subgroup-row:hover td{background:transparent}
-  .price-modal.view-card .price-shape-badge{height:19px;padding:0 7px;font-size:11px;border-radius:5px}
+  .price-modal.view-card .price-shape-badge{min-height:29px;padding:4px 11px;font-size:14px;border-radius:8px}
   .price-state-msg{padding:30px 12px;text-align:center;color:#475569;font-size:14.5px;line-height:1.6;border:1px dashed #94A3B8;border-radius:12px;background:#F8FAFC}
-  .price-modal-note{margin:12px 0 0;font-size:12.5px;color:#475569;line-height:1.6}
+  .price-contact-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+  .price-contact-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 8px;border-radius:12px;background:#0F2D54;color:#fff;font-size:clamp(12.5px,3.8vw,15px);font-weight:800;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .price-contact-btn:hover{background:#0B2445}
+  .price-contact-btn.price-contact-install{background:#1D4ED8}
+  .price-contact-btn.price-contact-install:hover{background:#1A43B8}
 
   /* ---------- 단가표 '카드' 보기 (고대비 카드형 · 토글로 전환) ---------- */
   .price-modal.view-card .price-table-wrap{background:#F1F5F9;padding:10px;border:0;border-radius:14px;max-height:56vh}
@@ -628,15 +634,22 @@
   .price-modal.view-card .price-table tbody td.pl-model strong{display:block;font-size:16px;font-weight:800;color:#0F172A;line-height:1.35}
   .price-modal.view-card .price-table tbody td .pl-main{font-size:17px;font-weight:800;color:#000000;letter-spacing:.01em;font-variant-numeric:tabular-nums}
   .price-modal.view-card .price-table tbody td .pl-amt{font-size:15px;font-weight:700;color:#0F172A;letter-spacing:.01em;font-variant-numeric:tabular-nums}
-  .price-modal.view-card .price-table tbody td.pl-cat .price-cat,.price-modal.view-card .price-table tbody td.pl-grade-badge .price-grade{height:25px;padding:0 10px;font-size:12.5px;border-radius:999px}
+  .price-modal.view-card .price-table tbody td.pl-cat .price-cat,.price-modal.view-card .price-table tbody td.pl-grade-badge .price-grade{min-height:30px;height:auto;padding:4px 11px;font-size:14px;line-height:1.15;border-radius:999px}
   .price-modal.view-card .price-sub{display:block;margin-top:2px;font-size:12px;font-weight:600;color:#475569;line-height:1.45}
   .price-modal.view-card .price-sub.price-note{color:#475569}
 
   /* ---------- 단가표 행 확대 보기 모달 (클릭/탭 → 그 모델만 크게) ---------- */
-  .modal-layer.price-zoom-layer{z-index:110}
-  .price-zoom-modal{max-width:440px;width:100%;padding:26px 22px 20px;background:#fff;border-radius:22px;border:1px solid #CBD5E1;box-shadow:0 30px 80px rgba(5,24,48,.45)}
-  .pzoom-badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding-right:40px}
-  .pzoom-badge{display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 10px;border-radius:7px;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;line-height:1}
+  .modal-layer.price-zoom-layer{z-index:110;touch-action:pinch-zoom pan-x pan-y;-webkit-overflow-scrolling:touch;overflow:auto}
+  .modal-layer.price-zoom-layer .modal-backdrop{position:fixed}
+  .price-zoom-modal{max-width:440px;width:100%;padding:26px 22px 20px;background:#fff;border-radius:22px;border:1px solid #CBD5E1;box-shadow:0 30px 80px rgba(5,24,48,.45);touch-action:pinch-zoom pan-x pan-y;overflow:auto;-webkit-overflow-scrolling:touch}
+  .pzoom-zoomctl{display:flex;align-items:center;gap:6px;margin:0 0 10px;padding-right:52px}
+  .pzoom-zoombtn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:38px;padding:0 12px;border:1px solid #CBD5E1;border-radius:10px;background:#F8FAFC;color:#0F2D54;font-family:inherit;font-size:17px;font-weight:800;line-height:1;cursor:pointer;touch-action:manipulation}
+  .pzoom-zoombtn:hover{background:#E2E8F0}
+  .pzoom-zoombtn:disabled{opacity:.38;cursor:default}
+  .pzoom-zoombtn.pzoom-zoomval{min-width:64px;font-size:14px;font-variant-numeric:tabular-nums}
+  .pzoom-scale{zoom:1;width:100%}
+  .pzoom-badges{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px;padding-right:40px}
+  .pzoom-badge{display:inline-flex;align-items:center;justify-content:center;min-height:33px;padding:5px 13px;border-radius:9px;color:#fff;font-size:14.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;line-height:1.15}
   .pzoom-badge.pz-group{background:#0F2D54}
   .pzoom-badge.pz-group.pz-cool{background:#1E3A8A}
   .pzoom-badge.pz-stand{background:#1D4ED8}
@@ -655,7 +668,7 @@
   .pzoom-sub-label{font-size:12.5px;font-weight:700;color:#64748B}
   .pzoom-sub-value{font-size:20px;font-weight:700;color:#0F172A;font-variant-numeric:tabular-nums;line-height:1.2}
   .pzoom-actions{display:grid;grid-template-columns:1fr auto;gap:8px}
-  .pzoom-tel{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 14px;border-radius:12px;background:#0F2D54;color:#fff;font-size:15px;font-weight:800;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .pzoom-tel{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 16px;border-radius:12px;background:#0F2D54;color:#fff;font-size:16.5px;font-weight:800;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
   .pzoom-tel:hover{background:#0B2445}
   .pzoom-close{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:12px;border:1px solid #CBD5E1;background:#fff;color:#334155;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
   .pzoom-close:hover{background:#F1F5F9}
@@ -770,12 +783,12 @@
     .price-table tbody td{padding:8px 5px}
     .price-table td.pl-model strong{font-size:10.5px}
     .price-table .pl-main{font-size:11px}
-    .price-cat{height:16px;padding:0 4px;font-size:9px;border-radius:4px}
-    .price-grade{height:16px;padding:0 4px;font-size:9px}
-    .price-grade.plain{font-size:10.5px;height:auto;padding:0;border-radius:0}
-    .price-table tbody tr.price-group-row td{padding:5px 5px;font-size:10.5px}
-    .price-table tbody tr.price-subgroup-row td{padding:4px 5px}
-    .price-table tbody tr.price-group-row.grp-opt td{font-size:9.5px}
+    .price-cat{min-height:21px;padding:2px 6px;font-size:11px;border-radius:5px}
+    .price-grade{min-height:21px;height:auto;padding:2px 7px;font-size:11px;border-radius:999px}
+    .price-grade.plain{font-size:11px;height:auto;padding:0;border-radius:0}
+    .price-table tbody tr.price-group-row td{padding:6px 5px;font-size:13px}
+    .price-table tbody tr.price-subgroup-row td{padding:5px 5px}
+    .price-table tbody tr.price-group-row.grp-opt td{font-size:12px}
     .price-chip{min-height:30px;padding:0 11px;font-size:12px}
     .price-subfilter{margin:-4px 0 8px}
     .price-modal.view-card .price-table-wrap{max-height:58vh}
@@ -813,9 +826,17 @@
     .modal-wide{max-width:none;padding:24px 16px calc(18px + env(safe-area-inset-bottom))}
     .admin-table-wrap{max-height:46vh}
     .price-modal h2{font-size:21px}
+    .price-contact-btn{min-height:52px}
+    .pzoom-tel{font-size:16.5px;min-height:54px}
     .modal-layer.price-zoom-layer{align-items:center;padding:14px}
     .price-zoom-modal{max-width:440px;border-radius:22px;padding:24px 18px calc(16px + env(safe-area-inset-bottom))}
     .pzoom-model{font-size:22px}
+    .pzoom-badge{min-height:32px;padding:5px 13px;font-size:14px;border-radius:8px}
+  }
+  @media (max-width:370px){
+    .pzoom-actions{grid-template-columns:1fr}
+    .pzoom-tel{font-size:15px;padding:0 10px}
+    .price-contact-bar{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -859,6 +880,7 @@
         <button type="button" class="btn-auth btn-join" data-auth="join">이메일 가입·로그인</button>
       </div>
       <div class="header-member" id="headerMember" hidden>
+        <span class="auth-user auth-pending" id="authPendingText" hidden>로그인 처리 중…</span>
         <span class="auth-user" id="authUserName"></span>
         <button type="button" class="btn-auth btn-admin" id="btnAdmin" hidden>회원관리</button>
         <button type="button" class="btn-auth btn-join" id="btnLogout">로그아웃</button>
@@ -866,6 +888,120 @@
     </div>
   </div>
 </header>
+
+<script>
+/* 첫 페인트 전 헤더 즉시 전환(0ms): Supabase CDN·getSession()을 기다리지 않고
+   localStorage의 저장 세션과 프로필 캐시로 기존 회원은 바로 '로그아웃' 헤더를 표시한다.
+   (이후 supabase-js getSession 결과가 세션 없음으로 확정되면 원래대로 게스트 헤더로 되돌린다.) */
+(function () {
+  'use strict';
+  var AUTH_KEY = 'sb-zvsufyoeslaupprpivgg-auth-token';
+  var PROFILE_CACHE_KEY = 'entmg_profile_meta';
+  var root = document.documentElement;
+
+  function readJsonRaw(raw) {
+    try { return raw ? JSON.parse(raw) : null; } catch (err) { return null; }
+  }
+  function readStoredSession() {
+    try {
+      var data = readJsonRaw(window.localStorage.getItem(AUTH_KEY));
+      if (data && typeof data === 'object' && (data.access_token || data.refresh_token)) return data;
+      // supabase-js가 큰 세션을 청크(.0, .1 …)로 나눠 저장한 경우
+      var chunks = [];
+      for (var i = 0; i < 20; i++) {
+        var part = window.localStorage.getItem(AUTH_KEY + '.' + i);
+        if (part == null) break;
+        chunks.push(part);
+      }
+      if (chunks.length) {
+        var joined = readJsonRaw(chunks.join(''));
+        if (joined && typeof joined === 'object' && (joined.access_token || joined.refresh_token)) return joined;
+      }
+    } catch (err) {}
+    return null;
+  }
+  function isUsableSession(s) {
+    if (!s || typeof s !== 'object') return false;
+    if (!s.access_token && !s.refresh_token) return false;
+    var exp = Number(s.expires_at || 0);
+    var unexpired = exp > 0 && exp * 1000 > Date.now();
+    return !!(s.refresh_token || unexpired);
+  }
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  function hasOAuthCallback() {
+    try {
+      var q = new URLSearchParams(window.location.search || '');
+      if (q.get('code') && !q.get('auth_error')) return true;
+      if (q.get('access_token')) return true;
+      var h = (window.location.hash || '').replace(/^#/, '');
+      if (h) {
+        var hp = new URLSearchParams(h);
+        if (hp.get('access_token')) return true;
+      }
+    } catch (err) {}
+    return /[?&#](code|access_token)=/.test(window.location.href || '');
+  }
+
+  var guest = document.getElementById('headerGuest');
+  var member = document.getElementById('headerMember');
+  var userName = document.getElementById('authUserName');
+  var pendingText = document.getElementById('authPendingText');
+  var btnAdmin = document.getElementById('btnAdmin');
+  var btnLogout = document.getElementById('btnLogout');
+  if (!guest || !member) return;
+
+  function showPending() {
+    guest.hidden = true;
+    member.hidden = false;
+    if (pendingText) pendingText.hidden = false;
+    if (userName) userName.hidden = true;
+    if (btnAdmin) btnAdmin.hidden = true;
+    if (btnLogout) btnLogout.hidden = true;
+    root.setAttribute('data-auth-early', 'pending');
+  }
+
+  function showMember(session) {
+    var user = (session && session.user) || {};
+    var uid = user.id || '';
+    var cached = readJsonRaw(window.localStorage.getItem(PROFILE_CACHE_KEY));
+    if (!cached || typeof cached !== 'object' || !cached.uid) cached = null;
+    if (cached && uid && cached.uid !== uid) cached = null;
+    if (!cached && !uid) return false;
+
+    var md = user.user_metadata || {};
+    var name = (cached && cached.name) || md.name || md.full_name || md.nickname || (user.email ? String(user.email).split('@')[0] : '') || '회원';
+    var approved = cached ? cached.approved === true : false;
+    var isAdmin = cached ? cached.role === 'admin' : false;
+
+    guest.hidden = true;
+    member.hidden = false;
+    if (pendingText) pendingText.hidden = true;
+    if (userName) {
+      userName.hidden = false;
+      var stateText = cached ? ' <span class="auth-state">(' + (approved ? '회원 승인됨' : '승인 대기') + ')</span>' : '';
+      userName.innerHTML = esc(name) + '님' + stateText;
+      userName.setAttribute('title', name + '님' + (cached ? ' (' + (approved ? '회원 승인됨' : '승인 대기') + ')' : ''));
+    }
+    if (btnAdmin) btnAdmin.hidden = !isAdmin;
+    if (btnLogout) btnLogout.hidden = false;
+    root.setAttribute('data-auth-early', 'member');
+    return true;
+  }
+
+  try {
+    if (hasOAuthCallback()) { showPending(); return; }
+    var stored = readStoredSession();
+    if (isUsableSession(stored) && showMember(stored)) return;
+    root.setAttribute('data-auth-early', 'guest');
+  } catch (err) {
+    root.setAttribute('data-auth-early', 'guest');
+  }
+})();
+</script>
 
 <main>
   <!-- ===== Hero ===== -->
@@ -1318,7 +1454,10 @@
       </table>
     </div>
     <div class="price-state-msg" id="priceStateMsg" role="status" aria-live="polite">불러오는 중…</div>
-    <p class="price-modal-note">※ 2026년 12월 도매 단가표 기준입니다. 계산값 = 자재포함 + 설치비×1.3(일부 품목 1.5), 천원올림은 계산값을 천원 단위로 올림한 금액입니다. 소비자가는 참고용이며, 정확한 견적·재고는 단가문의 031-565-7371 / 설치문의 010-5254-4496로 문의해 주세요.</p>
+    <div class="price-contact-bar" aria-label="단가·설치 문의">
+      <a class="price-contact-btn" href="tel:031-565-7371">단가문의 031-565-7371</a>
+      <a class="price-contact-btn price-contact-install" href="tel:010-5254-4496">설치문의 010-5254-4496</a>
+    </div>
   </div>
 </div>
 
@@ -1329,21 +1468,28 @@
     <button type="button" class="modal-close" data-close-pzoom aria-label="닫기">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
     </button>
-    <div class="pzoom-badges" id="priceZoomBadges"></div>
-    <h3 class="pzoom-model" id="priceZoomTitle"></h3>
-    <p class="pzoom-summary" id="priceZoomSummary"></p>
-    <p class="pzoom-section" id="priceZoomSection"></p>
-    <div class="pzoom-main">
-      <span class="pzoom-main-label">자재포함</span>
-      <strong class="pzoom-main-value" id="priceZoomMain">-</strong>
+    <div class="pzoom-zoomctl" role="group" aria-label="화면 확대·축소">
+      <button type="button" class="pzoom-zoombtn" id="pzoomOut" aria-label="축소">−</button>
+      <button type="button" class="pzoom-zoombtn pzoom-zoomval" id="pzoomReset" aria-label="원래 크기로 되돌리기" title="원래 크기로">100%</button>
+      <button type="button" class="pzoom-zoombtn" id="pzoomIn" aria-label="확대">+</button>
     </div>
-    <div class="pzoom-sub">
-      <div class="pzoom-sub-item"><span class="pzoom-sub-label">자재제외</span><strong class="pzoom-sub-value" id="priceZoomWithout">-</strong></div>
-      <div class="pzoom-sub-item"><span class="pzoom-sub-label">자재</span><strong class="pzoom-sub-value" id="priceZoomMaterial">-</strong></div>
-    </div>
-    <div class="pzoom-actions">
-      <a class="pzoom-tel" href="tel:031-565-7371">단가문의 031-565-7371</a>
-      <button type="button" class="pzoom-close" data-close-pzoom>닫기</button>
+    <div class="pzoom-scale" id="priceZoomScale">
+      <div class="pzoom-badges" id="priceZoomBadges"></div>
+      <h3 class="pzoom-model" id="priceZoomTitle"></h3>
+      <p class="pzoom-summary" id="priceZoomSummary"></p>
+      <p class="pzoom-section" id="priceZoomSection"></p>
+      <div class="pzoom-main">
+        <span class="pzoom-main-label">자재포함</span>
+        <strong class="pzoom-main-value" id="priceZoomMain">-</strong>
+      </div>
+      <div class="pzoom-sub">
+        <div class="pzoom-sub-item"><span class="pzoom-sub-label">자재제외</span><strong class="pzoom-sub-value" id="priceZoomWithout">-</strong></div>
+        <div class="pzoom-sub-item"><span class="pzoom-sub-label">자재</span><strong class="pzoom-sub-value" id="priceZoomMaterial">-</strong></div>
+      </div>
+      <div class="pzoom-actions">
+        <a class="pzoom-tel" href="tel:031-565-7371">단가문의 031-565-7371</a>
+        <button type="button" class="pzoom-close" data-close-pzoom>닫기</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1629,6 +1775,7 @@
   var headerGuest = document.getElementById('headerGuest');
   var headerMember = document.getElementById('headerMember');
   var authUserName = document.getElementById('authUserName');
+  var authPendingText = document.getElementById('authPendingText');
   var btnAdmin = document.getElementById('btnAdmin');
   var btnLogout = document.getElementById('btnLogout');
   var pendingLogout = document.getElementById('pendingLogout');
@@ -1648,6 +1795,14 @@
   var priceZoomMain = document.getElementById('priceZoomMain');
   var priceZoomWithout = document.getElementById('priceZoomWithout');
   var priceZoomMaterial = document.getElementById('priceZoomMaterial');
+  var priceZoomScaleEl = document.getElementById('priceZoomScale');
+  var pzoomIn = document.getElementById('pzoomIn');
+  var pzoomOut = document.getElementById('pzoomOut');
+  var pzoomReset = document.getElementById('pzoomReset');
+  var priceZoomLevel = 1;
+  var PRICE_ZOOM_MIN = 1;
+  var PRICE_ZOOM_MAX = 2;
+  var PRICE_ZOOM_STEP = 0.25;
   var lastPriceZoomTrigger = null;
   var priceSearch = document.getElementById('priceSearch');
   var priceTableWrap = document.getElementById('priceTableWrap');
@@ -1923,6 +2078,41 @@
     try { window.localStorage.removeItem(PROFILE_CACHE_KEY); } catch (err) {}
   }
 
+  // 저장된 Supabase 세션(localStorage)을 직접 읽어 '낙관적 로그인 표시'가 가능한지 판단한다.
+  var AUTH_STORAGE_KEY = 'sb-zvsufyoeslaupprpivgg-auth-token';
+  function readStoredAuthSession() {
+    try {
+      var raw = window.localStorage.getItem(AUTH_STORAGE_KEY);
+      var data = raw ? JSON.parse(raw) : null;
+      if (data && typeof data === 'object' && (data.access_token || data.refresh_token)) return data;
+      var chunks = [];
+      for (var i = 0; i < 20; i++) {
+        var part = window.localStorage.getItem(AUTH_STORAGE_KEY + '.' + i);
+        if (part == null) break;
+        chunks.push(part);
+      }
+      if (chunks.length) {
+        var joined = JSON.parse(chunks.join(''));
+        if (joined && typeof joined === 'object' && (joined.access_token || joined.refresh_token)) return joined;
+      }
+    } catch (err) {}
+    return null;
+  }
+  function isUsableStoredSession(s) {
+    if (!s || typeof s !== 'object') return false;
+    if (!s.access_token && !s.refresh_token) return false;
+    var exp = Number(s.expires_at || 0);
+    return !!(s.refresh_token || (exp > 0 && exp * 1000 > Date.now()));
+  }
+  function showAuthPendingState() {
+    if (headerGuest) headerGuest.hidden = true;
+    if (headerMember) headerMember.hidden = false;
+    if (authPendingText) authPendingText.hidden = false;
+    if (authUserName) authUserName.hidden = true;
+    if (btnAdmin) btnAdmin.hidden = true;
+    if (btnLogout) btnLogout.hidden = true;
+  }
+
   function hasWelcomed(uid) {
     try { return window.localStorage.getItem(WELCOME_KEY_PREFIX + uid) === '1'; } catch (err) { return false; }
   }
@@ -1969,6 +2159,10 @@
     if (priceModal && !priceModal.hidden && !loggedIn) closePriceModal();
     if (headerGuest) headerGuest.hidden = loggedIn;
     if (headerMember) headerMember.hidden = !loggedIn;
+    if (document.documentElement) document.documentElement.setAttribute('data-auth-early', loggedIn ? 'member' : 'guest');
+    if (authPendingText) authPendingText.hidden = true;
+    if (authUserName) authUserName.hidden = false;
+    if (btnLogout) btnLogout.hidden = false;
 
     if (!loggedIn) {
       if (priceMock) priceMock.hidden = false;
@@ -2161,15 +2355,30 @@
           ? makeCachedProfile(payload.sub)
           : { __uid: payload.sub, name: displayName(null, currentSession), company_name: '', role: 'member', approved: false, _pending: true };
         renderAuthUI();
+      } else if (callbackPending) {
+        showAuthPendingState();
       }
-    } else if (cachedProfileMeta && cachedProfileMeta.uid) {
-      // (b) 다음 방문 첫 프레임: 마지막으로 확인된 프로필 메타로 로그인 상태를 미리 표시 (세션 확인 결과로 바로 덮어씀)
-      sessionSeq += 1;
-      currentSession = { optimistic: true, user: { id: cachedProfileMeta.uid, email: '', user_metadata: { name: cachedProfileMeta.name } } };
-      currentProfile = makeCachedProfile(cachedProfileMeta.uid);
-      renderAuthUI();
+    } else if (callbackPending) {
+      // ?code= 콜백: 게스트 버튼 대신 '로그인 처리 중…'을 보여 주고 교환 결과를 기다린다.
+      showAuthPendingState();
     } else {
-      renderAuthUI();
+      // (b) 다음 방문 첫 프레임: 저장된 세션이 유효할 때만 마지막으로 확인된 프로필 메타로 로그인 상태를 미리 표시
+      var storedAuth = readStoredAuthSession();
+      if (isUsableStoredSession(storedAuth)) {
+        var storedUid = storedAuth.user && storedAuth.user.id;
+        if (storedUid) {
+          sessionSeq += 1;
+          currentSession = { optimistic: true, user: { id: storedUid, email: (storedAuth.user && storedAuth.user.email) || '', user_metadata: (storedAuth.user && storedAuth.user.user_metadata) || {} } };
+          currentProfile = (cachedProfileMeta && cachedProfileMeta.uid === storedUid)
+            ? makeCachedProfile(storedUid)
+            : { __uid: storedUid, name: displayName(null, currentSession), company_name: '', role: 'member', approved: false, _pending: true };
+          renderAuthUI();
+        } else {
+          renderAuthUI();
+        }
+      } else {
+        renderAuthUI();
+      }
     }
 
     if (!sb) return;
@@ -2852,9 +3061,30 @@
   }
 
   // 행 클릭(탭) → 그 모델 1건만 크게 확대
+  function applyPriceZoom(level) {
+    var next = Math.round(level / PRICE_ZOOM_STEP) * PRICE_ZOOM_STEP;
+    if (next < PRICE_ZOOM_MIN) next = PRICE_ZOOM_MIN;
+    if (next > PRICE_ZOOM_MAX) next = PRICE_ZOOM_MAX;
+    priceZoomLevel = Math.round(next * 100) / 100;
+    if (priceZoomScaleEl) {
+      if ('zoom' in priceZoomScaleEl.style) {
+        priceZoomScaleEl.style.zoom = String(priceZoomLevel);
+      } else {
+        priceZoomScaleEl.style.transformOrigin = 'top left';
+        priceZoomScaleEl.style.transform = 'scale(' + priceZoomLevel + ')';
+        priceZoomScaleEl.style.width = (100 / priceZoomLevel) + '%';
+        priceZoomScaleEl.style.marginBottom = ((priceZoomLevel - 1) * 100) + '%';
+      }
+    }
+    if (pzoomReset) pzoomReset.textContent = Math.round(priceZoomLevel * 100) + '%';
+    if (pzoomOut) pzoomOut.disabled = priceZoomLevel <= PRICE_ZOOM_MIN + 0.001;
+    if (pzoomIn) pzoomIn.disabled = priceZoomLevel >= PRICE_ZOOM_MAX - 0.001;
+  }
+
   function openPriceZoom(idx, trigger) {
     var r = priceRows[idx];
     if (!r || !priceZoomModal) return;
+    applyPriceZoom(1);
     var cls = priceClassOf(r);
     var badges = '';
     if (cls.group === '천장형') {
@@ -3524,6 +3754,9 @@
   }
 
   if (btnWork) btnWork.addEventListener('click', function () { openWorkModal(btnWork); });
+  if (pzoomIn) pzoomIn.addEventListener('click', function () { applyPriceZoom(priceZoomLevel + PRICE_ZOOM_STEP); });
+  if (pzoomOut) pzoomOut.addEventListener('click', function () { applyPriceZoom(priceZoomLevel - PRICE_ZOOM_STEP); });
+  if (pzoomReset) pzoomReset.addEventListener('click', function () { applyPriceZoom(1); });
   if (btnAdmin) btnAdmin.addEventListener('click', openAdminModal);
   if (btnLogout) btnLogout.addEventListener('click', doLogout);
   if (pendingLogout) pendingLogout.addEventListener('click', doLogout);
