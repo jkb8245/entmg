@@ -198,6 +198,27 @@
     .hero-actions .btn-tel-num{font-size:15px;font-weight:800;opacity:1}
   }
 
+  /* ---------- 모바일 첫 화면(390×844) 압축: 인사말 슬림 + 2열 버튼 + 홈 화면 추가까지 한 번에 ---------- */
+  @media (max-width:480px){
+    .hero-inner{padding:12px 14px 12px}
+    .hero-eyebrow{margin:0 0 5px;padding:3px 9px;font-size:10.5px;gap:5px}
+    .hero-eyebrow::before{width:5px;height:5px}
+    .hero h1{margin:0 0 5px;font-size:20px;line-height:1.2;letter-spacing:-.02em}
+    .hero-lead{margin:0 0 5px;font-size:12px;line-height:1.42;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .hero-keywords{margin:0 0 7px;font-size:10.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+    .hero-actions .btn{flex:none;width:100%;min-height:44px;padding:0 6px;font-size:13px;font-weight:800;border-radius:11px;white-space:nowrap}
+    .hero-actions .btn-hero-blog{grid-column:1 / -1;min-height:36px;font-size:12.5px;box-shadow:none}
+    .hero-actions .btn-tel{min-height:46px;padding:3px 4px;gap:0}
+    .hero-actions .btn-tel-label{font-size:11px;font-weight:700;opacity:.92}
+    .hero-actions .btn-tel-num{font-size:14px;font-weight:800;letter-spacing:-.01em;opacity:1}
+    .pwa-add-wrap{margin-top:6px}
+    .pwa-add-btn{min-height:46px;padding:6px 10px;gap:8px;font-size:12px;font-weight:800;border-radius:13px;box-shadow:0 4px 0 #B93F08,0 8px 16px rgba(234,88,12,.32)}
+    .pwa-add-icon{width:28px;height:28px;border-radius:8px}
+    .pwa-add-icon svg{width:19px;height:19px}
+    .pwa-add-go{font-size:15px}
+  }
+
   /* ---------- Sections ---------- */
   .section{padding:88px 0}
   .section-head{margin-bottom:34px}
@@ -530,9 +551,9 @@
   .price-filter-btn[aria-pressed="true"]{background:#0F2D54;color:#fff;border-bottom-color:#0F2D54;font-weight:800;border-radius:8px 8px 0 0}
   .price-filter-btn:focus-visible{outline:2px solid #0F2D54;outline-offset:-2px}
   .price-search{flex:1 1 240px;min-width:180px;max-width:320px;padding-bottom:6px}
-  .price-search input{width:100%;min-height:40px;padding:0 12px;border:1px solid #CBD5E1;border-radius:10px;background:#fff;font:inherit;font-size:14px;color:#0F172A}
-  .price-search input::placeholder{color:#64748B}
-  .price-search input:focus{outline:none;border-color:#0F2D54;box-shadow:0 0 0 3px rgba(15,45,84,.18)}
+  .price-search input{width:100%;min-height:40px;padding:0 12px;border:2px solid #0F2D54;border-radius:10px;background:#F8FAFC;font:inherit;font-size:14.5px;font-weight:700;color:#0F172A}
+  .price-search input::placeholder{color:#1E3A8A;opacity:1;font-weight:600}
+  .price-search input:focus{outline:none;border-color:#1D4ED8;background:#FFFFFF;box-shadow:0 0 0 3px rgba(29,78,216,.20)}
   .price-meta-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px}
   .price-result-meta{margin:0;font-size:13px;font-weight:700;color:#334155}
   .price-view-toggle{display:inline-flex;align-items:stretch;flex:0 0 auto;border:1px solid #CBD5E1;border-radius:9px;overflow:hidden;background:#fff}
@@ -558,6 +579,18 @@
   .price-cat.cat-wall{background:#0F766E}
   .price-cat.cat-ceil{background:#6D28D9}
   .price-cat.cat-opt{background:#475569}
+  /* 모델별 형태·평수 컬러 배지: 냉전 스탠드(파랑) · 냉전 벽걸이(초록) · 냉난방 스탠드/벽걸이(진분홍) · 천장형(보라) · 옵션(회색) */
+  .price-cat.pb-cool-stand,.price-model-badge.pb-cool-stand,.price-badge.pb-cool-stand{background:#1D4ED8;color:#FFFFFF}
+  .price-cat.pb-cool-wall,.price-model-badge.pb-cool-wall,.price-badge.pb-cool-wall{background:#15803D;color:#FFFFFF}
+  .price-cat.pb-hp-stand,.price-model-badge.pb-hp-stand,.price-badge.pb-hp-stand{background:#BE185D;color:#FFFFFF}
+  .price-cat.pb-hp-wall,.price-model-badge.pb-hp-wall,.price-badge.pb-hp-wall{background:#BE185D;color:#FFFFFF}
+  .price-cat.pb-ceil,.price-model-badge.pb-ceil,.price-badge.pb-ceil{background:#6D28D9;color:#FFFFFF}
+  .price-cat.pb-opt,.price-model-badge.pb-opt,.price-badge.pb-opt{background:#475569;color:#FFFFFF}
+  .price-model-badge{display:none;align-items:center;justify-content:center;padding:2px 6px;border-radius:5px;font-size:10px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;line-height:1.15;box-shadow:0 1px 2px rgba(15,23,42,.18)}
+  .price-badge{display:inline-flex;align-items:center;justify-content:center;min-height:19px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;line-height:1.2}
+  .price-badge.pb-grade{background:#EA580C;color:#FFFFFF}
+  .price-legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 5px;margin:0 0 8px;font-size:11px;line-height:1.3;color:#475569}
+  .price-legend-label{font-weight:800;color:#334155;margin-right:2px}
   .price-table .pl-main{font-weight:800;color:#000000}
   .price-table .pl-amt{font-weight:600;color:#1E293B}
   .price-table .pl-null{color:#94A3B8}
@@ -590,6 +623,9 @@
   .price-shape-badge{display:inline-flex;align-items:center;justify-content:center;min-height:25px;padding:4px 10px;border-radius:6px;color:#fff;font-size:13px;font-weight:800;line-height:1.1;letter-spacing:-.01em;vertical-align:middle}
   .price-shape-badge.shape-stand{background:#1D4ED8}
   .price-shape-badge.shape-wall{background:#0F766E}
+  .price-shape-badge.shape-hp-stand,.price-shape-badge.shape-hp-wall{background:#BE185D}
+  .price-shape-badge.shape-cool-stand{background:#1D4ED8}
+  .price-shape-badge.shape-cool-wall{background:#15803D}
   .price-subgroup-row .price-group-count{color:#334155;opacity:.9}
   .price-table tbody tr[data-ri]{cursor:pointer}
   .price-table tbody tr[data-ri]:focus-visible{outline:2px solid #0F2D54;outline-offset:-2px}
@@ -604,6 +640,10 @@
   .price-modal.view-card .price-table tbody tr.price-group-row:hover td{background:transparent}
   .price-modal.view-card .price-table tbody tr.price-subgroup-row{display:block;border:0;border-left:3px solid #1D4ED8;border-radius:8px;padding:6px 12px;background:#F1F5F9;box-shadow:none;column-gap:0}
   .price-modal.view-card .price-table tbody tr.price-subgroup-row.sub-wall{border-left-color:#0F766E}
+  .price-modal.view-card .price-table tbody tr.price-subgroup-row.sub-hp-stand,
+  .price-modal.view-card .price-table tbody tr.price-subgroup-row.sub-hp-wall{border-left-color:#BE185D}
+  .price-modal.view-card .price-table tbody tr.price-subgroup-row.sub-cool-stand{border-left-color:#1D4ED8}
+  .price-modal.view-card .price-table tbody tr.price-subgroup-row.sub-cool-wall{border-left-color:#15803D}
   .price-modal.view-card .price-table tbody tr.price-subgroup-row td{display:flex;align-items:center;gap:8px;justify-content:flex-start;width:auto;padding:0;border:0;background:transparent;color:#334155;font-size:14px;font-weight:700;text-align:left}
   .price-modal.view-card .price-table tbody tr.price-subgroup-row td::before{display:none}
   .price-modal.view-card .price-table tbody tr.price-subgroup-row:hover td{background:transparent}
@@ -632,6 +672,7 @@
   .price-modal.view-card .price-table tbody td.pl-model{order:3;flex:1 1 100%;display:block;text-align:left;border-top:0;padding:8px 0 6px;white-space:normal}
   .price-modal.view-card .price-table tbody td.pl-model::before{display:none}
   .price-modal.view-card .price-table tbody td.pl-model strong{display:block;font-size:16px;font-weight:800;color:#0F172A;line-height:1.35}
+  .price-modal.view-card .price-table tbody td.pl-model .price-model-badge{display:none}
   .price-modal.view-card .price-table tbody td .pl-main{font-size:17px;font-weight:800;color:#000000;letter-spacing:.01em;font-variant-numeric:tabular-nums}
   .price-modal.view-card .price-table tbody td .pl-amt{font-size:15px;font-weight:700;color:#0F172A;letter-spacing:.01em;font-variant-numeric:tabular-nums}
   .price-modal.view-card .price-table tbody td.pl-cat .price-cat,.price-modal.view-card .price-table tbody td.pl-grade-badge .price-grade{min-height:30px;height:auto;padding:4px 11px;font-size:14px;line-height:1.15;border-radius:999px}
@@ -652,11 +693,16 @@
   .pzoom-badge{display:inline-flex;align-items:center;justify-content:center;min-height:33px;padding:5px 13px;border-radius:9px;color:#fff;font-size:14.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;line-height:1.15}
   .pzoom-badge.pz-group{background:#0F2D54}
   .pzoom-badge.pz-group.pz-cool{background:#1E3A8A}
-  .pzoom-badge.pz-stand{background:#1D4ED8}
-  .pzoom-badge.pz-wall{background:#0F766E}
+  .pzoom-badge.pz-stand{background:#BE185D}
+  .pzoom-badge.pz-wall{background:#BE185D}
+  .pzoom-badge.pz-cool-stand{background:#1D4ED8}
+  .pzoom-badge.pz-cool-wall{background:#15803D}
   .pzoom-badge.pz-ceil{background:#6D28D9}
   .pzoom-badge.pz-opt{background:#475569}
   .pzoom-badge.pz-grade{background:#EA580C}
+  .pzoom-imgbox{margin:0 0 12px;padding:8px 10px;border:1px solid #E2E8F0;border-radius:14px;background:#FFFFFF;display:flex;align-items:center;justify-content:center}
+  .pzoom-imgbox[hidden]{display:none}
+  .pzoom-img{display:block;max-width:100%;max-height:170px;width:auto;height:auto;object-fit:contain}
   .pzoom-model{margin:0 0 6px;font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.28;color:#0F172A;word-break:break-word}
   .pzoom-summary{margin:0 0 2px;font-size:15.5px;font-weight:800;color:#334155}
   .pzoom-section{margin:0 0 14px;font-size:12.5px;font-weight:600;color:#64748B;line-height:1.5}
@@ -673,34 +719,46 @@
   .pzoom-close{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:12px;border:1px solid #CBD5E1;background:#fff;color:#334155;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
   .pzoom-close:hover{background:#F1F5F9}
 
-  /* ---------- 2027년 모델명 변경 공지 모달 ---------- */
-  .n27-modal{max-width:1060px;background:#fff}
-  .n27-modal h2{margin:0 0 8px;font-size:24px;font-weight:800;letter-spacing:-.02em;color:#111827}
-  .n27-pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-  .n27-pill{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:6px;background:#F4F6F9;color:#1E3A5F;font-size:12.5px;font-weight:700}
+  /* ---------- 2027년 모델명 변경 공지 모달 (초심플 한 장 표 · 25% 확대/축소) ---------- */
+  .n27-modal{max-width:1100px;background:#fff;touch-action:pinch-zoom pan-x pan-y}
+  .n27-modal h2{margin:0 0 6px;font-size:23px;font-weight:800;letter-spacing:-.02em;color:#111827}
+  .n27-pills{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+  .n27-pill{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:6px;background:#F4F6F9;color:#1E3A5F;font-size:12px;font-weight:700}
   .n27-pill.warn{background:#FDF7EC;color:#9A6414;border:1px solid #EFD9B4}
-  .n27-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+  .n27-modal .modal-desc{margin:0 0 8px;font-size:13.5px;line-height:1.45}
+  .n27-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 6px}
   .n27-search{flex:1 1 260px;max-width:380px}
-  .n27-search input{width:100%;min-height:40px;padding:0 12px;border:1px solid #DCE2EA;border-radius:10px;background:#fff;font:inherit;font-size:14px;color:#111827}
-  .n27-search input::placeholder{color:#94A3B8}
-  .n27-search input:focus{outline:none;border-color:#1E3A5F;box-shadow:0 0 0 3px rgba(30,58,95,.14)}
-  .n27-count{font-size:13px;font-weight:600;color:#64748B}
-  .n27-table-wrap{overflow:auto;border:1px solid #E5E9F0;border-radius:12px;max-height:46vh;background:#fff;-webkit-overflow-scrolling:touch}
-  .n27-table{width:100%;border-collapse:collapse;min-width:1010px;font-size:13px}
-  .n27-table thead th{position:sticky;top:0;z-index:2;background:#1E3A5F;color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.01em;text-align:left;padding:10px 11px;white-space:nowrap}
-  .n27-table tbody td{padding:9px 11px;border-top:1px solid #EEF1F5;color:#1F2937;vertical-align:top;line-height:1.5;background:#fff}
-  .n27-table tbody tr:first-child td{border-top:0}
-  .n27-table tbody tr:hover td{background:#F4F6F9}
-  .n27-table td.n27-model{white-space:nowrap}
-  .n27-table td.n27-model strong{font-weight:700;color:#0F172A;letter-spacing:-.01em}
-  .n27-table td.n27-new{font-weight:600;color:#1E3A5F;white-space:nowrap}
-  .n27-null{color:#C2CBD6}
-  .n27-empty{padding:26px 12px;text-align:center;color:#64748B;font-size:14px}
-  .n27-issues{margin:16px 0 0;padding:16px 18px;border:1px solid #E5E9F0;border-radius:12px;background:#FAFBFD}
-  .n27-issues h3{margin:0 0 8px;font-size:15px;font-weight:800;color:#1E3A5F;letter-spacing:-.01em}
-  .n27-issues ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:13.5px;color:#1F2937;line-height:1.55}
+  .n27-search input{width:100%;min-height:38px;padding:0 12px;border:2px solid #0F2D54;border-radius:10px;background:#F8FAFC;font:inherit;font-size:14px;font-weight:700;color:#0F172A}
+  .n27-search input::placeholder{color:#1E3A8A;opacity:1;font-weight:600}
+  .n27-search input:focus{outline:none;border-color:#1D4ED8;background:#fff;box-shadow:0 0 0 3px rgba(29,78,216,.20)}
+  .n27-zoombar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+  .n27-count{font-size:12.5px;font-weight:700;color:#334155}
+  .n27-zoomctl{display:inline-flex;align-items:center;gap:5px}
+  .n27-zoombtn{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:34px;padding:0 10px;border:1px solid #CBD5E1;border-radius:9px;background:#F8FAFC;color:#0F2D54;font-family:inherit;font-size:16px;font-weight:800;line-height:1;cursor:pointer;touch-action:manipulation}
+  .n27-zoombtn:hover{background:#E2E8F0}
+  .n27-zoombtn:disabled{opacity:.38;cursor:default}
+  .n27-zoombtn.n27-zoomval{min-width:58px;font-size:13px;font-variant-numeric:tabular-nums}
+  .n27-table-wrap{overflow:auto;border:1px solid #CBD5E1;border-radius:10px;max-height:56vh;background:#fff;-webkit-overflow-scrolling:touch;touch-action:pinch-zoom pan-x pan-y}
+  .n27-scale{width:100%}
+  .n27-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.5px;font-variant-numeric:tabular-nums;background:#fff}
+  .n27-table thead th{position:sticky;top:0;z-index:2;background:#0F2D54;color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.01em;text-align:left;padding:5px 6px;white-space:nowrap;border:1px solid #0F2D54;overflow:hidden;text-overflow:ellipsis}
+  .n27-table tbody td{padding:4px 6px;border:1px solid #CBD5E1;color:#000;font-size:12.5px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fff;vertical-align:middle}
+  .n27-table tbody tr:hover td{background:#F1F5F9}
+  .n27-table td.n27-model strong{font-weight:800;color:#000;letter-spacing:-.01em}
+  .n27-table td.n27-new{font-weight:800;color:#000}
+  .n27-table td.n27-new.n27-hi{background:#FEF9C3}
+  .n27-table td.n27-size{background:#FFEDD5;color:#000;font-weight:800;text-align:center}
+  .n27-table td.n27-num{text-align:center;color:#000;font-weight:800}
+  .n27-table td.n27-order-hi{background:#DCFCE7;color:#000;font-weight:800;text-align:center}
+  .n27-table td.n27-note{color:#1F2937;font-weight:600}
+  .n27-table tbody tr.n27-changed td.n27-model{box-shadow:inset 3px 0 0 #BE185D}
+  .n27-null{color:#C2CBD6;font-weight:600}
+  .n27-empty{padding:22px 12px;text-align:center;color:#64748B;font-size:14px}
+  .n27-issues{margin:10px 0 0;padding:12px 14px;border:1px solid #E5E9F0;border-radius:12px;background:#FAFBFD}
+  .n27-issues h3{margin:0 0 6px;font-size:14px;font-weight:800;color:#0F2D54;letter-spacing:-.01em}
+  .n27-issues ol{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12.5px;color:#1F2937;line-height:1.5}
   .n27-sub{display:block;color:#64748B}
-  .n27-note{margin:12px 0 0;font-size:12.5px;color:#64748B;line-height:1.6}
+  .n27-note{margin:8px 0 0;font-size:12px;color:#64748B;line-height:1.5}
 
   /* ---------- 이벤트 모델 준비중 ---------- */
   .event-soon{display:flex;flex-direction:column;align-items:center;gap:10px;padding:56px 24px 52px;background:#fff;border:1px dashed #C9D6E6;border-radius:20px;text-align:center}
@@ -792,21 +850,21 @@
     .price-chip{min-height:30px;padding:0 11px;font-size:12px}
     .price-subfilter{margin:-4px 0 8px}
     .price-modal.view-card .price-table-wrap{max-height:58vh}
-    .n27-modal{padding:24px 16px calc(18px + env(safe-area-inset-bottom))}
-    .n27-modal h2{font-size:21px}
+    .n27-modal{padding:18px 12px calc(14px + env(safe-area-inset-bottom))}
+    .n27-modal h2{font-size:19px}
+    .n27-pills{margin:0 0 6px}
+    .n27-pill{height:22px;font-size:11px;padding:0 8px}
+    .n27-modal .modal-desc{font-size:12.5px;margin:0 0 6px}
     .n27-search{flex:1 1 100%;max-width:none}
-    .n27-table-wrap{max-height:50vh;border:0;border-radius:0;overflow-x:hidden}
-    .n27-table{display:block;min-width:0;width:100%}
-    .n27-table thead{display:none}
-    .n27-table tbody{display:grid;gap:10px}
-    .n27-table tbody tr{display:block;border:1px solid #E5E9F0;border-radius:12px;padding:4px 12px;background:#fff}
-    .n27-table tbody tr:hover td{background:transparent}
-    .n27-table tbody td{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #F0F3F7;text-align:right;white-space:normal;font-size:13px}
-    .n27-table tbody tr td:first-child{border-top:0}
-    .n27-table tbody td::before{content:attr(data-label);flex:0 0 auto;max-width:46%;color:#7A8798;font-size:12px;font-weight:600;text-align:left}
-    .n27-table tbody td.n27-model{display:block;border-top:0;text-align:left;padding:8px 0 4px;white-space:normal}
-    .n27-table tbody td.n27-model::before{display:none}
-    .n27-table tbody td.n27-model strong{font-size:15px}
+    .n27-search input{min-height:36px;font-size:13.5px}
+    .n27-zoombtn{min-height:36px}
+    .n27-table-wrap{max-height:60vh;border-radius:8px}
+    .n27-table{font-size:10px}
+    .n27-table thead th{font-size:9.5px;padding:4px 3px}
+    .n27-table tbody td{padding:3px 3px;font-size:10px;line-height:1.2}
+    .n27-issues{padding:10px 12px}
+    .n27-issues h3{font-size:13px}
+    .n27-issues ol{font-size:12px;gap:3px}
   }
   @media (max-width:480px){
     /* 한 장 표: 390px 폭에서도 가로 스크롤 없이 한 폭에 쏙 (구분 배지는 그룹 헤더가 대신 표시) */
@@ -820,6 +878,14 @@
     .price-modal.view-sheet .price-table thead th{padding:6px 4px}
     .price-modal.view-sheet .price-table td.pl-model{white-space:normal;overflow-wrap:anywhere;line-height:1.2}
     .price-modal.view-sheet .price-table td.pl-model strong{font-size:10.5px;line-height:1.2}
+    .price-modal.view-sheet .price-table td.pl-model .price-model-badge{display:flex;width:max-content;margin:0 0 2px}
+    .price-modal.view-sheet .price-table thead th{font-size:9.5px}
+    .price-legend{font-size:10px;gap:3px 4px;margin-bottom:6px}
+    .price-legend .price-badge{font-size:9.5px;min-height:18px;padding:1px 6px}
+    .n27-table{font-size:8.5px}
+    .n27-table thead th{font-size:8px;padding:3px 2px}
+    .n27-table tbody td{padding:2px 2px;font-size:8.5px;line-height:1.18}
+    .n27-table-wrap{max-height:62vh}
   }
   @media (max-width:520px){
     .modal{max-height:92vh}
@@ -832,6 +898,7 @@
     .price-zoom-modal{max-width:440px;border-radius:22px;padding:24px 18px calc(16px + env(safe-area-inset-bottom))}
     .pzoom-model{font-size:22px}
     .pzoom-badge{min-height:32px;padding:5px 13px;font-size:14px;border-radius:8px}
+    .pzoom-img{max-height:150px}
   }
   @media (max-width:370px){
     .pzoom-actions{grid-template-columns:1fr}
@@ -1087,7 +1154,7 @@
           <div class="hot-copy">
             <h3 class="hot-title">HOT EVENT · 나우이엘 제습기 판매중</h3>
             <p class="hot-text">가정용·산업용 나우이엘 제습기를 구리남양주총판 스마트스토어에서 판매 중입니다. 모델·용량별 상세와 가격은 스마트스토어에서 바로 확인하세요.</p>
-            <a class="hot-btn" href="https://smartstore.naver.com/airconnara/search?q=%EB%82%98%EC%9A%B0%EC%9D%B4%EC%97%98%20%EC%A0%9C%EC%8A%B5%EA%B8%B0" target="_blank" rel="noopener">스마트스토어 보러가기 ↗</a>
+            <a class="hot-btn" href="https://smartstore.naver.com/airconnara/search?q=%EB%82%98%EC%9A%B0%EC%9D%B4%EC%97%98%20%EC%A0%9C%EC%8A%B5%EA%B8%B0&amp;st=HIGH_DISP_PRICE" target="_blank" rel="noopener">스마트스토어 보러가기 ↗</a>
           </div>
           <div class="hot-media">
             <img src="images/nowiel-dehumidifier.jpg" alt="나우이엘 산업용 제습기 대표 이미지" width="760" height="760" loading="lazy">
@@ -1433,6 +1500,14 @@
         <button type="button" class="price-view-btn" data-price-view="card" aria-pressed="false">카드</button>
       </div>
     </div>
+    <div class="price-legend" aria-label="모델별 배지 색상 안내">
+      <span class="price-legend-label">색상 안내</span>
+      <span class="price-badge pb-hp-stand">냉난방 스탠드·벽걸이</span>
+      <span class="price-badge pb-cool-stand">냉전 스탠드</span>
+      <span class="price-badge pb-cool-wall">냉전 벽걸이</span>
+      <span class="price-badge pb-ceil">천장형</span>
+      <span class="price-badge pb-grade">1등급</span>
+    </div>
     <div class="price-table-wrap" id="priceTableWrap" hidden>
       <table class="price-table">
         <thead>
@@ -1476,6 +1551,7 @@
     <div class="pzoom-scale" id="priceZoomScale">
       <div class="pzoom-badges" id="priceZoomBadges"></div>
       <h3 class="pzoom-model" id="priceZoomTitle"></h3>
+      <div class="pzoom-imgbox" id="priceZoomImgBox" hidden><img class="pzoom-img" id="priceZoomImg" alt="" loading="eager" decoding="async"></div>
       <p class="pzoom-summary" id="priceZoomSummary"></p>
       <p class="pzoom-section" id="priceZoomSection"></p>
       <div class="pzoom-main">
@@ -1528,21 +1604,40 @@
       </div>
       <span class="n27-count" id="model2027Count" aria-live="polite"></span>
     </div>
-    <div class="n27-table-wrap">
-      <table class="n27-table">
-        <thead>
-          <tr>
-            <th>모델명</th>
-            <th>구분</th>
-            <th>신모델 세트명</th>
-            <th>평형변경</th>
-            <th>신모델 도입시점 (예상)</th>
-            <th>도입예상순번</th>
-            <th>비고</th>
-          </tr>
-        </thead>
-        <tbody id="model2027Body"></tbody>
-      </table>
+    <div class="n27-zoombar">
+      <span class="n27-zoomhint" style="font-size:11.5px;font-weight:700;color:#475569">한 장 표 · 손가락으로 확대·이동 가능</span>
+      <div class="n27-zoomctl" role="group" aria-label="화면 확대·축소">
+        <button type="button" class="n27-zoombtn" id="n27ZoomOut" aria-label="축소">−</button>
+        <button type="button" class="n27-zoombtn n27-zoomval" id="n27ZoomReset" aria-label="원래 크기로 되돌리기" title="원래 크기로">100%</button>
+        <button type="button" class="n27-zoombtn" id="n27ZoomIn" aria-label="확대">+</button>
+      </div>
+    </div>
+    <div class="n27-table-wrap" id="model2027Wrap">
+      <div class="n27-scale" id="model2027Scale">
+        <table class="n27-table">
+          <colgroup>
+            <col style="width:23%">
+            <col style="width:12%">
+            <col style="width:23%">
+            <col style="width:5%">
+            <col style="width:18%">
+            <col style="width:7%">
+            <col style="width:12%">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>모델명</th>
+              <th>구분</th>
+              <th>신모델 세트명</th>
+              <th>평형변경</th>
+              <th>신모델 도입시점 (예상)</th>
+              <th>도입순번</th>
+              <th>비고</th>
+            </tr>
+          </thead>
+          <tbody id="model2027Body"></tbody>
+        </table>
+      </div>
     </div>
     <div class="n27-empty" id="model2027Empty" hidden>검색 조건에 맞는 모델이 없습니다. 다른 검색어로 찾아보세요.</div>
     <div class="n27-issues">
@@ -1795,6 +1890,8 @@
   var priceZoomMain = document.getElementById('priceZoomMain');
   var priceZoomWithout = document.getElementById('priceZoomWithout');
   var priceZoomMaterial = document.getElementById('priceZoomMaterial');
+  var priceZoomImgBox = document.getElementById('priceZoomImgBox');
+  var priceZoomImg = document.getElementById('priceZoomImg');
   var priceZoomScaleEl = document.getElementById('priceZoomScale');
   var pzoomIn = document.getElementById('pzoomIn');
   var pzoomOut = document.getElementById('pzoomOut');
@@ -1821,6 +1918,14 @@
   var model2027Body = document.getElementById('model2027Body');
   var model2027Count = document.getElementById('model2027Count');
   var model2027Empty = document.getElementById('model2027Empty');
+  var model2027Scale = document.getElementById('model2027Scale');
+  var n27ZoomIn = document.getElementById('n27ZoomIn');
+  var n27ZoomOut = document.getElementById('n27ZoomOut');
+  var n27ZoomReset = document.getElementById('n27ZoomReset');
+  var model2027ZoomLevel = 1;
+  var MODEL2027_ZOOM_MIN = 1;
+  var MODEL2027_ZOOM_MAX = 2;
+  var MODEL2027_ZOOM_STEP = 0.25;
   var lastModel2027Trigger = null;
 
   // ---------- PWA 홈 화면 추가 ----------
@@ -2712,6 +2817,10 @@
   var PRICE_KEYWORDS = {"DARB-0061GAWSD":["1등급 벽걸이 냉전","1등급 벽걸이","6평벽걸이냉전"],"DARB-0081GAWSD":["1등급 벽걸이 냉전","1등급 벽걸이","8평벽걸이냉전"],"DASB-0163XAWMD":["16평냉전 스탠드","가정용16평 스탠드"],"DARC-0081CAWSD":["1등급 벽걸이 냉전","1등급 벽걸이","8평벽걸이냉전"],"DASB-0181XAWMD":["18평냉전 스탠드","가정용18평 스탠드"],"DARC-0101CAWSD":["1등급 벽걸이 냉전","1등급 벽걸이","10평벽걸이냉전"],"DASB-0231XAWMD":["23평냉전 스탠드","가정용23평 스탠드"],"DARB-0062GDWSD":["5등급 벽걸이 6평","6평 벽걸이 냉전"],"IARB-0062FAWSD":["5등급 벽걸이 6평","6평 벽걸이 냉전"],"DASB-0163XAWMDGH":["16평냉전 투인원","가정용16평 투인원"],"AARB-0081FAWSD":["5등급 벽걸이 8평","8평 벽걸이 냉전"],"DASB-0181XAWMDGH":["18평냉전 투인원","가정용18평 투인원"],"DASB-0231XAWMDGH":["23평냉전 투인원","가정용23평 투인원"],"EASB-0161RHAMD":["1등급 16평 냉전 스탠드","가정용 1등급 스탠드"],"DARB-0102GDWSD":["5등급 벽걸이 10평","10평 벽걸이 냉전"],"EASB-0161RHAMDG":["1등급 16평 냉전 투인원","가정용 1등급 투인원"],"DARB-0132GDWSD":["13평벽걸이 냉전","벽걸이냉전 13평","벽걸이 냉전"],"DAMC-0653DAWSD":["16평 냉전스탠드","16평 업소용 냉전스탠드"],"DARB-0162GDWSD":["16평벽걸이 냉전","벽걸이냉전 16평","벽걸이 냉전"],"DAMC-0723DAWSD":["18평 냉전스탠드","18평 업소용 냉전스탠드"],"CSV-Q077A":["1등급 벽걸이냉난방기","7평 1등급 벽걸이냉난방기","벽걸이냉난방기 1등급"],"CSV-Q097A":["1등급 벽걸이냉난방기","9평 1등급 벽걸이냉난방기","벽걸이냉난방기1등급"],"CSV-Q076B":["5등급 벽걸이냉난방기","7평 5등급 벽걸이냉난방기","벽걸이냉난방기 5등급"],"DAMC-1101EAWSD":["30평 냉전스탠드","30평 업소용 냉전스탠드"],"CSV-Q096B":["5등급 벽걸이냉난방기","9평 5등급 벽걸이냉난방기","벽걸이냉난방기 5등급"],"DAMC-1451EAWSX":["40평 냉전스탠드","40평 업소용 냉전스탠드"],"CSV-Q117A":["1등급 벽걸이냉난방기","11평 1등급 벽걸이냉난방기","벽걸이냉난방기1등급"],"CP-755AXE":["정속형 58평 냉전 스탠드 58이나 60평 스탠드냉전"],"CSV-Q116B":["실내코드 11평 벽걸이냉난방기","11평 냉난방기 벽걸이"],"CP-1008AXD":["정속형 85평 스탠드냉전 대형 스탠드 냉전"],"CP-1508AXD":["정속형 115평 대형 냉전스탠드","대형 스탠드 냉전"],"CSV-Q136B":["실내코드 13평 벽걸이냉난방기","13평 벽걸이 냉난방기"],"CP-2008AX":["정속형 165평 대형 냉전 스탠드","대형 냉전 스탠드"],"CSV-Q166B":["실내코드 16평 벽걸이냉난방기","16평 냉난방기 벽걸이"],"DARP-0071GAWSD":["5등급 벽걸이냉난방기","7평 5등급 벽걸이냉난방기","벽걸이냉난방기 5등급"],"DARP-0091GAWSD":["5등급 벽걸이냉난방기","9평 5등급 벽걸이냉난방기","벽걸이냉난방기 5등급"],"DLCF2301LAWWSX":["60평 인버터 냉전 스탠드","인버터 냉전 스탠드","대형 스탠드"],"DLCF2901LAWWSX":["80평 인버터 냉전 스탠드","인버터 냉전 스탠드","대형 스탠드"],"DARP-0121GAWSD":["5등급 벽걸이냉난방기","12평 5등급 벽걸이냉난방기","벽걸이냉난방기 5등급"],"DARP-0141GAWSD":["5등급 벽걸이냉난방기","14평 5등급 벽걸이냉난방기","벽걸이냉난방기 5등급"],"CX-1005FX":["85평 히트펌프 85평 스탠드냉난방기","대형냉난방기 스탠드"],"DARP-0161GAWSD":["5등급 벽걸이냉난방기","16평 5등급 벽걸이냉난방기","벽걸이냉난방기 5등급"],"CP-1008HX":["85평 전기식 85평 스탠드냉난방기","대형냉난방기 스탠드"],"CP-1508HXD":["115평 전기식 115평 스탠드냉난방기","대형냉난방기 스탠드"],"DATQ-0851GASD":["천장형 23평","천장형 23평 냉난방기"],"DATQ1101GAWWSX":["천장형 30평","천장형 30평 냉난방기"],"DAMQ-0653DAWSD":["16평 냉난방기","16평 스탠드 냉난방기"],"DTQE401LAWWSX":["천장형 40평","천장형 40평 냉난방기"],"DAMQ-0723DAWSD":["18평 냉난방기","18평 스탠드 냉난방기","18평 냉난방기 업소용"],"DATQ-1451GAWSX":["천장형 40평","천장형 40평 냉난방기"],"DAMQ-0853DAWSD":["23평 냉난방기","23평 스탠드 냉난방기","23평 냉난방기 업소용"],"DSQC161XAWWSD":["16평 냉난방기","16평 스탠드 냉난방기","에어로냉난방기"],"DSQD181XAWWSD":["18평 냉난방기","18평 스탠드 냉난방기","에어로냉난방기"],"DSQD231XAWWSD":["23평 냉난방기","23평 스탠드 냉난방기","에어로냉난방기"],"DAMQ-0902LAWSD":["25평 스탠드 냉난방기 25평","냉난방기 25평"],"DAMQ-1101EAWSD":["30평 스탠드 냉난방기 스탠드냉난방기 30평","단상 스탠드냉난방기"],"DAMQ-1101EAWSX":["30평 스탠드 냉난방기 스탠드냉난방기 30평","삼상 스탠드냉난방기"],"DALQ-2302LAWSX":["60평 인버터 냉난방기","60평 스탠드 냉난방기"],"DAMQ-1452KAWSX":["40평 스탠드 냉난방기 스탠드냉난방기 40평","스탠드냉난방기"],"DAMQ-1451EAWSX":["40평 스탠드 냉난방기 스탠드냉난방기 40평","삼상 스탠드냉난방기"],"DALQ-2902LAWSX":["80평 인버터 냉난방기","80평 스탠드 냉난방기"]};
   var PRICE_KEYWORDS_NORM = null;
 
+  // 모델코드 → 스펙 조회 실내기 이미지 파일(./spec/images/*.webp) 경량 맵 (가격 정보 없음)
+  var PRICE_IMAGE_MAP = {"AASQ-0161RAASD":"p26.webp","AASQ-0181RAASD":"p26.webp","AASQ-0231RAASD":"p26.webp","DSQC161XAWWSD":"p33.webp","DSQC163XAWWSD":"p33.webp","DSQD181XAWWSD":"p33.webp","DSQD183XAWWSD":"p33.webp","DSQD231XAWWSD":"p33.webp","DSQD233XAWWSD":"p33.webp","DAMQ-0902LAWSD":"p27.webp","DAMQ-1102KAWSX":"p27.webp","DAMQ-1452KAWSX":"p27.webp","DAMQ-0653DAWSD":"p28.webp","DAMQ-0723DAWSD":"p28.webp","DAMQ-0853DAWSD":"p28.webp","DAMQ-1101EAWSD":"p29.webp","DAMQ-1101EAWSX":"p29.webp","DAMQ-1451EAWSX":"p29.webp","DALQ-2302LAWSX":"p30.webp","DALQ-2303LAWSX":"p30.webp","DALQ-2902LAWSX":"p30.webp","DALQ-2903LAWSX":"p30.webp","DSLQ-3501LAWSX":"p30.webp","DSLQ-4201LAWSX":"p30.webp","CX-1005FXD":"p32.webp","CX-1005FX":"p32.webp","CP-1008HXD":"p31.webp","CP-1008HXA":"p31.webp","CP-1508HXD":"p31.webp","CP-1508HX":"p31.webp","CSV-Q077A":"p03.webp","CSV-Q097A":"p03.webp","CSV-Q117A":"p03.webp","CSV-Q076B":"p04.webp","CSV-Q096B":"p04.webp","CSV-Q116B":"p04.webp","CSV-Q136B":"p04.webp","CSV-Q166B":"p04.webp","DARP-0071GAWSD":"p05.webp","DARP-0091GAWSD":"p05.webp","DARP-0121GAWSD":"p05.webp","DARP-0141GAWSD":"p05.webp","DARP-0161GAWSD":"p05.webp","EASB-0161RHAMD":"p06.webp","EASB-0181RHAMD":"p06.webp","EASB-0161RAAMD":"p06.webp","EASB-0231RAAMD":"p06.webp","DASB-0161XAWMD":"p34.webp","DASB-0163XAWMD":"p34.webp","DASB-0181XAWMD":"p34.webp","DASB-0183XAWMD":"p34.webp","DASB-0231XAWMD":"p34.webp","DASB-0233XAWMD":"p34.webp","DAMC-0653DAWSD":"p19.webp","DAMC-0723DAWSD":"p19.webp","DAMC-0853DAWSD":"p19.webp","DAMC-1101EAWSD":"p20.webp","DAMC-1451EAWSX":"p21.webp","DLCF2301LAWWSX":"p22.webp","DLCF2901LAWWSX":"p22.webp","CP-755AXE":"p23.webp","CP-1008AXD":"p23.webp","CP-1008AWD":"p23.webp","CP-1008AYD":"p23.webp","CP-1508AXD":"p23.webp","CP-1508AWD":"p23.webp","CP-1508AYD":"p23.webp","CP-2008AXD":"p24.webp","CP-2008AWD":"p24.webp","CP-2008AYD":"p24.webp","IAMB-0651NAWSD":"p25.webp","IAMB-0721NAWSD":"p25.webp","IAMB-0851NAWSD":"p25.webp","NRCA061CAWWSD":"p12.webp","DARC-0081CAWSD":"p13.webp","DARC-0101CAWSD":"p13.webp","DARB-0061GAWSD":"p14.webp","DARB-0081GAWSD":"p14.webp","DARB-0101GAWSD":"p14.webp","DARB-0062GDWSD":"p15.webp","AARB-0082GDWSD":"p15.webp","AARB-0102GDWSD":"p15.webp","DARB-0132GDWSD":"p15.webp","DARB-0162GDWSD":"p15.webp","DARB-0081FAWSD":"p16.webp","BARB-0081FAWSD":"p16.webp","DARB-0101FAWSD":"p16.webp","IARB-0062FAWSD":"p18.webp"};
+  var PRICE_IMAGE_SUFFIX = null;
+
   function normPriceModel(s) {
     return String(s == null ? '' : s).toLowerCase().replace(/-|\s/g, '');
   }
@@ -2823,6 +2932,80 @@
     if (g === '1') return '<span class="price-grade">1등급</span>';
     if (g.indexOf('1/') === 0) return '<span class="price-grade">' + esc(g) + '등급</span>';
     return '<span class="price-grade plain">' + esc(g) + '</span>';
+  }
+
+  // ---------- 모델별 형태·평수 컬러 배지 (냉전 스탠드 파랑 / 냉전 벽걸이 초록 / 냉난방 스탠드·벽걸이 진분홍 / 천장형 보라 / 1등급 주황) ----------
+  function pricePyeongText(cap) {
+    var m = String(cap === null || cap === undefined ? '' : cap).match(/\d+(?:\.\d+)?/);
+    return m ? m[0] + '평' : '';
+  }
+  function priceBadgeClass(cls) {
+    if (cls.group === '천장형' || cls.shape === '천장형') return 'pb-ceil';
+    if (cls.group === '냉전') return cls.shape === '벽걸이' ? 'pb-cool-wall' : cls.shape === '스탠드' ? 'pb-cool-stand' : 'pb-opt';
+    if (cls.group === '냉난방기') return cls.shape === '벽걸이' ? 'pb-hp-wall' : cls.shape === '스탠드' ? 'pb-hp-stand' : 'pb-opt';
+    return 'pb-opt';
+  }
+  function priceBadgeText(r, cls) {
+    var py = pricePyeongText(r.capacity);
+    var base = '';
+    if (cls.group === '천장형') base = '천장형';
+    else if (cls.group === '옵션') base = '옵션';
+    else if (cls.shape) base = cls.shape;
+    else if (cls.group && cls.group !== '기타') base = cls.group;
+    else base = '기타';
+    if (base === '옵션') return py ? '옵션 ' + py : '옵션';
+    return py ? base + ' ' + py : base;
+  }
+
+  // ---------- 확대 팝업 실내기 이미지: 모델코드 → spec/images/*.webp ----------
+  function priceImageSuffixIndex() {
+    if (PRICE_IMAGE_SUFFIX) return PRICE_IMAGE_SUFFIX;
+    PRICE_IMAGE_SUFFIX = {};
+    Object.keys(PRICE_IMAGE_MAP).forEach(function (k) {
+      var i = k.indexOf('-');
+      if (i > 0) {
+        var key = k.slice(i);
+        if (!PRICE_IMAGE_SUFFIX[key]) PRICE_IMAGE_SUFFIX[key] = PRICE_IMAGE_MAP[k];
+      }
+    });
+    return PRICE_IMAGE_SUFFIX;
+  }
+  function priceImgLookup(code) {
+    code = String(code || '').toUpperCase().replace(/\s+/g, '');
+    if (!code) return null;
+    if (PRICE_IMAGE_MAP[code]) return PRICE_IMAGE_MAP[code];
+    // 긴 키부터 접두어 일치 (예: DAMQ-0653DAWSDWIFI → DAMQ-0653DAWSD)
+    var keys = Object.keys(PRICE_IMAGE_MAP), prefix = '';
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (k.length >= 8 && k.length > prefix.length && code.indexOf(k) === 0) prefix = k;
+    }
+    if (prefix) return PRICE_IMAGE_MAP[prefix];
+    // 투인원 등 접미 변형(GH/G) · D 접미 변형(CP-2008AX → CP-2008AXD)
+    var base = code.replace(/GH$/, '');
+    if (base !== code && PRICE_IMAGE_MAP[base]) return PRICE_IMAGE_MAP[base];
+    base = code.replace(/G$/, '');
+    if (base !== code && PRICE_IMAGE_MAP[base]) return PRICE_IMAGE_MAP[base];
+    if (PRICE_IMAGE_MAP[code + 'D']) return PRICE_IMAGE_MAP[code + 'D'];
+    // 브랜드 접두 글자만 다른 같은 번호 모델 (예: AARB-0081FAWSD ↔ DARB-0081FAWSD)
+    var dash = code.indexOf('-');
+    if (dash > 0) {
+      var suf = priceImageSuffixIndex();
+      if (suf[code.slice(dash)]) return suf[code.slice(dash)];
+    }
+    return null;
+  }
+  function priceImageFor(r) {
+    if (r._priceImg !== undefined) return r._priceImg;
+    var cands = [];
+    var mc = String(r.model_code || '').trim().toUpperCase();
+    if (mc) cands.push(mc);
+    var fromName = String(r.model_name || '').toUpperCase().replace(/\([^)]*\)/g, ' ').match(/[A-Z]{2,5}-?[A-Z]?\d{3,4}[A-Z0-9]*/g);
+    if (fromName) cands = cands.concat(fromName);
+    var file = null;
+    for (var i = 0; i < cands.length && !file; i++) file = priceImgLookup(cands[i]);
+    r._priceImg = file || null;
+    return r._priceImg;
   }
 
   function setPriceStateMessage(text) {
@@ -2994,8 +3177,9 @@
         if (cls.group === '냉난방기' || cls.group === '냉전') {
           if (cls.shape !== lastShape) {
             lastShape = cls.shape;
-            var sCls = cls.shape === '스탠드' ? 'shape-stand' : cls.shape === '벽걸이' ? 'shape-wall' : 'shape-etc';
-            var subTag = cls.shape === '스탠드' ? 'sub-stand' : cls.shape === '벽걸이' ? 'sub-wall' : 'sub-etc';
+            var spb = priceBadgeClass(cls);
+            var sCls = spb === 'pb-hp-stand' ? 'shape-hp-stand' : spb === 'pb-hp-wall' ? 'shape-hp-wall' : spb === 'pb-cool-stand' ? 'shape-cool-stand' : spb === 'pb-cool-wall' ? 'shape-cool-wall' : 'shape-etc';
+            var subTag = spb === 'pb-hp-stand' ? 'sub-hp-stand' : spb === 'pb-hp-wall' ? 'sub-hp-wall' : spb === 'pb-cool-stand' ? 'sub-cool-stand' : spb === 'pb-cool-wall' ? 'sub-cool-wall' : 'sub-etc';
             html += '<tr class="price-subgroup-row ' + subTag + '" data-group="' + esc(cls.group) + '" data-shape="' + esc(cls.shape) + '"><td colspan="' + visibleColCount + '"><span class="price-shape-badge ' + sCls + '">' + esc(cls.shape || '기타') + '</span><span class="price-group-count">' + (subTotals[cls.group + '|' + cls.shape] || 0) + '개</span></td></tr>';
           }
         }
@@ -3004,15 +3188,15 @@
       if (r.section) sub += '<span class="price-sub">' + esc(r.section) + '</span>';
       if (r.note) sub += '<span class="price-sub price-note">' + esc(r.note) + '</span>';
       var rateTip = r.install_rate ? ('자재포함 + 설치비×' + r.install_rate) : '';
-      var catKey = String(r.category || '');
-      var catCls = catKey.indexOf('스탠드') !== -1 ? ' cat-stand' : catKey.indexOf('벽걸이') !== -1 ? ' cat-wall' : catKey.indexOf('천장형') !== -1 ? ' cat-ceil' : ' cat-opt';
+      var badgeCls = priceBadgeClass(cls);
+      var badgeText = priceBadgeText(r, cls);
       var gradeRaw = (r.energy_grade === null || r.energy_grade === undefined) ? '' : String(r.energy_grade).trim();
       var gradeBadge = gradeRaw !== '' && (gradeRaw === '1' || gradeRaw.indexOf('1/') === 0);
       var modelTip = [r.section, r.note].filter(Boolean).join(' · ');
       var modelHtml = esc(r.model_name || '-').replace(/\(/g, '<wbr>(');
       html += '<tr data-ri="' + x.idx + '" tabindex="0">' +
-        '<td class="pl-left pl-cat" data-label="구분"' + hiddenAttr('category') + '><span class="price-cat' + catCls + '">' + esc(r.category || '-') + '</span></td>' +
-        '<td class="pl-left pl-model" data-label="모델명"' + hiddenAttr('model_name') + (modelTip ? ' title="' + esc(modelTip) + '"' : '') + '><strong>' + modelHtml + '</strong>' + sub + '</td>' +
+        '<td class="pl-left pl-cat" data-label="구분"' + hiddenAttr('category') + '><span class="price-cat ' + badgeCls + '">' + esc(badgeText) + '</span></td>' +
+        '<td class="pl-left pl-model" data-label="모델명"' + hiddenAttr('model_name') + (modelTip ? ' title="' + esc(modelTip) + '"' : '') + '><span class="price-model-badge ' + badgeCls + '">' + esc(badgeText) + '</span><strong>' + modelHtml + '</strong>' + sub + '</td>' +
         '<td data-label="평형"' + hiddenAttr('capacity') + '>' + (r.capacity ? esc(r.capacity) : '<span class="pl-null">-</span>') + '</td>' +
         '<td data-label="자재제외"' + hiddenAttr('price_without_material') + '>' + priceCell(r.price_without_material, 'pl-amt') + '</td>' +
         '<td data-label="자재"' + hiddenAttr('material_price') + '>' + priceCell(r.material_price, 'pl-amt') + '</td>' +
@@ -3086,15 +3270,20 @@
     if (!r || !priceZoomModal) return;
     applyPriceZoom(1);
     var cls = priceClassOf(r);
+    var pyText = pricePyeongText(r.capacity);
     var badges = '';
     if (cls.group === '천장형') {
-      badges += '<span class="pzoom-badge pz-ceil">천장형</span>';
+      badges += '<span class="pzoom-badge pz-ceil">' + esc('천장형' + (pyText ? ' ' + pyText : '')) + '</span>';
     } else if (cls.group === '옵션') {
       badges += '<span class="pzoom-badge pz-opt">옵션</span>';
     } else if (cls.group === '냉난방기' || cls.group === '냉전') {
-      badges += '<span class="pzoom-badge pz-group' + (cls.group === '냉전' ? ' pz-cool' : '') + '">' + esc(cls.group) + '</span>';
-      var shapeCls = cls.shape === '스탠드' ? 'pz-stand' : cls.shape === '벽걸이' ? 'pz-wall' : cls.shape === '천장형' ? 'pz-ceil' : 'pz-opt';
-      badges += '<span class="pzoom-badge ' + shapeCls + '">' + esc(cls.shape || cls.group) + '</span>';
+      badges += '<span class="pzoom-badge pz-group' + (cls.group === '냉전' ? ' pz-cool' : '') + '">' + (cls.group === '냉전' ? '냉전' : '냉난방') + '</span>';
+      var shapeCls;
+      if (cls.group === '냉전') shapeCls = cls.shape === '벽걸이' ? 'pz-cool-wall' : 'pz-cool-stand';
+      else shapeCls = cls.shape === '벽걸이' ? 'pz-wall' : 'pz-stand';
+      if (cls.shape === '스탠드' || cls.shape === '벽걸이') {
+        badges += '<span class="pzoom-badge ' + shapeCls + '">' + esc(cls.shape + (pyText ? ' ' + pyText : '')) + '</span>';
+      }
     } else {
       badges += '<span class="pzoom-badge pz-group">' + esc(cls.group) + '</span>';
     }
@@ -3104,6 +3293,20 @@
     }
     if (priceZoomBadges) priceZoomBadges.innerHTML = badges;
     if (priceZoomTitle) priceZoomTitle.textContent = r.model_name || '-';
+    if (priceZoomImgBox && priceZoomImg) {
+      var imgFile = priceImageFor(r);
+      if (imgFile) {
+        priceZoomImg.onerror = function () { priceZoomImgBox.hidden = true; };
+        priceZoomImg.src = './spec/images/' + imgFile;
+        priceZoomImg.alt = (r.model_name || '') + ' 실내기 이미지';
+        priceZoomImgBox.hidden = false;
+      } else {
+        priceZoomImg.onerror = null;
+        priceZoomImg.removeAttribute('src');
+        priceZoomImg.alt = '';
+        priceZoomImgBox.hidden = true;
+      }
+    }
     var summary = [];
     if (r.capacity) summary.push(/[0-9]$/.test(String(r.capacity).trim()) ? String(r.capacity).trim() + '평' : String(r.capacity).trim());
     if (gradeRaw) summary.push(gradeRaw === 'X' ? '등급 정보 없음' : gradeRaw + '등급');
@@ -3507,6 +3710,30 @@
     ['비고', 'note', 'n27-note']
   ];
 
+  function applyModel2027Zoom(level) {
+    var next = Math.round(level / MODEL2027_ZOOM_STEP) * MODEL2027_ZOOM_STEP;
+    if (next < MODEL2027_ZOOM_MIN) next = MODEL2027_ZOOM_MIN;
+    if (next > MODEL2027_ZOOM_MAX) next = MODEL2027_ZOOM_MAX;
+    model2027ZoomLevel = Math.round(next * 100) / 100;
+    if (model2027Scale) {
+      if ('zoom' in model2027Scale.style) {
+        model2027Scale.style.zoom = String(model2027ZoomLevel);
+        model2027Scale.style.width = (model2027ZoomLevel * 100) + '%';
+        model2027Scale.style.transform = '';
+        model2027Scale.style.transformOrigin = '';
+        model2027Scale.style.marginBottom = '';
+      } else {
+        model2027Scale.style.transformOrigin = 'top left';
+        model2027Scale.style.transform = 'scale(' + model2027ZoomLevel + ')';
+        model2027Scale.style.width = '100%';
+        model2027Scale.style.marginBottom = ((model2027ZoomLevel - 1) * 100) + '%';
+      }
+    }
+    if (n27ZoomReset) n27ZoomReset.textContent = Math.round(model2027ZoomLevel * 100) + '%';
+    if (n27ZoomOut) n27ZoomOut.disabled = model2027ZoomLevel <= MODEL2027_ZOOM_MIN + 0.001;
+    if (n27ZoomIn) n27ZoomIn.disabled = model2027ZoomLevel >= MODEL2027_ZOOM_MAX - 0.001;
+  }
+
   function renderModel2027Table() {
     if (!model2027Body) return;
     var kw = String(model2027Search ? model2027Search.value : '').trim().toLowerCase();
@@ -3516,16 +3743,19 @@
     });
     var html = '';
     list.forEach(function (r) {
-      html += '<tr>';
-      MODEL_2027_COLS.forEach(function (c) {
-        var val = r[c[1]];
-        var cls = c[2] ? ' class="' + c[2] + '"' : '';
-        if (c[1] === 'model') {
-          html += '<td' + cls + ' data-label="' + esc(c[0]) + '"><strong>' + esc(val || '-') + '</strong></td>';
-        } else {
-          html += '<td' + cls + ' data-label="' + esc(c[0]) + '">' + (val ? esc(val) : '<span class="n27-null">-</span>') + '</td>';
-        }
-      });
+      var newSet = String(r.newSet || '').trim();
+      var hasNew = !!newSet && newSet !== '미확인' && newSet !== '도입계획 현재 없음';
+      var sizeCh = String(r.sizeChange || '').trim();
+      var orderTxt = String(r.order || '').trim();
+      var rowChanged = hasNew || !!sizeCh;
+      html += '<tr' + (rowChanged ? ' class="n27-changed"' : '') + '>';
+      html += '<td class="n27-model" data-label="모델명" title="' + esc(r.model || '') + '"><strong>' + esc(r.model || '-') + '</strong></td>';
+      html += '<td data-label="구분" title="' + esc(r.category || '') + '">' + (r.category ? esc(r.category) : '<span class="n27-null">-</span>') + '</td>';
+      html += '<td class="n27-new' + (hasNew ? ' n27-hi' : '') + '" data-label="신모델 세트명" title="' + esc(newSet) + '">' + (newSet ? esc(newSet) : '<span class="n27-null">-</span>') + '</td>';
+      html += '<td class="n27-num' + (sizeCh ? ' n27-size' : '') + '" data-label="평형변경" title="' + esc(sizeCh) + '">' + (sizeCh ? esc(sizeCh) : '<span class="n27-null">-</span>') + '</td>';
+      html += '<td data-label="신모델 도입시점 (예상)" title="' + esc(r.timing || '') + '">' + (r.timing ? esc(r.timing) : '<span class="n27-null">-</span>') + '</td>';
+      html += '<td class="n27-num' + (orderTxt.indexOf('입고완료') !== -1 ? ' n27-order-hi' : '') + '" data-label="도입예상순번" title="' + esc(orderTxt) + '">' + (orderTxt ? esc(orderTxt) : '<span class="n27-null">-</span>') + '</td>';
+      html += '<td class="n27-note" data-label="비고" title="' + esc(r.note || '') + '">' + (r.note ? esc(r.note) : '<span class="n27-null">-</span>') + '</td>';
       html += '</tr>';
     });
     model2027Body.innerHTML = html;
@@ -3537,6 +3767,7 @@
     if (!model2027Modal) return;
     lastModel2027Trigger = trigger || null;
     if (model2027Search) model2027Search.value = '';
+    applyModel2027Zoom(1);
     renderModel2027Table();
     model2027Modal.hidden = false;
     syncBodyLock();
@@ -3767,6 +3998,9 @@
   if (priceSearch) priceSearch.addEventListener('input', function () { priceKeyword = priceSearch.value || ''; renderPriceTable(); });
   if (notice2027Btn) notice2027Btn.addEventListener('click', function () { openModel2027Modal(notice2027Btn); });
   if (model2027Search) model2027Search.addEventListener('input', renderModel2027Table);
+  if (n27ZoomIn) n27ZoomIn.addEventListener('click', function () { applyModel2027Zoom(model2027ZoomLevel + MODEL2027_ZOOM_STEP); });
+  if (n27ZoomOut) n27ZoomOut.addEventListener('click', function () { applyModel2027Zoom(model2027ZoomLevel - MODEL2027_ZOOM_STEP); });
+  if (n27ZoomReset) n27ZoomReset.addEventListener('click', function () { applyModel2027Zoom(1); });
 
   document.addEventListener('keydown', function (e) {
     if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.closest) {

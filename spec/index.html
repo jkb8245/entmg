@@ -76,17 +76,18 @@
     flex: 1;
     min-width: 0;
     height: 46px;
-    border: none;
+    border: 2px solid #0F2D54;
     border-radius: 12px;
-    background: var(--fill);
-    color: var(--text);
+    background: #F8FAFC;
+    color: #0F172A;
     font-family: inherit;
     font-size: 15px;
+    font-weight: 700;
     padding: 0 14px;
     outline: none;
   }
-  .search-input::placeholder { color: var(--faint); }
-  .search-input:focus { box-shadow: 0 0 0 2px var(--key); }
+  .search-input::placeholder { color: #1E3A8A; opacity: 1; font-weight: 600; }
+  .search-input:focus { border-color: #1D4ED8; background: #FFFFFF; box-shadow: 0 0 0 3px rgba(29, 78, 216, .20); }
   .clear-btn {
     height: 46px;
     min-width: 46px;
@@ -465,6 +466,8 @@
   .pill-wall-hp { background: #F9A8D4; color: #881337; box-shadow: inset 0 0 0 1px rgb(136 19 55 / .14); }
   /* 천장형: 보라 */
   .pill-ceil { background: #6D28D9; color: #FFFFFF; box-shadow: 0 1px 3px rgb(109 40 217 / .28); }
+  /* 형태 없는 특수 모델(창문형·이동식 등): 회색 */
+  .pill-etc { background: #475569; color: #FFFFFF; box-shadow: 0 1px 3px rgb(71 85 105 / .24); }
   .detail-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
   .detail-badges .pill { padding: 2px 11px; font-size: 13px; }
   /* 상단 색상 범례 */
@@ -486,9 +489,9 @@
     <h1 class="title">캐리어 2026 표준규격 조회</h1>
     <p class="sub">모델명·키워드로 검색하거나 대표 모델을 누르면 실내기 이미지·실내기/실외기 크기·정격용량·전원·통신선·배관 규격을 바로 확인합니다 (총 98개 모델)</p>
     <div class="legend" aria-label="배지 색상 안내">
-      <span class="lg-grp" title="냉방전용(에어컨): 스탠드 진한 파랑, 벽걸이 옅은 파랑"><b>냉전</b><span class="pill pill-stand-cool">스탠드</span><span class="pill pill-wall-cool">벽걸이</span></span>
-      <span class="lg-grp" title="냉난방기: 스탠드 선명한 분홍, 벽걸이 옅은 분홍"><b>냉난방</b><span class="pill pill-stand-hp">스탠드</span><span class="pill pill-wall-hp">벽걸이</span></span>
-      <span class="lg-grp"><span class="pill pill-ceil">천장형</span><span class="pill pill-grade">1등급</span></span>
+      <span class="lg-grp" title="냉방전용(에어컨): 스탠드 진한 파랑, 벽걸이 옅은 파랑"><span class="pill pill-stand-cool">냉전 스탠드</span><span class="pill pill-wall-cool">냉전 벽걸이</span></span>
+      <span class="lg-grp" title="냉난방기: 스탠드 선명한 분홍, 벽걸이 옅은 분홍"><span class="pill pill-stand-hp">냉난방 스탠드</span><span class="pill pill-wall-hp">냉난방 벽걸이</span></span>
+      <span class="lg-grp"><span class="pill pill-ceil">냉난방 천장형</span><span class="pill pill-grade">1등급</span></span>
     </div>
   </div>
 
@@ -555,26 +558,35 @@ function esc(s) {
 function has(v) { return v !== undefined && v !== null && v !== '' && v !== '-'; }
 
 // 냉전(에어컨)=파랑 계열, 냉난방기=분홍 계열, 천장형=보라. 스탠드=진한 색, 벽걸이=옅은 색
+function coolLabel(item) {
+  if (item.type === '에어컨') return '냉전';
+  if (item.type === '냉난방기') return '냉난방';
+  return item.type || '';
+}
 function shapeClass(item) {
   const cool = item.type === '에어컨';
   if (item.shape === '천장형') return 'pill-ceil';
   if (item.shape === '스탠드') return cool ? 'pill-stand-cool' : 'pill-stand-hp';
   if (item.shape === '벽걸이') return cool ? 'pill-wall-cool' : 'pill-wall-hp';
-  return '';
+  return 'pill-etc';
 }
 
-// 배지 문구: '형태 평수' (예: 스탠드 16평 / 벽걸이 6평 / 천장형 23평). 평수 없으면 형태만
+// 배지 문구: '냉난방/냉전 + 형태 + 평수' (예: 냉난방 스탠드 16평 / 냉전 벽걸이 6평 / 냉난방 천장형 23평). 평수 없으면 냉난방/냉전+형태만
 function shapeText(item) {
-  if (!item.shape) return '';
+  const lead = coolLabel(item);
   const py = String(item.pyeong === undefined || item.pyeong === null ? '' : item.pyeong).replace(/[^0-9.]/g, '');
-  return item.shape + (py ? ' ' + py + '평' : '');
+  const parts = [];
+  if (lead) parts.push(lead);
+  if (item.shape) parts.push(item.shape);
+  if (py) parts.push(py + '평');
+  return parts.join(' ');
 }
 
-// 목록 카드·상세 카드 헤더 공용: 1등급(주황) + 형태·평수 배지(냉전/냉난방·스탠드/벽걸이·천장형 색상 구분)
+// 목록 카드·상세 카드 헤더 공용: 1등급(주황) + 냉난방/냉전·형태·평수 배지(색상 구분)
 function pillsHtml(item) {
   const out = [];
   if (item.grade1) out.push('<span class="pill pill-grade">1등급</span>');
-  if (item.shape) out.push('<span class="pill ' + shapeClass(item) + '">' + esc(shapeText(item)) + '</span>');
+  if (item.shape || coolLabel(item)) out.push('<span class="pill ' + shapeClass(item) + '">' + esc(shapeText(item)) + '</span>');
   return out.join('');
 }
 
