@@ -655,6 +655,18 @@
   .price-contact-btn.price-contact-install{background:#1D4ED8}
   .price-contact-btn.price-contact-install:hover{background:#1A43B8}
 
+  /* ---------- 단가표 하단 이동 바 (뒤로가기 · 처음으로) — 모바일에서 항상 손가락 닿는 sticky 하단 ---------- */
+  .price-navbar{position:sticky;bottom:0;z-index:6;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px -2px -2px;padding:8px 2px 2px;background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,#fff 14px)}
+  .price-navbar::after{content:"";position:absolute;left:-10px;right:-10px;top:100%;height:44px;background:#fff;pointer-events:none}
+  .price-navbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:0 8px;border-radius:12px;font-family:inherit;font-size:clamp(13px,3.8vw,15px);font-weight:800;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;touch-action:manipulation;transition:background .15s ease,transform .06s ease}
+  .price-navbtn:active{transform:scale(.98)}
+  .price-navbtn:focus-visible{outline:2px solid #1D4ED8;outline-offset:2px}
+  .price-nav-btn-back{background:#fff;border:1.5px solid #B9C8DA;color:#0F2D54}
+  .price-nav-btn-back:hover{background:#F1F5F9}
+  .price-nav-btn-home{background:#1D4ED8;border:1.5px solid #1D4ED8;color:#fff}
+  .price-nav-btn-home:hover{background:#1A43B8;border-color:#1A43B8}
+  .price-zoom-modal .price-navbar{margin-top:14px}
+
   /* ---------- 단가표 '카드' 보기 (고대비 카드형 · 토글로 전환) ---------- */
   .price-modal.view-card .price-table-wrap{background:#F1F5F9;padding:10px;border:0;border-radius:14px;max-height:56vh}
   .price-modal.view-card .price-table{display:block;min-width:0;width:100%;border-collapse:separate;font-size:14px}
@@ -1533,6 +1545,10 @@
       <a class="price-contact-btn" href="tel:031-565-7371">단가문의 031-565-7371</a>
       <a class="price-contact-btn price-contact-install" href="tel:010-5254-4496">설치문의 010-5254-4496</a>
     </div>
+    <div class="price-navbar" role="group" aria-label="이동">
+      <button type="button" class="price-navbtn price-nav-btn-back" data-price-back>← 뒤로가기</button>
+      <button type="button" class="price-navbtn price-nav-btn-home" data-price-home>⌂ 처음으로</button>
+    </div>
   </div>
 </div>
 
@@ -1566,6 +1582,10 @@
         <a class="pzoom-tel" href="tel:031-565-7371">단가문의 031-565-7371</a>
         <button type="button" class="pzoom-close" data-close-pzoom>닫기</button>
       </div>
+    </div>
+    <div class="price-navbar" role="group" aria-label="이동">
+      <button type="button" class="price-navbtn price-nav-btn-back" data-price-back>← 뒤로가기</button>
+      <button type="button" class="price-navbtn price-nav-btn-home" data-price-home>⌂ 처음으로</button>
     </div>
   </div>
 </div>
@@ -1910,6 +1930,9 @@
   var unlockedPriceBtn = document.getElementById('unlockedPriceBtn');
   var noticePriceBtn = document.getElementById('noticePriceBtn');
   var lastPriceTrigger = null;
+  var priceHistory = [];
+  var priceOpenScrollY = 0;
+  var PRICE_HISTORY_MAX = 40;
 
   var notice2027Btn = document.getElementById('notice2027Btn');
   var model2027Modal = document.getElementById('model2027Modal');
@@ -3221,6 +3244,9 @@
       return;
     }
     if (!priceModal) return;
+    priceOpenScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    priceHistory = [];
+    if (priceZoomModal && !priceZoomModal.hidden) priceZoomModal.hidden = true;
     priceModal.hidden = false;
     syncBodyLock();
     priceGroup = '전체';
@@ -3242,6 +3268,83 @@
     syncBodyLock();
     if (lastPriceTrigger && typeof lastPriceTrigger.focus === 'function') lastPriceTrigger.focus();
     lastPriceTrigger = null;
+  }
+
+  // ---------- 단가표 하단 내비게이션: ← 뒤로가기 / ⌂ 처음으로 ----------
+  function capturePriceState(scrollTop) {
+    return {
+      group: priceGroup,
+      shape: priceShape,
+      keyword: priceKeyword,
+      view: priceView,
+      scrollTop: typeof scrollTop === 'number' ? scrollTop : (priceTableWrap ? priceTableWrap.scrollTop : 0)
+    };
+  }
+
+  function pushPriceHistory() {
+    var snap = capturePriceState();
+    var last = priceHistory[priceHistory.length - 1];
+    if (last && last.group === snap.group && last.shape === snap.shape && last.keyword === snap.keyword && last.view === snap.view) return;
+    priceHistory.push(snap);
+    if (priceHistory.length > PRICE_HISTORY_MAX) priceHistory.shift();
+  }
+
+  function restorePriceState(snap) {
+    if (!snap) return;
+    priceGroup = snap.group || '전체';
+    priceShape = snap.shape || '전체';
+    priceKeyword = snap.keyword || '';
+    priceView = snap.view === 'card' ? 'card' : 'sheet';
+    if (priceSearch) priceSearch.value = priceKeyword;
+    syncPriceFilterButtons();
+    syncPriceView();
+    renderPriceTable();
+    if (priceTableWrap) priceTableWrap.scrollTop = snap.scrollTop || 0;
+  }
+
+  function hasPriceFilterApplied() {
+    return priceGroup !== '전체' || priceShape !== '전체' || String(priceKeyword || '').trim() !== '';
+  }
+
+  function restoreHomeScroll(y) {
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, Math.max(0, y || 0));
+    window.requestAnimationFrame(function () {
+      window.scrollTo(0, Math.max(0, y || 0));
+      root.style.scrollBehavior = prev;
+    });
+  }
+
+  function priceGoBack() {
+    // 1) 확대 팝업이 열려 있으면 → 확대 팝업 닫기 (단가표로 복귀)
+    if (priceZoomModal && !priceZoomModal.hidden) { closePriceZoom(); return; }
+    if (!priceModal || priceModal.hidden) return;
+    // 2) 검색어/필터 이력이 있으면 → 직전 상태로 복원
+    if (priceHistory.length) {
+      restorePriceState(priceHistory.pop());
+      return;
+    }
+    // 3) 이력 없이 검색어/필터만 남아 있으면 → 기본(전체) 상태로
+    if (hasPriceFilterApplied()) {
+      restorePriceState({ group: '전체', shape: '전체', keyword: '', view: priceView, scrollTop: 0 });
+      return;
+    }
+    // 4) 단가표 모달만 열린 상태 → 모달 닫고 홈페이지 직전 스크롤 위치로 복귀
+    var returnY = priceOpenScrollY;
+    closePriceModal();
+    restoreHomeScroll(returnY);
+  }
+
+  function priceGoHome() {
+    // 확대 팝업·단가표 모달 전부 닫고 홈페이지 맨 위(처음 화면)로
+    if (priceZoomModal && !priceZoomModal.hidden) closePriceZoom();
+    if (priceModal && !priceModal.hidden) closePriceModal();
+    priceHistory = [];
+    var root = document.documentElement;
+    root.style.scrollBehavior = '';
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
   }
 
   // 행 클릭(탭) → 그 모델 1건만 크게 확대
@@ -3795,6 +3898,12 @@
     var closeWork = e.target.closest('[data-close-work]');
     if (closeWork && workModal && !workModal.hidden) { closeWorkModal(); return; }
 
+    var priceBackBtn = e.target.closest('[data-price-back]');
+    if (priceBackBtn) { priceGoBack(); return; }
+
+    var priceHomeBtn = e.target.closest('[data-price-home]');
+    if (priceHomeBtn) { priceGoHome(); return; }
+
     var closePrice = e.target.closest('[data-close-price]');
     if (closePrice && priceModal && !priceModal.hidden) { closePriceModal(); return; }
 
@@ -3803,7 +3912,9 @@
 
     var priceGroupRow = e.target.closest('#priceTableBody tr.price-group-row[data-group]');
     if (priceGroupRow && priceModal && !priceModal.hidden) {
-      priceGroup = priceGroupRow.getAttribute('data-group') || '전체';
+      var rowGroup = priceGroupRow.getAttribute('data-group') || '전체';
+      if (rowGroup !== priceGroup || priceShape !== '전체') pushPriceHistory();
+      priceGroup = rowGroup;
       priceShape = '전체';
       syncPriceFilterButtons();
       renderPriceTable();
@@ -3814,8 +3925,11 @@
     var priceSubRow = e.target.closest('#priceTableBody tr.price-subgroup-row[data-group][data-shape]');
     if (priceSubRow && priceModal && !priceModal.hidden) {
       var pg = priceSubRow.getAttribute('data-group');
-      priceGroup = (pg === '냉난방기' || pg === '냉전') ? pg : '전체';
-      priceShape = priceGroup !== '전체' ? (priceSubRow.getAttribute('data-shape') || '전체') : '전체';
+      var nextSubGroup = (pg === '냉난방기' || pg === '냉전') ? pg : '전체';
+      var nextSubShape = nextSubGroup !== '전체' ? (priceSubRow.getAttribute('data-shape') || '전체') : '전체';
+      if (nextSubGroup !== priceGroup || nextSubShape !== priceShape) pushPriceHistory();
+      priceGroup = nextSubGroup;
+      priceShape = nextSubShape;
       syncPriceFilterButtons();
       renderPriceTable();
       if (priceTableWrap) priceTableWrap.scrollTop = 0;
@@ -3847,7 +3961,9 @@
 
     var priceGroupBtn = e.target.closest('[data-price-group]');
     if (priceGroupBtn) {
-      priceGroup = priceGroupBtn.getAttribute('data-price-group') || '전체';
+      var nextGroup = priceGroupBtn.getAttribute('data-price-group') || '전체';
+      if (nextGroup !== priceGroup || priceShape !== '전체') pushPriceHistory();
+      priceGroup = nextGroup;
       priceShape = '전체';
       syncPriceFilterButtons();
       renderPriceTable();
@@ -3857,7 +3973,9 @@
 
     var priceShapeBtn = e.target.closest('[data-price-shape]');
     if (priceShapeBtn) {
-      priceShape = priceShapeBtn.getAttribute('data-price-shape') || '전체';
+      var nextShape = priceShapeBtn.getAttribute('data-price-shape') || '전체';
+      if (nextShape !== priceShape) pushPriceHistory();
+      priceShape = nextShape;
       syncPriceFilterButtons();
       renderPriceTable();
       if (priceTableWrap) priceTableWrap.scrollTop = 0;
@@ -3995,7 +4113,26 @@
   if (heroPriceBtn) heroPriceBtn.addEventListener('click', function () { openPriceModal(heroPriceBtn); });
   if (unlockedPriceBtn) unlockedPriceBtn.addEventListener('click', function () { openPriceModal(unlockedPriceBtn); });
   if (noticePriceBtn) noticePriceBtn.addEventListener('click', function () { openPriceModal(noticePriceBtn); });
-  if (priceSearch) priceSearch.addEventListener('input', function () { priceKeyword = priceSearch.value || ''; renderPriceTable(); });
+  if (priceSearch) priceSearch.addEventListener('input', function () {
+    var prevKw = String(priceKeyword || '');
+    var nextKw = priceSearch.value || '';
+    var wasEmpty = prevKw.trim() === '';
+    var isEmpty = nextKw.trim() === '';
+    if (wasEmpty && !isEmpty) {
+      // 검색 시작: 직전(검색 전) 상태를 한 번만 저장
+      var snap = capturePriceState();
+      snap.keyword = '';
+      snap._searchStart = true;
+      priceHistory.push(snap);
+      if (priceHistory.length > PRICE_HISTORY_MAX) priceHistory.shift();
+    } else if (!wasEmpty && isEmpty) {
+      // 검색어를 직접 지워 검색 전 상태로 돌아오면 방금 저장한 검색 시작 스냅샷 제거
+      var top = priceHistory[priceHistory.length - 1];
+      if (top && top._searchStart) priceHistory.pop();
+    }
+    priceKeyword = nextKw;
+    renderPriceTable();
+  });
   if (notice2027Btn) notice2027Btn.addEventListener('click', function () { openModel2027Modal(notice2027Btn); });
   if (model2027Search) model2027Search.addEventListener('input', renderModel2027Table);
   if (n27ZoomIn) n27ZoomIn.addEventListener('click', function () { applyModel2027Zoom(model2027ZoomLevel + MODEL2027_ZOOM_STEP); });
