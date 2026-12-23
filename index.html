@@ -561,6 +561,27 @@
   .lead-privacy{margin:2px 0 0;font-size:12px;line-height:1.45;color:#64748B}
   .lead-opt{font-weight:600;color:#64748B;font-size:12px}
   .lead-admin-switch{margin-top:12px;font-size:13px}
+  /* ---------- 통합 가입 모달 (카카오 3초 · 네이버 + 전화번호 간편 가입) ---------- */
+  .speed-badge{display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 8px;border-radius:999px;background:#191919;color:#FEE500;font-size:12px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;line-height:1}
+  .social-btn.kakao .speed-badge{margin-left:2px}
+  .lead-social-list{display:grid;gap:10px;margin:0 0 2px}
+  .lead-more{margin:0;border:1px solid #DCE6F2;border-radius:12px;background:#F8FBFF}
+  .lead-more summary{padding:10px 12px;font-size:13.5px;font-weight:700;color:#3F5B78;cursor:pointer;list-style:none}
+  .lead-more summary::-webkit-details-marker{display:none}
+  .lead-more summary::after{content:'+';float:right;color:#64748B;font-weight:800}
+  .lead-more[open] summary::after{content:'-'}
+  .lead-more-body{display:grid;gap:10px;padding:2px 12px 12px}
+  .lead-switch-sep{margin:0 2px;color:#94A3B8}
+  .lock-social{display:grid;gap:10px;margin:0 0 2px}
+  .lock-social .social-btn{min-height:50px}
+  .lock-divider{margin:14px 0 12px}
+  .hdr-quick{display:inline-flex;align-items:center;height:18px;padding:0 5px;margin-left:3px;border-radius:999px;background:#191919;color:#FEE500;font-size:10.5px;font-weight:800;line-height:1}
+  @media (max-width:640px){
+    .lock-social{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .lead-modal{padding-top:20px}
+  }
   .lock-buttons-single{grid-template-columns:1fr}
   .lock-lead-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:0 14px;border:0;border-radius:14px;background:linear-gradient(145deg,#1971C2,#0E4B8A);color:#fff;font-family:var(--font);font-size:16.5px;font-weight:800;letter-spacing:-.01em;cursor:pointer;box-shadow:0 10px 22px rgba(14,75,138,.24);transition:filter .15s ease,transform .06s ease}
   .lock-lead-btn:hover{filter:brightness(1.06)}
@@ -998,7 +1019,9 @@
 
     <div class="header-actions">
       <div class="header-guest" id="headerGuest">
-        <button type="button" class="btn-auth btn-join btn-lead" data-lead-signup>회원가입 / 단가표 열람</button>
+        <button type="button" class="btn-auth btn-kakao" data-oauth="kakao" aria-label="카카오로 3초 만에 가입하고 시작하기">카카오 <span class="hdr-quick" aria-hidden="true">3초</span></button>
+        <button type="button" class="btn-auth btn-naver" data-oauth="naver" aria-label="네이버로 가입하고 시작하기">네이버</button>
+        <button type="button" class="btn-auth btn-join btn-lead" data-lead-signup>간편 가입</button>
       </div>
       <div class="header-member" id="headerMember" hidden>
         <span class="auth-user auth-pending" id="authPendingText" hidden>로그인 처리 중…</span>
@@ -1193,8 +1216,8 @@
         <div class="notice-feature-main">
           <span class="notice-feature-kicker">회원 안내</span>
           <h3 class="notice-feature-title" id="noticeFeatureTitle">회원전용 단가표 열람방법</h3>
-          <p class="notice-feature-lead">전화번호만 입력하면 바로 보실 수 있습니다.</p>
-          <p class="notice-feature-desc">비밀번호 없이 간편 등록하시면 자재·설치비 포함 도매 단가표를 카테고리별로 바로 확인하실 수 있습니다.</p>
+          <p class="notice-feature-lead">카카오·네이버 3초 가입! 또는 전화번호만 입력하면 바로 보실 수 있습니다.</p>
+          <p class="notice-feature-desc">비밀번호 없이 카카오·네이버 계정으로 3초 만에 가입하시거나, 전화번호만 입력해도 자재·설치비 포함 도매 단가표를 카테고리별로 바로 확인하실 수 있습니다.</p>
         </div>
         <div class="notice-feature-actions">
           <button type="button" class="n-feature-btn primary" data-lead-signup>간편 등록 · 단가표 보기</button>
@@ -1268,7 +1291,7 @@
     <div class="container">
       <div class="section-head">
         <h2>단가표</h2>
-        <p>품목별 최신 단가표입니다. 전화번호 간편 등록 후 최신 단가표 확인이 가능합니다.</p>
+        <p>품목별 최신 단가표입니다. 카카오·네이버 3초 가입 또는 전화번호 간편 등록 후 최신 단가표 확인이 가능합니다.</p>
       </div>
       <div class="price-card">
         <div class="price-tabs" role="tablist" aria-label="단가표 카테고리">
@@ -1300,10 +1323,19 @@
                 </svg>
               </div>
               <span class="lock-cat" id="mockCat">벽걸이 냉난방기</span>
-              <h3>거래처 간편 등록하고 단가표 보기</h3>
-              <p>전화번호만 입력하면 도매 단가표를 바로 확인하실 수 있습니다.</p>
+              <h3>간편 가입하고 단가표 보기</h3>
+              <p>카카오·네이버로 <b>3초면 가입 완료!</b> 또는 전화번호만 입력해도 도매 단가표를 바로 확인하실 수 있습니다.</p>
+              <div class="lock-social">
+                <button type="button" class="social-btn kakao" data-oauth="kakao">
+                  <svg class="social-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#191919" d="M12 3C6.5 3 2 6.6 2 11c0 2.7 1.7 5.1 4.2 6.7-.2 1-.7 2.3-1.4 3.2 1.7-.3 3.5-1.2 4.6-2 .8.2 1.7.3 2.6.3 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
+                  카카오로 시작하기
+                  <span class="speed-badge">3초면 가입 완료!</span>
+                </button>
+                <button type="button" class="social-btn naver" data-oauth="naver"><span class="social-mark" aria-hidden="true">N</span>네이버로 시작하기</button>
+              </div>
+              <div class="modal-divider lock-divider"><span>또는 전화번호로 간편 가입</span></div>
               <div class="lock-buttons lock-buttons-single">
-                <button type="button" class="lock-lead-btn" data-lead-signup>간편 등록 · 단가표 바로 보기</button>
+                <button type="button" class="lock-lead-btn" data-lead-signup>전화번호만 입력하고 단가표 보기</button>
               </div>
               <p class="lock-note">비밀번호 없이 1분이면 열람 · 재방문 시 자동 기억</p>
             </div>
@@ -1416,7 +1448,7 @@
   </div>
 </footer>
 
-<!-- ===== 간편 1단계 거래처 등록 모달 (비밀번호 없음 · 카카오/네이버 없음) ===== -->
+<!-- ===== 통합 가입·로그인 모달 (카카오 3초 · 네이버 + 전화번호 간편 가입) ===== -->
 <div class="modal-layer" id="leadSignupModal" hidden>
   <div class="modal-backdrop" data-close-lead></div>
   <div class="modal lead-modal" role="dialog" aria-modal="true" aria-labelledby="leadTitle" aria-describedby="leadDesc">
@@ -1435,23 +1467,37 @@
         <path d="M15 25.5C21 20.8 28.5 20.3 37 24.5" fill="none" stroke="#A9D3FF" stroke-width="3.4" stroke-linecap="round"/>
         <path d="M11 33.5C17.5 28.5 27 27.8 36 32.5" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
       </svg>
-      <span>이앤티명지(주) 거래처 간편 등록</span>
+      <span>이앤티명지(주) 간편 가입</span>
     </div>
-    <h2 id="leadTitle">단가표 바로 보기</h2>
-    <p class="modal-desc" id="leadDesc"><b>전화번호</b>만 입력하면 <b>도매 단가표</b>를 바로 확인하실 수 있습니다. 업체명·이메일은 선택입니다. 비밀번호는 필요 없습니다.</p>
+    <h2 id="leadTitle">간편 가입하고 단가표 보기</h2>
+    <p class="modal-desc" id="leadDesc">카카오·네이버로 <b>3초면 가입 완료!</b> 전화번호만 입력해도 바로 가입됩니다.</p>
+    <div class="lead-social-list">
+      <button type="button" class="social-btn kakao" data-oauth="kakao">
+        <svg class="social-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#191919" d="M12 3C6.5 3 2 6.6 2 11c0 2.7 1.7 5.1 4.2 6.7-.2 1-.7 2.3-1.4 3.2 1.7-.3 3.5-1.2 4.6-2 .8.2 1.7.3 2.6.3 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
+        카카오로 시작하기
+        <span class="speed-badge">3초면 가입 완료!</span>
+      </button>
+      <button type="button" class="social-btn naver" data-oauth="naver"><span class="social-mark" aria-hidden="true">N</span>네이버로 시작하기</button>
+    </div>
+    <div class="modal-divider"><span>또는 전화번호로 간편 가입</span></div>
     <form class="auth-form" id="leadSignupForm" novalidate>
       <div class="auth-field">
         <label for="leadPhone">전화번호 <span class="req" aria-hidden="true">*</span></label>
         <input type="tel" id="leadPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-1234-5678" required aria-required="true" autofocus>
       </div>
-      <div class="auth-field">
-        <label for="leadCompany">업체명 / 이름 <span class="lead-opt">(선택)</span></label>
-        <input type="text" id="leadCompany" name="company_name" autocomplete="organization" placeholder="예: 구리공조 / 홍길동">
-      </div>
-      <div class="auth-field">
-        <label for="leadEmail">이메일 <span class="lead-opt">(선택)</span></label>
-        <input type="email" id="leadEmail" name="email" autocomplete="email" inputmode="email" placeholder="example@company.co.kr">
-      </div>
+      <details class="lead-more" id="leadMore">
+        <summary>업체명 · 이메일 추가 입력 (선택)</summary>
+        <div class="lead-more-body">
+          <div class="auth-field">
+            <label for="leadCompany">업체명 / 이름 <span class="lead-opt">(선택)</span></label>
+            <input type="text" id="leadCompany" name="company_name" autocomplete="organization" placeholder="예: 구리공조 / 홍길동">
+          </div>
+          <div class="auth-field">
+            <label for="leadEmail">이메일 <span class="lead-opt">(선택)</span></label>
+            <input type="email" id="leadEmail" name="email" autocomplete="email" inputmode="email" placeholder="example@company.co.kr">
+          </div>
+        </div>
+      </details>
       <label class="lead-consent" for="leadConsent">
         <input type="checkbox" id="leadConsent" name="marketing_consent">
         <span class="lead-consent-text">
@@ -1463,7 +1509,7 @@
       <p class="modal-feedback" id="leadFeedback" role="status" aria-live="polite" hidden></p>
       <button type="submit" class="auth-submit" id="leadSubmitBtn">저장하고 홈페이지로 이동</button>
     </form>
-    <p class="modal-switch lead-admin-switch"><button type="button" class="link-btn" id="leadAdminLogin">관리자 로그인</button></p>
+    <p class="modal-switch lead-admin-switch"><button type="button" class="link-btn" id="leadEmailAuth">이메일로 가입·로그인</button><span class="lead-switch-sep" aria-hidden="true">·</span><button type="button" class="link-btn" id="leadAdminLogin">관리자 로그인</button></p>
   </div>
 </div>
 
@@ -1494,6 +1540,7 @@
       <button type="button" class="social-btn kakao" data-oauth="kakao">
         <svg class="social-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#191919" d="M12 3C6.5 3 2 6.6 2 11c0 2.7 1.7 5.1 4.2 6.7-.2 1-.7 2.3-1.4 3.2 1.7-.3 3.5-1.2 4.6-2 .8.2 1.7.3 2.6.3 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
         카카오로 시작하기
+        <span class="speed-badge">3초면 가입 완료!</span>
       </button>
       <button type="button" class="social-btn naver" data-oauth="naver"><span class="social-mark" aria-hidden="true">N</span>네이버로 시작하기</button>
     </div>
@@ -1531,7 +1578,7 @@
   </div>
 </div>
 
-<!-- ===== 필수 정보 완성 모달 (이메일·전화번호 필수 · 임의 닫기 불가) ===== -->
+<!-- ===== 필수 정보 완성 모달 (전화번호 필수 · 이메일 선택 · 임의 닫기 불가) ===== -->
 <div class="modal-layer" id="profileCompleteModal" hidden>
   <div class="modal-backdrop"></div>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pcTitle" aria-describedby="pcDesc">
@@ -1550,16 +1597,16 @@
       <span>이앤티명지(주) 회원</span>
     </div>
     <h2 id="pcTitle">필수 정보 입력</h2>
-    <p class="modal-desc" id="pcDesc">거래처 회원 확인을 위해 <b>이메일</b>과 <b>전화번호</b>를 꼭 입력해 주세요. 저장을 마쳐야 회원 승인 확인과 도매 단가표 열람이 가능합니다.</p>
-    <p class="pc-info" id="pcInfo">이메일과 전화번호를 모두 입력해 주세요.</p>
+    <p class="modal-desc" id="pcDesc">거래처 회원 확인을 위해 <b>전화번호</b>를 꼭 입력해 주세요. 이메일은 선택입니다. 저장을 마쳐야 회원 승인 확인과 도매 단가표 열람이 가능합니다.</p>
+    <p class="pc-info" id="pcInfo">전화번호를 입력해 주세요. 이메일은 선택입니다.</p>
     <form class="auth-form" id="profileCompleteForm" novalidate>
-      <div class="auth-field">
-        <label for="pcEmail">이메일 <span class="req" aria-hidden="true">*</span></label>
-        <input type="email" id="pcEmail" name="email" autocomplete="email" inputmode="email" placeholder="example@company.co.kr" required aria-required="true">
-      </div>
       <div class="auth-field">
         <label for="pcPhone">전화번호 <span class="req" aria-hidden="true">*</span></label>
         <input type="tel" id="pcPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-1234-5678" required aria-required="true">
+      </div>
+      <div class="auth-field">
+        <label for="pcEmail">이메일 <span class="lead-opt">(선택)</span></label>
+        <input type="email" id="pcEmail" name="email" autocomplete="email" inputmode="email" placeholder="example@company.co.kr">
       </div>
       <div class="auth-field">
         <label for="pcName">이름</label>
@@ -2137,6 +2184,7 @@
   var leadFeedback = document.getElementById('leadFeedback');
   var leadSubmitBtn = document.getElementById('leadSubmitBtn');
   var leadAdminLogin = document.getElementById('leadAdminLogin');
+  var leadEmailAuth = document.getElementById('leadEmailAuth');
   var footerAdminLogin = document.getElementById('footerAdminLogin');
   var leadBusy = false;
   var leadTrigger = null;
@@ -2370,7 +2418,7 @@
   var COPY = {
     join: {
       title: '회원가입',
-      desc: '카카오·네이버 계정 또는 이메일로 간편하게 가입하세요.',
+      desc: '카카오·네이버는 3초면 가입 완료! 이메일로도 가입·로그인할 수 있습니다.',
       switchText: '이미 회원이신가요?',
       switchBtn: '로그인',
       submit: '가입하기'
@@ -2539,12 +2587,13 @@
     if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
   }
 
-  // ---------- 필수 정보(이메일·전화번호) 완성 게이트 ----------
-  // 관리자(role === 'admin')는 예외. 프로필 캐시·조회 중 상태는 아직 알 수 없으므로 통과시킨다.
+  // ---------- 필수 정보 완성 게이트 ----------
+  // 전화번호만 필수(이메일은 선택). 관리자(role === 'admin')는 예외.
+  // 프로필 캐시·조회 중 상태는 아직 알 수 없으므로 통과시킨다.
   function profileMissingContact(profile) {
     if (!profile || profile._pending || profile._cached) return false;
     if (profile.role === 'admin') return false;
-    return !String(profile.email || '').trim() || !String(profile.phone || '').trim();
+    return !String(profile.phone || '').trim();
   }
 
   function showPcFeedback(text, isError) {
@@ -2576,16 +2625,14 @@
     if (pcName && !String(pcName.value || '').trim()) pcName.value = String(prof.name || '').trim();
     if (pcCompany && !String(pcCompany.value || '').trim()) pcCompany.value = String(prof.company_name || '').trim();
     if (pcInfo) {
-      if (!hasEmail && !hasPhone) pcInfo.textContent = '이메일과 전화번호를 모두 입력해 주세요.';
-      else if (!hasEmail) pcInfo.textContent = '이메일을 입력해 주세요.';
-      else if (!hasPhone) pcInfo.textContent = '전화번호를 입력해 주세요.';
+      if (!hasPhone) pcInfo.textContent = '전화번호를 입력해 주세요. 이메일은 선택입니다.';
       else pcInfo.textContent = '필수 정보가 모두 입력되었습니다. 아래 버튼을 눌러 저장해 주세요.';
     }
     if (profileCompleteModal.hidden) {
       profileCompleteModal.hidden = false;
       syncBodyLock();
       window.setTimeout(function () {
-        var target = hasEmail ? pcPhone : pcEmail;
+        var target = hasPhone ? pcName : pcPhone;
         if (target && typeof target.focus === 'function') target.focus();
       }, 30);
     } else {
@@ -2801,7 +2848,7 @@
       var pendingWho = document.getElementById('pendingWho');
       if (profileMissingContact(profile)) {
         if (pendingTitle) pendingTitle.textContent = '필수 정보 입력이 필요합니다.';
-        if (pendingWho) pendingWho.textContent = '이메일과 전화번호를 입력하면 도매 단가표를 바로 확인하실 수 있습니다.';
+        if (pendingWho) pendingWho.textContent = '전화번호를 입력하면 도매 단가표를 바로 확인하실 수 있습니다.';
       } else {
         if (pendingTitle) pendingTitle.textContent = '관리자 승인 대기 중입니다.';
         if (pendingWho) pendingWho.textContent = name + ' 님의 가입 정보를 확인한 뒤 관리자가 승인합니다.';
@@ -3083,9 +3130,11 @@
 
   // ---------- 카카오·네이버 OAuth ----------
   function startKakao(btn) {
+    if (leadModal && !leadModal.hidden) clearLeadFeedback();
     if (!sb) {
       var offlineMsg = '인증 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.';
-      if (modal && !modal.hidden) showFeedback(offlineMsg, true);
+      if (leadModal && !leadModal.hidden) showLeadFeedback(offlineMsg, true);
+      else if (modal && !modal.hidden) showFeedback(offlineMsg, true);
       else showToast(offlineMsg, 5200);
       return;
     }
@@ -3095,7 +3144,8 @@
     function kakaoFail(err) {
       if (btn) btn.disabled = false;
       var msg = friendlyAuthError(err);
-      if (modal && !modal.hidden) showFeedback(msg, true);
+      if (leadModal && !leadModal.hidden) showLeadFeedback(msg, true);
+      else if (modal && !modal.hidden) showFeedback(msg, true);
       else showToast(msg, 5200);
     }
 
@@ -4890,11 +4940,6 @@
       }
       var email = pcEmail ? pcEmail.value.trim() : '';
       var phone = pcPhone ? pcPhone.value.trim() : '';
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showPcFeedback('이메일 주소를 정확히 입력해 주세요. (예: example@company.co.kr)', true);
-        if (pcEmail) pcEmail.focus();
-        return;
-      }
       if (!phone) {
         showPcFeedback('전화번호를 입력해 주세요. 거래처 승인 확인에 꼭 필요합니다.', true);
         if (pcPhone) pcPhone.focus();
@@ -4905,13 +4950,19 @@
         if (pcPhone) pcPhone.focus();
         return;
       }
+      // 이메일은 선택: 비워도 통과, 입력했을 때만 형식 검사
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showPcFeedback('이메일 주소 형식이 올바르지 않습니다. 비워 두셔도 됩니다. (예: example@company.co.kr)', true);
+        if (pcEmail) pcEmail.focus();
+        return;
+      }
       var uid = currentSession.user.id;
       var payload = {
-        email: email,
         phone: phone,
         company_name: pcCompany ? pcCompany.value.trim() : '',
         name: pcName ? pcName.value.trim() : ''
       };
+      if (email) payload.email = email;
       pcBusy = true;
       if (pcSubmitBtn) { pcSubmitBtn.disabled = true; pcSubmitBtn.textContent = '저장 중…'; }
       sb.from('profiles')
@@ -4931,7 +4982,7 @@
           }
           var saved = res.data[0] || {};
           if (currentProfile) {
-            currentProfile.email = saved.email != null ? saved.email : payload.email;
+            if (payload.email !== undefined) currentProfile.email = saved.email != null ? saved.email : payload.email;
             currentProfile.phone = saved.phone != null ? saved.phone : payload.phone;
             currentProfile.name = saved.name != null ? saved.name : payload.name;
             currentProfile.company_name = saved.company_name != null ? saved.company_name : payload.company_name;
@@ -4970,6 +5021,11 @@
   if (adminLeadCsv) adminLeadCsv.addEventListener('click', downloadAdminLeadsCsv);
   if (footerAdminLogin) footerAdminLogin.addEventListener('click', function () { openAdminLogin(footerAdminLogin); });
   if (leadAdminLogin) leadAdminLogin.addEventListener('click', function () { openAdminLogin(leadAdminLogin); });
+  if (leadEmailAuth) leadEmailAuth.addEventListener('click', function () {
+    var trig = leadTrigger || leadEmailAuth;
+    closeLeadModal();
+    openAuth('join', trig);
+  });
   if (heroPriceBtn) heroPriceBtn.addEventListener('click', function () { openPriceModal(heroPriceBtn); });
   if (unlockedPriceBtn) unlockedPriceBtn.addEventListener('click', function () { openPriceModal(unlockedPriceBtn); });
   if (noticePriceBtn) noticePriceBtn.addEventListener('click', function () { openPriceModal(noticePriceBtn); });
