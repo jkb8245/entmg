@@ -1151,10 +1151,10 @@
     if (userName) {
       var nm = lead.company || (lead.phone ? String(lead.phone).replace(/[^0-9]/g, '').replace(/^(\d{2,3})(\d{3,4})(\d{4})$/, '$1-****-$3') : '') || '간편 등록';
       userName.hidden = false;
-      userName.innerHTML = esc(nm) + '님 <span class="auth-state">(간편 열람)</span>';
-      userName.setAttribute('title', nm + '님 (간편 열람)');
+      userName.innerHTML = esc(nm) + '님';
+      userName.setAttribute('title', nm + '님');
     }
-    if (btnLogout) { btnLogout.hidden = false; btnLogout.textContent = '등록 해제'; }
+    if (btnLogout) { btnLogout.hidden = false; btnLogout.textContent = '로그아웃'; }
     root.setAttribute('data-auth-early', 'lead');
   }
 
@@ -2779,7 +2779,7 @@
     if (document.documentElement) document.documentElement.setAttribute('data-auth-early', loggedIn ? 'member' : (lead ? 'lead' : 'guest'));
     if (authPendingText) authPendingText.hidden = true;
     if (authUserName) authUserName.hidden = false;
-    if (btnLogout) { btnLogout.hidden = false; btnLogout.textContent = lead ? '등록 해제' : '로그아웃'; }
+    if (btnLogout) { btnLogout.hidden = false; btnLogout.textContent = '로그아웃'; }
 
     if (!active) {
       if (priceMock) priceMock.hidden = false;
@@ -2792,8 +2792,8 @@
     if (lead) {
       var leadName = leadDisplayName(lead);
       if (authUserName) {
-        authUserName.innerHTML = esc(leadName) + '님 <span class="auth-state">(간편 열람)</span>';
-        authUserName.setAttribute('title', leadName + '님 (간편 열람)');
+        authUserName.innerHTML = esc(leadName) + '님';
+        authUserName.setAttribute('title', leadName + '님');
       }
       if (btnAdmin) btnAdmin.hidden = true;
       if (priceMock) priceMock.hidden = true;
