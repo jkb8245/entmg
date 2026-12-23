@@ -494,6 +494,10 @@
   .auth-submit:active{transform:scale(.985)}
   .auth-submit:disabled{opacity:.6;cursor:default}
   .modal-feedback.is-error{background:#FDECEC;color:#9B1C1C}
+  .auth-field label .req{color:#DC2626;margin-left:2px;font-weight:800}
+  .pc-info{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:#EAF3FE;border:1px solid #CFE0F5;color:#1E3A5F;font-size:13.5px;font-weight:600;line-height:1.5;text-align:center}
+  .pc-logout{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:12px;border:1px solid #CBD5E1;border-radius:12px;background:#fff;color:#475569;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+  .pc-logout:hover{background:#F8FAFC}
 
   .price-state{grid-area:1/1;display:flex;align-items:center;justify-content:center;padding:24px 16px 30px;background:linear-gradient(180deg,#F7FBFF,#EDF4FB)}
   .price-state .price-lock-card{width:min(560px,100%)}
@@ -1257,7 +1261,7 @@
                 </svg>
               </div>
               <span class="lock-cat" id="pendingCat">벽걸이 냉난방기</span>
-              <h3>관리자 승인 대기 중입니다.</h3>
+              <h3 id="pendingTitle">관리자 승인 대기 중입니다.</h3>
               <p id="pendingWho">가입 정보를 확인한 뒤 관리자가 승인합니다.</p>
               <div class="state-actions">
                 <a class="state-btn outline" href="tel:031-565-7371">문의 031-565-7371</a>
@@ -1388,8 +1392,8 @@
     <div class="modal-divider"><span>이메일로 간편 가입·로그인</span></div>
     <form class="auth-form" id="emailAuthForm" novalidate>
       <div class="auth-field">
-        <label for="authEmail">이메일</label>
-        <input type="email" id="authEmail" name="email" autocomplete="email" inputmode="email" placeholder="example@company.co.kr" required>
+        <label for="authEmail">이메일 <span class="req" aria-hidden="true">*</span></label>
+        <input type="email" id="authEmail" name="email" autocomplete="email" inputmode="email" placeholder="example@company.co.kr" required aria-required="true">
       </div>
       <div class="auth-field">
         <label for="authPassword">비밀번호</label>
@@ -1402,8 +1406,8 @@
             <input type="text" id="authName" name="name" autocomplete="name" placeholder="홍길동">
           </div>
           <div class="auth-field">
-            <label for="authPhone">연락처</label>
-            <input type="tel" id="authPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000">
+            <label for="authPhone">전화번호 <span class="req" aria-hidden="true">*</span></label>
+            <input type="tel" id="authPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-1234-5678" required aria-required="true">
           </div>
         </div>
         <div class="auth-field">
@@ -1415,6 +1419,51 @@
     </form>
     <p class="modal-notice">입력하신 정보는 거래처 승인 확인 용도로만 사용됩니다.</p>
     <p class="modal-switch"><span id="authSwitchText">이미 회원이신가요?</span> <button type="button" class="link-btn" id="authSwitchBtn">로그인</button></p>
+  </div>
+</div>
+
+<!-- ===== 필수 정보 완성 모달 (이메일·전화번호 필수 · 임의 닫기 불가) ===== -->
+<div class="modal-layer" id="profileCompleteModal" hidden>
+  <div class="modal-backdrop"></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pcTitle" aria-describedby="pcDesc">
+    <div class="modal-brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="emgPc" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1971C2"/><stop offset="1" stop-color="#0E4B8A"/>
+          </linearGradient>
+        </defs>
+        <rect width="48" height="48" rx="13" fill="url(#emgPc)"/>
+        <path d="M11 17.5C17.5 11.5 27 10.5 36 16" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M15 25.5C21 20.8 28.5 20.3 37 24.5" fill="none" stroke="#A9D3FF" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M11 33.5C17.5 28.5 27 27.8 36 32.5" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+      </svg>
+      <span>이앤티명지(주) 회원</span>
+    </div>
+    <h2 id="pcTitle">필수 정보 입력</h2>
+    <p class="modal-desc" id="pcDesc">거래처 회원 확인을 위해 <b>이메일</b>과 <b>전화번호</b>를 꼭 입력해 주세요. 저장을 마쳐야 회원 승인 확인과 도매 단가표 열람이 가능합니다.</p>
+    <p class="pc-info" id="pcInfo">이메일과 전화번호를 모두 입력해 주세요.</p>
+    <form class="auth-form" id="profileCompleteForm" novalidate>
+      <div class="auth-field">
+        <label for="pcEmail">이메일 <span class="req" aria-hidden="true">*</span></label>
+        <input type="email" id="pcEmail" name="email" autocomplete="email" inputmode="email" placeholder="example@company.co.kr" required aria-required="true">
+      </div>
+      <div class="auth-field">
+        <label for="pcPhone">전화번호 <span class="req" aria-hidden="true">*</span></label>
+        <input type="tel" id="pcPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-1234-5678" required aria-required="true">
+      </div>
+      <div class="auth-field">
+        <label for="pcName">이름</label>
+        <input type="text" id="pcName" name="name" autocomplete="name" placeholder="홍길동">
+      </div>
+      <div class="auth-field">
+        <label for="pcCompany">업체명 (상호)</label>
+        <input type="text" id="pcCompany" name="company_name" autocomplete="organization" placeholder="거래처 상호">
+      </div>
+      <p class="modal-feedback" id="pcFeedback" role="status" aria-live="polite" hidden></p>
+      <button type="submit" class="auth-submit" id="pcSubmitBtn">저장하고 계속하기</button>
+    </form>
+    <button type="button" class="pc-logout" id="pcLogoutBtn">로그아웃하고 나가기</button>
   </div>
 </div>
 
@@ -1855,6 +1904,21 @@
     return '요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.';
   }
 
+  // ---------- 전화번호 검증 (한국 전화번호: 숫자 9~11자리) ----------
+  function normalizePhone(raw) {
+    var d = String(raw == null ? '' : raw).replace(/[^0-9]/g, '');
+    // +82 10-1234-5678 (국가번호 형식) → 010-1234-5678
+    if (d.indexOf('82') === 0 && d.length >= 11 && d.length <= 12 && d.charAt(2) === '1') d = '0' + d.slice(2);
+    return d;
+  }
+  function isValidPhone(raw) {
+    var d = normalizePhone(raw);
+    if (d.length < 9 || d.length > 11) return false;
+    if (/^02\d{7,8}$/.test(d)) return true;               // 서울 02 (9~10자리)
+    if (/^0(?:1[0-9]|[2-9][0-9])\d{7,8}$/.test(d)) return true; // 휴대폰·지역번호·인터넷전화 (10~11자리)
+    return false;
+  }
+
   // ---------- DOM 참조 ----------
   var modal = document.getElementById('authModal');
   var dialog = modal.querySelector('.modal');
@@ -1871,6 +1935,21 @@
   var authPhone = document.getElementById('authPhone');
   var joinFields = document.getElementById('authJoinFields');
   var submitBtn = document.getElementById('authSubmitBtn');
+
+  var profileCompleteModal = document.getElementById('profileCompleteModal');
+  var profileCompleteDialog = profileCompleteModal ? profileCompleteModal.querySelector('.modal') : null;
+  var profileCompleteForm = document.getElementById('profileCompleteForm');
+  var pcEmail = document.getElementById('pcEmail');
+  var pcPhone = document.getElementById('pcPhone');
+  var pcName = document.getElementById('pcName');
+  var pcCompany = document.getElementById('pcCompany');
+  var pcFeedback = document.getElementById('pcFeedback');
+  var pcSubmitBtn = document.getElementById('pcSubmitBtn');
+  var pcLogoutBtn = document.getElementById('pcLogoutBtn');
+  var pcInfo = document.getElementById('pcInfo');
+  var pcBusy = false;
+  var profileCompleteWantPrice = false;
+  var profileCompleteTrigger = null;
 
   var adminModal = document.getElementById('adminModal');
   var adminDialog = adminModal ? adminModal.querySelector('.modal') : null;
@@ -2123,7 +2202,7 @@
   };
 
   function syncBodyLock() {
-    var open = (modal && !modal.hidden) || (adminModal && !adminModal.hidden) || (workModal && !workModal.hidden) || (priceModal && !priceModal.hidden) || (priceZoomModal && !priceZoomModal.hidden) || (pwaModal && !pwaModal.hidden) || (model2027Modal && !model2027Modal.hidden);
+    var open = (modal && !modal.hidden) || (profileCompleteModal && !profileCompleteModal.hidden) || (adminModal && !adminModal.hidden) || (workModal && !workModal.hidden) || (priceModal && !priceModal.hidden) || (priceZoomModal && !priceZoomModal.hidden) || (pwaModal && !pwaModal.hidden) || (model2027Modal && !model2027Modal.hidden);
     document.body.classList.toggle('modal-open', !!open);
   }
 
@@ -2174,6 +2253,79 @@
     modal.hidden = true;
     syncBodyLock();
     if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+  }
+
+  // ---------- 필수 정보(이메일·전화번호) 완성 게이트 ----------
+  // 관리자(role === 'admin')는 예외. 프로필 캐시·조회 중 상태는 아직 알 수 없으므로 통과시킨다.
+  function profileMissingContact(profile) {
+    if (!profile || profile._pending || profile._cached) return false;
+    if (profile.role === 'admin') return false;
+    return !String(profile.email || '').trim() || !String(profile.phone || '').trim();
+  }
+
+  function showPcFeedback(text, isError) {
+    if (!pcFeedback) return;
+    pcFeedback.textContent = text;
+    pcFeedback.hidden = false;
+    pcFeedback.classList.toggle('is-error', !!isError);
+  }
+
+  function clearPcFeedback() {
+    if (!pcFeedback) return;
+    pcFeedback.hidden = true;
+    pcFeedback.textContent = '';
+    pcFeedback.classList.remove('is-error');
+  }
+
+  function openProfileComplete(wantPrice, trigger) {
+    if (!profileCompleteModal) return;
+    if (wantPrice) {
+      profileCompleteWantPrice = true;
+      profileCompleteTrigger = trigger || null;
+    }
+    var prof = currentProfile || {};
+    var sessionEmail = (currentSession && currentSession.user && currentSession.user.email) || '';
+    var hasEmail = !!String(prof.email || '').trim();
+    var hasPhone = !!String(prof.phone || '').trim();
+    if (pcEmail && !String(pcEmail.value || '').trim()) pcEmail.value = String(prof.email || sessionEmail || '').trim();
+    if (pcPhone && !String(pcPhone.value || '').trim()) pcPhone.value = String(prof.phone || '').trim();
+    if (pcName && !String(pcName.value || '').trim()) pcName.value = String(prof.name || '').trim();
+    if (pcCompany && !String(pcCompany.value || '').trim()) pcCompany.value = String(prof.company_name || '').trim();
+    if (pcInfo) {
+      if (!hasEmail && !hasPhone) pcInfo.textContent = '이메일과 전화번호를 모두 입력해 주세요.';
+      else if (!hasEmail) pcInfo.textContent = '이메일을 입력해 주세요.';
+      else if (!hasPhone) pcInfo.textContent = '전화번호를 입력해 주세요.';
+      else pcInfo.textContent = '필수 정보가 모두 입력되었습니다. 아래 버튼을 눌러 저장해 주세요.';
+    }
+    if (profileCompleteModal.hidden) {
+      profileCompleteModal.hidden = false;
+      syncBodyLock();
+      window.setTimeout(function () {
+        var target = hasEmail ? pcPhone : pcEmail;
+        if (target && typeof target.focus === 'function') target.focus();
+      }, 30);
+    } else {
+      syncBodyLock();
+    }
+  }
+
+  function closeProfileComplete() {
+    if (!profileCompleteModal || profileCompleteModal.hidden) return;
+    profileCompleteModal.hidden = true;
+    clearPcFeedback();
+    syncBodyLock();
+  }
+
+  function maybeOpenProfileComplete() {
+    if (!profileMissingContact(currentProfile)) return;
+    if (profileCompleteModal && !profileCompleteModal.hidden) return;
+    var priceWasOpen = !!(priceModal && !priceModal.hidden);
+    var trig = lastPriceTrigger || null;
+    if (priceWasOpen) closePriceModal();
+    if (modal && !modal.hidden) closeAuth();
+    if (adminModal && !adminModal.hidden) closeAdminModal();
+    if (workModal && !workModal.hidden) closeWorkModal();
+    openProfileComplete(priceWasOpen, trig);
   }
 
   // ---------- Supabase 인증 상태 ----------
@@ -2323,7 +2475,7 @@
       return;
     }
 
-    if (approved) {
+    if (approved && !profileMissingContact(profile)) {
       if (pricePending) pricePending.hidden = true;
       if (priceUnlocked) priceUnlocked.hidden = false;
       var who = document.getElementById('unlockedWho');
@@ -2331,8 +2483,15 @@
     } else {
       if (priceUnlocked) priceUnlocked.hidden = true;
       if (pricePending) pricePending.hidden = false;
+      var pendingTitle = document.getElementById('pendingTitle');
       var pendingWho = document.getElementById('pendingWho');
-      if (pendingWho) pendingWho.textContent = name + ' 님의 가입 정보를 확인한 뒤 관리자가 승인합니다.';
+      if (profileMissingContact(profile)) {
+        if (pendingTitle) pendingTitle.textContent = '필수 정보 입력이 필요합니다.';
+        if (pendingWho) pendingWho.textContent = '이메일과 전화번호를 입력하면 도매 단가표를 바로 확인하실 수 있습니다.';
+      } else {
+        if (pendingTitle) pendingTitle.textContent = '관리자 승인 대기 중입니다.';
+        if (pendingWho) pendingWho.textContent = name + ' 님의 가입 정보를 확인한 뒤 관리자가 승인합니다.';
+      }
     }
   }
 
@@ -2355,8 +2514,11 @@
     if (!currentSession || !currentSession.user) {
       currentProfile = null;
       signupNoticePending = false;
+      profileCompleteWantPrice = false;
+      profileCompleteTrigger = null;
       if (priceModal && !priceModal.hidden) closePriceModal();
       if (adminModal && !adminModal.hidden) closeAdminModal();
+      closeProfileComplete();
       if (!opts.keepCache) clearProfileMeta();
       resetPriceListState();
       renderAuthUI();
@@ -2403,6 +2565,7 @@
         currentProfile = profile;
         saveProfileMeta(profile, uid);
         renderAuthUI();
+        maybeOpenProfileComplete();
         if (signupNoticePending) {
           signupNoticePending = false;
           if (profile.approved !== true) showToast(approvalNotice(false), 4500);
@@ -2576,8 +2739,11 @@
     currentSession = null;
     currentProfile = null;
     clearProfileMeta();
+    profileCompleteWantPrice = false;
+    profileCompleteTrigger = null;
     if (priceModal && !priceModal.hidden) closePriceModal();
     if (adminModal && !adminModal.hidden) closeAdminModal();
+    closeProfileComplete();
     resetPriceListState();
     renderAuthUI();
     sb.auth.signOut().then(function (res) {
@@ -3241,6 +3407,11 @@
     lastPriceTrigger = trigger || null;
     if (!isLoggedIn()) {
       openAuth('login', trigger, '회원 로그인 후 도매 단가표를 확인하실 수 있습니다.', false);
+      return;
+    }
+    // 이중 차단: 회원의 이메일 또는 전화번호가 비어 있으면 단가표 대신 필수 정보 완성 모달을 먼저 띄운다.
+    if (profileMissingContact(currentProfile)) {
+      openProfileComplete(true, trigger);
       return;
     }
     if (!priceModal) return;
@@ -4048,6 +4219,19 @@
         if (authName) authName.focus();
         return;
       }
+      var phone = authPhone ? authPhone.value.trim() : '';
+      if (mode === 'join') {
+        if (!phone) {
+          showFeedback('전화번호를 입력해 주세요. 거래처 승인 확인에 꼭 필요합니다.', true);
+          if (authPhone) authPhone.focus();
+          return;
+        }
+        if (!isValidPhone(phone)) {
+          showFeedback('전화번호 형식이 올바르지 않습니다. 예: 010-1234-5678, 02-123-4567, 031-1234-5678', true);
+          if (authPhone) authPhone.focus();
+          return;
+        }
+      }
 
       formBusy = true;
       if (submitBtn) submitBtn.disabled = true;
@@ -4061,7 +4245,7 @@
             data: {
               name: name,
               company_name: authCompany ? authCompany.value.trim() : '',
-              phone: authPhone ? authPhone.value.trim() : ''
+              phone: phone
             },
             emailRedirectTo: window.location.origin + '/'
           }
@@ -4101,6 +4285,88 @@
       });
     });
   }
+
+  if (profileCompleteForm) {
+    profileCompleteForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (pcBusy) return;
+      if (!sb) {
+        showPcFeedback('인증 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.', true);
+        return;
+      }
+      if (!currentSession || !currentSession.user) {
+        showPcFeedback('로그인 정보가 만료되었습니다. 다시 로그인해 주세요.', true);
+        return;
+      }
+      var email = pcEmail ? pcEmail.value.trim() : '';
+      var phone = pcPhone ? pcPhone.value.trim() : '';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showPcFeedback('이메일 주소를 정확히 입력해 주세요. (예: example@company.co.kr)', true);
+        if (pcEmail) pcEmail.focus();
+        return;
+      }
+      if (!phone) {
+        showPcFeedback('전화번호를 입력해 주세요. 거래처 승인 확인에 꼭 필요합니다.', true);
+        if (pcPhone) pcPhone.focus();
+        return;
+      }
+      if (!isValidPhone(phone)) {
+        showPcFeedback('전화번호 형식이 올바르지 않습니다. 예: 010-1234-5678, 02-123-4567, 031-1234-5678', true);
+        if (pcPhone) pcPhone.focus();
+        return;
+      }
+      var uid = currentSession.user.id;
+      var payload = {
+        email: email,
+        phone: phone,
+        company_name: pcCompany ? pcCompany.value.trim() : '',
+        name: pcName ? pcName.value.trim() : ''
+      };
+      pcBusy = true;
+      if (pcSubmitBtn) { pcSubmitBtn.disabled = true; pcSubmitBtn.textContent = '저장 중…'; }
+      sb.from('profiles')
+        .update(payload)
+        .eq('id', uid)
+        .select('id,email,name,phone,company_name,role,approved')
+        .then(function (res) {
+          pcBusy = false;
+          if (pcSubmitBtn) { pcSubmitBtn.disabled = false; pcSubmitBtn.textContent = '저장하고 계속하기'; }
+          if (res && res.error) {
+            showPcFeedback(friendlyAuthError(res.error), true);
+            return;
+          }
+          if (!res || !res.data || !res.data.length) {
+            showPcFeedback('저장 권한이 없거나 회원 정보를 찾을 수 없습니다. 다시 로그인한 뒤 시도해 주세요.', true);
+            return;
+          }
+          var saved = res.data[0] || {};
+          if (currentProfile) {
+            currentProfile.email = saved.email != null ? saved.email : payload.email;
+            currentProfile.phone = saved.phone != null ? saved.phone : payload.phone;
+            currentProfile.name = saved.name != null ? saved.name : payload.name;
+            currentProfile.company_name = saved.company_name != null ? saved.company_name : payload.company_name;
+            currentProfile._pending = false;
+            currentProfile._cached = false;
+          }
+          saveProfileMeta(currentProfile, uid);
+          renderAuthUI();
+          closeProfileComplete();
+          showToast('회원 정보가 저장되었습니다.', 3600);
+          var wantPrice = profileCompleteWantPrice;
+          var trigger = profileCompleteTrigger;
+          profileCompleteWantPrice = false;
+          profileCompleteTrigger = null;
+          if (wantPrice) openPriceModal(trigger);
+        })
+        .catch(function (err) {
+          pcBusy = false;
+          if (pcSubmitBtn) { pcSubmitBtn.disabled = false; pcSubmitBtn.textContent = '저장하고 계속하기'; }
+          showPcFeedback(friendlyAuthError(err), true);
+        });
+    });
+  }
+
+  if (pcLogoutBtn) pcLogoutBtn.addEventListener('click', function () { doLogout(); });
 
   if (btnWork) btnWork.addEventListener('click', function () { openWorkModal(btnWork); });
   if (pzoomIn) pzoomIn.addEventListener('click', function () { applyPriceZoom(priceZoomLevel + PRICE_ZOOM_STEP); });
@@ -4149,7 +4415,8 @@
       }
     }
     var activeDialog = null;
-    if (modal && !modal.hidden) activeDialog = dialog;
+    if (profileCompleteModal && !profileCompleteModal.hidden) activeDialog = profileCompleteDialog;
+    else if (modal && !modal.hidden) activeDialog = dialog;
     else if (adminModal && !adminModal.hidden) activeDialog = adminDialog;
     else if (workModal && !workModal.hidden) activeDialog = workDialog;
     else if (priceZoomModal && !priceZoomModal.hidden) activeDialog = priceZoomDialog;
@@ -4159,6 +4426,8 @@
     if (!activeDialog) return;
 
     if (e.key === 'Escape') {
+      // 필수 정보 완성 모달은 Esc로 닫아 우회할 수 없습니다. (저장 성공 또는 로그아웃만 닫기 가능)
+      if (profileCompleteModal && !profileCompleteModal.hidden) { return; }
       if (modal && !modal.hidden) closeAuth();
       else if (adminModal && !adminModal.hidden) closeAdminModal();
       else if (workModal && !workModal.hidden) closeWorkModal();
