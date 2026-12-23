@@ -7,7 +7,13 @@
 <meta name="theme-color" content="#0E4B8A">
 <meta name="description" content="이앤티명지(주) — 캐리어 냉난방기·공조 솔루션 총판. 거래처 전용 단가표, 이벤트 모델, 출하·설치 상담.">
 <title>이앤티명지(주) | 캐리어 냉난방기·공조 총판</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%230E4B8A'/%3E%3Cpath d='M11 17.5C17.5 11.5 27 10.5 36 16' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M15 25.5C21 20.8 28.5 20.3 37 24.5' fill='none' stroke='%23A9D3FF' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M11 33.5C17.5 28.5 27 27.8 36 32.5' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="이앤티명지">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
   :root{
     color-scheme: light;
@@ -419,6 +425,40 @@
   .price-state-msg{padding:30px 12px;text-align:center;color:var(--muted);font-size:14.5px;line-height:1.6;border:1px dashed #C7D8EA;border-radius:14px;background:var(--bg)}
   .price-modal-note{margin:12px 0 0;font-size:12.5px;color:#6B7280;line-height:1.55}
 
+
+  /* ---------- PWA 홈 화면 추가 (주황색 강조 버튼) ---------- */
+  .pwa-add-wrap{margin-top:16px}
+  .pwa-add-btn{position:relative;display:inline-flex;align-items:center;gap:12px;width:auto;max-width:100%;min-height:62px;padding:12px 20px 12px 16px;border:0;border-radius:18px;background:linear-gradient(135deg,#F97316 0%,#EA580C 55%,#DC4E0A 100%);color:#fff;font-family:inherit;font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.35;text-align:left;cursor:pointer;box-shadow:0 6px 0 #B93F08,0 16px 30px rgba(234,88,12,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .08s ease,box-shadow .15s ease,filter .15s ease}
+  .pwa-add-btn::after{content:"";position:absolute;inset:-5px;border-radius:23px;border:2px solid rgba(249,115,22,.55);pointer-events:none;animation:pwaRing 2.4s ease-out infinite}
+  @keyframes pwaRing{0%{opacity:.85;transform:scale(.98)}70%{opacity:0;transform:scale(1.035)}100%{opacity:0;transform:scale(1.035)}}
+  .pwa-add-btn:hover{filter:brightness(1.04);box-shadow:0 6px 0 #B93F08,0 20px 36px rgba(234,88,12,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+  .pwa-add-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #B93F08,0 8px 18px rgba(234,88,12,.4),inset 0 1px 0 rgba(255,255,255,.3)}
+  .pwa-add-btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+  .pwa-add-icon{flex:0 0 auto;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+  .pwa-add-icon svg{display:block}
+  .pwa-add-text{flex:1 1 auto}
+  .pwa-add-go{flex:0 0 auto;font-size:19px;font-weight:800;line-height:1}
+  @media (max-width:640px){
+    .pwa-add-wrap{margin-top:12px}
+    .pwa-add-btn{width:100%;min-height:60px;padding:11px 14px;gap:10px;font-size:15px;border-radius:16px}
+    .pwa-add-icon{width:34px;height:34px;border-radius:10px}
+  }
+
+  /* ---------- 홈 화면 추가 안내 모달 (2단계) ---------- */
+  .pwa-modal{max-width:520px}
+  .pwa-guide-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+  .pwa-guide-tab{min-height:38px;padding:0 12px;border-radius:999px;border:1px solid #F3C9A8;background:#FFF7F0;color:#9A3D06;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s ease,border-color .15s ease,color .15s ease}
+  .pwa-guide-tab:hover{background:#FFEDDD}
+  .pwa-guide-tab[aria-selected="true"]{background:linear-gradient(135deg,#F97316,#EA580C);border-color:#EA580C;color:#fff;box-shadow:0 4px 12px rgba(234,88,12,.3)}
+  .pwa-guide-detected{margin:0 0 12px;font-size:13px;font-weight:700;color:#C2410C;background:#FFF4E8;border:1px solid #FBD7B5;border-radius:12px;padding:8px 12px}
+  .pwa-guide-steps{list-style:none;counter-reset:pwa-step;margin:0;padding:0;display:grid;gap:10px}
+  .pwa-guide-steps li{position:relative;counter-increment:pwa-step;padding:14px 14px 14px 54px;border:1px solid #F3D6BE;border-radius:16px;background:#FFFBF7;font-size:15px;font-weight:600;line-height:1.55;color:var(--ink)}
+  .pwa-guide-steps li::before{content:counter(pwa-step);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#F97316,#EA580C);color:#fff;font-size:14px;font-weight:800;display:grid;place-items:center;box-shadow:0 4px 10px rgba(234,88,12,.3)}
+  .pwa-guide-steps b{color:#C2410C;font-weight:800}
+  .pwa-guide-close{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:16px;border:0;border-radius:14px;background:linear-gradient(135deg,#F97316,#EA580C);color:#fff;font-family:inherit;font-size:15.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(234,88,12,.32);transition:filter .15s ease,transform .06s ease}
+  .pwa-guide-close:hover{filter:brightness(1.04)}
+  .pwa-guide-close:active{transform:scale(.985)}
+
   .site-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:120;width:max-content;max-width:min(540px,calc(100vw - 32px));padding:12px 18px;border-radius:14px;background:rgba(14,30,52,.94);color:#fff;font-size:14.5px;font-weight:600;line-height:1.5;text-align:center;box-shadow:0 16px 40px rgba(5,24,48,.32);animation:modalIn .18s ease-out;cursor:pointer;transition:opacity .35s ease,transform .35s ease}
   .site-toast.is-welcome{background:linear-gradient(135deg,#0E4B8A 0%,#1971C2 100%);border:1px solid rgba(255,255,255,.3);font-size:15.5px;font-weight:800;padding:14px 22px;letter-spacing:-.01em;box-shadow:0 18px 46px rgba(5,24,48,.4)}
   .site-toast.is-leaving{opacity:0;transform:translateX(-50%) translateY(10px);pointer-events:none}
@@ -504,6 +544,15 @@
           <button type="button" class="btn btn-hero-white" id="heroPriceBtn">단가표 보기</button>
           <a class="btn btn-hero-glass" href="https://jkb8245.github.io/carrier-spec/" target="_blank" rel="noopener">캐리어 스펙 보기</a>
           <a class="btn btn-hero-line" href="tel:031-565-7371">단가문의 하기 <span class="nw">사무실 031-565-7371</span></a>
+        </div>
+        <div class="pwa-add-wrap" id="pwaAddWrap">
+          <button type="button" class="pwa-add-btn" id="pwaAddBtn" aria-haspopup="dialog" aria-controls="pwaModal">
+            <span class="pwa-add-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7.2v5.2M9.4 9.8h5.2"/><path d="M10.2 18.3h3.6"/></svg>
+            </span>
+            <span class="pwa-add-text">한번 누르시면 홈화면 추가되어 언제나 접속 가능합니다.</span>
+            <span class="pwa-add-go" aria-hidden="true">→</span>
+          </button>
         </div>
       </div>
     </div>
@@ -1002,6 +1051,43 @@
   </div>
 </div>
 
+<!-- ===== 홈 화면 추가 안내 모달 (2단계) ===== -->
+<div class="modal-layer" id="pwaModal" hidden>
+  <div class="modal-backdrop" data-close-pwa></div>
+  <div class="modal pwa-modal" role="dialog" aria-modal="true" aria-labelledby="pwaTitle" aria-describedby="pwaDesc">
+    <button type="button" class="modal-close" data-close-pwa aria-label="닫기">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="modal-brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="emgPwa" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#F97316"/><stop offset="1" stop-color="#EA580C"/>
+          </linearGradient>
+        </defs>
+        <rect width="48" height="48" rx="13" fill="url(#emgPwa)"/>
+        <rect x="16" y="9" width="16" height="30" rx="4" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+        <path d="M24 17v8M20 21h8" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M21 34h6" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <span>이앤티명지(주) 홈 화면 추가</span>
+    </div>
+    <h2 id="pwaTitle">홈 화면에 추가하는 방법</h2>
+    <p class="modal-desc" id="pwaDesc">한번 추가하면 언제나 홈 화면 아이콘으로 바로 접속할 수 있습니다. 아래 두 단계만 따라 해 주세요.</p>
+    <div class="pwa-guide-tabs" role="tablist" aria-label="기기·브라우저 선택">
+      <button type="button" class="pwa-guide-tab" role="tab" data-pwa-tab="android" aria-selected="false">안드로이드 크롬</button>
+      <button type="button" class="pwa-guide-tab" role="tab" data-pwa-tab="samsung" aria-selected="false">삼성 인터넷</button>
+      <button type="button" class="pwa-guide-tab" role="tab" data-pwa-tab="ios" aria-selected="false">아이폰 사파리</button>
+      <button type="button" class="pwa-guide-tab" role="tab" data-pwa-tab="kakao" aria-selected="false">카카오톡</button>
+      <button type="button" class="pwa-guide-tab" role="tab" data-pwa-tab="pc" aria-selected="false">PC 브라우저</button>
+    </div>
+    <p class="pwa-guide-detected" id="pwaDetectedNote"></p>
+    <ol class="pwa-guide-steps" id="pwaGuideSteps"></ol>
+    <p class="modal-notice" id="pwaGuideNote"></p>
+    <button type="button" class="pwa-guide-close" data-close-pwa>확인</button>
+  </div>
+</div>
+
 <div class="site-toast" id="siteToast" role="status" aria-live="polite" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1163,6 +1249,156 @@
   var unlockedPriceBtn = document.getElementById('unlockedPriceBtn');
   var lastPriceTrigger = null;
 
+  // ---------- PWA 홈 화면 추가 ----------
+  var pwaAddWrap = document.getElementById('pwaAddWrap');
+  var pwaAddBtn = document.getElementById('pwaAddBtn');
+  var pwaModal = document.getElementById('pwaModal');
+  var pwaDialog = pwaModal ? pwaModal.querySelector('.modal') : null;
+  var pwaGuideTabs = pwaModal ? Array.prototype.slice.call(pwaModal.querySelectorAll('[data-pwa-tab]')) : [];
+  var pwaGuideSteps = document.getElementById('pwaGuideSteps');
+  var pwaDetectedNote = document.getElementById('pwaDetectedNote');
+  var pwaGuideNote = document.getElementById('pwaGuideNote');
+  var pwaDeferredPrompt = null;
+  var pwaInstalledAt = 0;
+  var pwaLastTrigger = null;
+
+  var PWA_GUIDES = {
+    android: {
+      label: '안드로이드 크롬',
+      steps: ['화면 오른쪽 위 <b>⋮</b> 메뉴를 누릅니다.', '<b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 누르고 <b>추가</b>를 선택합니다.'],
+      note: '추가한 뒤에는 홈 화면의 <b>이앤티명지</b> 아이콘을 눌러 언제나 바로 접속할 수 있습니다.'
+    },
+    samsung: {
+      label: '삼성 인터넷',
+      steps: ['화면 오른쪽 아래 <b>≡</b> 메뉴를 누릅니다.', '<b>현재 페이지 추가</b> → <b>홈 화면</b>을 선택합니다.'],
+      note: '추가한 뒤에는 홈 화면의 <b>이앤티명지</b> 아이콘을 눌러 언제나 바로 접속할 수 있습니다.'
+    },
+    ios: {
+      label: '아이폰 사파리',
+      steps: ['하단 가운데 <b>공유</b> 버튼 <b>□↑</b>을 누릅니다.', '<b>홈 화면에 추가</b>를 눌러 추가합니다.'],
+      note: '사파리에서 열지 않으셨다면 사파리로 열어 같은 방법으로 추가해 주세요. 추가한 뒤에는 홈 화면의 <b>이앤티명지</b> 아이콘으로 언제나 바로 접속할 수 있습니다.'
+    },
+    kakao: {
+      label: '카카오톡',
+      steps: ['오른쪽 아래 <b>⋮</b> 메뉴를 누릅니다.', '<b>다른 브라우저로 열기</b>를 누른 뒤, 열린 브라우저에서 <b>홈 화면에 추가</b>를 선택합니다.'],
+      note: '카카오톡 안에서는 바로 추가할 수 없어 다른 브라우저로 여는 두 단계가 필요합니다.'
+    },
+    pc: {
+      label: 'PC 브라우저',
+      steps: ['주소창 오른쪽의 <b>설치</b> 아이콘을 누르거나, 오른쪽 위 <b>⋮</b> → <b>앱 설치</b>를 선택합니다.', '<b>설치</b>를 누르면 앱처럼 언제나 바로 실행할 수 있습니다.'],
+      note: '추가한 뒤에는 바탕화면·작업표시줄의 <b>이앤티명지</b> 아이콘으로 언제나 바로 접속할 수 있습니다.'
+    }
+  };
+
+  function pwaIsStandalone() {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  }
+
+  function pwaDetectDevice() {
+    var ua = navigator.userAgent || '';
+    if (/KAKAOTALK|KakaoTalk/i.test(ua)) return 'kakao';
+    if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+    if (/SamsungBrowser/i.test(ua)) return 'samsung';
+    if (/Android/i.test(ua)) return 'android';
+    return 'pc';
+  }
+
+  function pwaSyncStandalone() {
+    if (!pwaAddWrap) return;
+    pwaAddWrap.hidden = pwaIsStandalone();
+  }
+
+  function pwaRenderGuide(device) {
+    var guide = PWA_GUIDES[device] || PWA_GUIDES.android;
+    pwaGuideTabs.forEach(function (tab) {
+      var on = tab.getAttribute('data-pwa-tab') === device;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+    });
+    if (pwaGuideSteps) {
+      pwaGuideSteps.innerHTML = guide.steps.map(function (step) {
+        return '<li>' + step + '</li>';
+      }).join('');
+    }
+    if (pwaDetectedNote) pwaDetectedNote.textContent = '내 기기에 맞는 안내: ' + guide.label;
+    if (pwaGuideNote) pwaGuideNote.innerHTML = guide.note;
+  }
+
+  function pwaOpenGuide(trigger) {
+    if (!pwaModal) return;
+    pwaLastTrigger = trigger || null;
+    pwaRenderGuide(pwaDetectDevice());
+    pwaModal.hidden = false;
+    syncBodyLock();
+    var focusTarget = pwaModal.querySelector('[data-pwa-tab][aria-selected="true"]') || pwaModal.querySelector('.modal-close');
+    if (focusTarget && typeof focusTarget.focus === 'function') focusTarget.focus();
+  }
+
+  function pwaCloseGuide() {
+    if (!pwaModal || pwaModal.hidden) return;
+    pwaModal.hidden = true;
+    syncBodyLock();
+    if (pwaLastTrigger && typeof pwaLastTrigger.focus === 'function') pwaLastTrigger.focus();
+    pwaLastTrigger = null;
+  }
+
+  function pwaNotifyInstalled() {
+    var now = Date.now();
+    if (now - pwaInstalledAt < 1500) return;
+    pwaInstalledAt = now;
+    showToast('홈 화면에 추가되었습니다!', 4200, { welcome: true });
+    pwaSyncStandalone();
+  }
+
+  function pwaHandleAdd(trigger) {
+    if (pwaIsStandalone()) { pwaSyncStandalone(); return; }
+    if (pwaDeferredPrompt) {
+      var promptEvent = pwaDeferredPrompt;
+      pwaDeferredPrompt = null;
+      try {
+        promptEvent.prompt();
+        if (promptEvent.userChoice && typeof promptEvent.userChoice.then === 'function') {
+          promptEvent.userChoice.then(function (choice) {
+            if (choice && choice.outcome === 'accepted') pwaNotifyInstalled();
+          }).catch(function () {});
+        }
+      } catch (err) {
+        pwaOpenGuide(trigger);
+      }
+      return;
+    }
+    pwaOpenGuide(trigger);
+  }
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    pwaDeferredPrompt = e;
+    pwaSyncStandalone();
+  });
+
+  window.addEventListener('appinstalled', function () {
+    pwaDeferredPrompt = null;
+    pwaNotifyInstalled();
+  });
+
+  if (window.matchMedia) {
+    var pwaStandaloneMQ = window.matchMedia('(display-mode: standalone)');
+    if (pwaStandaloneMQ) {
+      if (typeof pwaStandaloneMQ.addEventListener === 'function') pwaStandaloneMQ.addEventListener('change', pwaSyncStandalone);
+      else if (typeof pwaStandaloneMQ.addListener === 'function') pwaStandaloneMQ.addListener(pwaSyncStandalone);
+    }
+  }
+  pwaSyncStandalone();
+
+  if (pwaAddBtn) pwaAddBtn.addEventListener('click', function () { pwaHandleAdd(pwaAddBtn); });
+
+  // 서비스 워커 등록 (PWA 설치 조건 충족 · 오프라인 폴백)
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
+    });
+  }
+
   var lastTrigger = null;
   var mode = 'join';
   var formBusy = false;
@@ -1185,7 +1421,7 @@
   };
 
   function syncBodyLock() {
-    var open = (modal && !modal.hidden) || (adminModal && !adminModal.hidden) || (workModal && !workModal.hidden) || (priceModal && !priceModal.hidden);
+    var open = (modal && !modal.hidden) || (adminModal && !adminModal.hidden) || (workModal && !workModal.hidden) || (priceModal && !priceModal.hidden) || (pwaModal && !pwaModal.hidden);
     document.body.classList.toggle('modal-open', !!open);
   }
 
@@ -2001,6 +2237,12 @@
     var closePrice = e.target.closest('[data-close-price]');
     if (closePrice && priceModal && !priceModal.hidden) { closePriceModal(); return; }
 
+    var closePwa = e.target.closest('[data-close-pwa]');
+    if (closePwa && pwaModal && !pwaModal.hidden) { pwaCloseGuide(); return; }
+
+    var pwaTab = e.target.closest('[data-pwa-tab]');
+    if (pwaTab) { pwaRenderGuide(pwaTab.getAttribute('data-pwa-tab')); return; }
+
     var priceCatBtn = e.target.closest('[data-price-cat]');
     if (priceCatBtn) {
       priceCategory = priceCatBtn.getAttribute('data-price-cat') || '전체';
@@ -2144,6 +2386,7 @@
     else if (adminModal && !adminModal.hidden) activeDialog = adminDialog;
     else if (workModal && !workModal.hidden) activeDialog = workDialog;
     else if (priceModal && !priceModal.hidden) activeDialog = priceDialog;
+    else if (pwaModal && !pwaModal.hidden) activeDialog = pwaDialog;
     if (!activeDialog) return;
 
     if (e.key === 'Escape') {
@@ -2151,6 +2394,7 @@
       else if (adminModal && !adminModal.hidden) closeAdminModal();
       else if (workModal && !workModal.hidden) closeWorkModal();
       else if (priceModal && !priceModal.hidden) closePriceModal();
+      else if (pwaModal && !pwaModal.hidden) pwaCloseGuide();
       return;
     }
     if (e.key === 'Tab') {
