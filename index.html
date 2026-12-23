@@ -390,7 +390,38 @@
   .work-card-go{flex:0 0 auto;font-size:14px;font-weight:800;color:var(--blue-600);white-space:nowrap}
   .work-note{margin:14px 0 0;font-size:12.5px;color:#6B7280;text-align:center}
 
-  .site-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:120;width:max-content;max-width:min(540px,calc(100vw - 32px));padding:12px 18px;border-radius:14px;background:rgba(14,30,52,.94);color:#fff;font-size:14.5px;font-weight:600;line-height:1.5;text-align:center;box-shadow:0 16px 40px rgba(5,24,48,.32);animation:modalIn .18s ease-out}
+  /* ---------- 회원 전용 도매 단가표 모달 ---------- */
+  .price-modal{max-width:1120px}
+  .price-modal h2{margin:0 0 6px;font-size:24px;font-weight:800;letter-spacing:-.02em}
+  .price-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+  .price-filter{display:flex;flex-wrap:wrap;gap:6px}
+  .price-filter-btn{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid #C7D8EA;background:#fff;color:var(--blue-900);font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s ease,border-color .15s ease,color .15s ease}
+  .price-filter-btn:hover{background:var(--blue-050)}
+  .price-filter-btn[aria-pressed="true"]{background:var(--blue-900);border-color:var(--blue-900);color:#fff}
+  .price-search{flex:1 1 240px;min-width:180px;max-width:340px}
+  .price-search input{width:100%;min-height:40px;padding:0 12px;border:1px solid #C7D8EA;border-radius:12px;background:#fff;font:inherit;font-size:14px;color:var(--ink)}
+  .price-search input:focus{outline:3px solid var(--blue-600);outline-offset:1px;border-color:var(--blue-600)}
+  .price-result-meta{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--muted)}
+  .price-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;max-height:54vh;-webkit-overflow-scrolling:touch;background:#fff}
+  .price-table{width:100%;border-collapse:collapse;min-width:1060px;font-size:13px}
+  .price-table th{position:sticky;top:0;z-index:1;background:var(--bg);color:#41546B;font-weight:700;text-align:right;padding:10px 10px;white-space:nowrap;border-bottom:1px solid var(--line)}
+  .price-table th.pl-left,.price-table td.pl-left{text-align:left}
+  .price-table td{padding:9px 10px;border-top:1px solid #EDF2F8;vertical-align:middle;color:var(--ink);white-space:nowrap;text-align:right}
+  .price-table tr:first-child td{border-top:0}
+  .price-table td.pl-model{white-space:normal;min-width:190px}
+  .price-table td.pl-model strong{display:block;font-size:13.5px;font-weight:800;color:var(--blue-900);line-height:1.35}
+  .price-sub{display:block;margin-top:2px;font-size:11.5px;font-weight:600;color:#6B7280;line-height:1.4}
+  .price-sub.price-note{color:#8A4B08}
+  .price-cat{display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 8px;border-radius:999px;background:var(--blue-050);color:var(--blue-800);font-size:12px;font-weight:700}
+  .price-cat.cat-옵션{background:#FDF0D6;color:#8A4B08}
+  .price-table .pl-main{font-weight:800;color:var(--blue-900)}
+  .price-table .pl-null{color:#B4C0CE}
+  .price-state-msg{padding:30px 12px;text-align:center;color:var(--muted);font-size:14.5px;line-height:1.6;border:1px dashed #C7D8EA;border-radius:14px;background:var(--bg)}
+  .price-modal-note{margin:12px 0 0;font-size:12.5px;color:#6B7280;line-height:1.55}
+
+  .site-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:120;width:max-content;max-width:min(540px,calc(100vw - 32px));padding:12px 18px;border-radius:14px;background:rgba(14,30,52,.94);color:#fff;font-size:14.5px;font-weight:600;line-height:1.5;text-align:center;box-shadow:0 16px 40px rgba(5,24,48,.32);animation:modalIn .18s ease-out;cursor:pointer;transition:opacity .35s ease,transform .35s ease}
+  .site-toast.is-welcome{background:linear-gradient(135deg,#0E4B8A 0%,#1971C2 100%);border:1px solid rgba(255,255,255,.3);font-size:15.5px;font-weight:800;padding:14px 22px;letter-spacing:-.01em;box-shadow:0 18px 46px rgba(5,24,48,.4)}
+  .site-toast.is-leaving{opacity:0;transform:translateX(-50%) translateY(10px);pointer-events:none}
 
   @media (max-width:640px){
     .price-state{padding:16px 10px 20px}
@@ -399,11 +430,14 @@
     .work-card{min-height:76px;padding:14px}
     .work-gate{padding:24px 4px 16px}
     .work-gate-text{font-size:15.5px}
+    .price-search{flex:1 1 100%;max-width:none}
+    .price-table-wrap{max-height:50vh}
   }
   @media (max-width:520px){
     .modal{max-height:92vh}
     .modal-wide{max-width:none;padding:24px 16px calc(18px + env(safe-area-inset-bottom))}
     .admin-table-wrap{max-height:46vh}
+    .price-modal h2{font-size:21px}
   }
 </style>
 </head>
@@ -467,9 +501,9 @@
         <h1>안녕하십니까,<br>이앤티명지(주)입니다.</h1>
         <p class="hero-lead">검증된 캐리어 <span class="nw">냉난방기·공조</span> 솔루션과 신속한 <span class="nw">출하·설치</span> 지원으로 거래처의 현장을 함께 책임집니다.</p>
         <div class="hero-actions">
-          <a class="btn btn-hero-white" href="#pricelist">단가표 보기</a>
-          <a class="btn btn-hero-glass" href="#events">이벤트 모델 확인</a>
-          <a class="btn btn-hero-line" href="tel:010-5254-4496">상담 010-5254-4496</a>
+          <button type="button" class="btn btn-hero-white" id="heroPriceBtn">단가표 보기</button>
+          <a class="btn btn-hero-glass" href="https://jkb8245.github.io/carrier-spec/" target="_blank" rel="noopener">캐리어 스펙 보기</a>
+          <a class="btn btn-hero-line" href="tel:031-565-7371">단가문의 하기 <span class="nw">사무실 031-565-7371</span></a>
         </div>
       </div>
     </div>
@@ -489,7 +523,7 @@
             <h3 class="notice-title">2026년 12월 출하·배송 일정 안내</h3>
           </div>
           <p class="notice-text">연말 물량 집중에 따라 출하·배송 일정이 조정될 수 있습니다. 주문 전 상담 전화로 출하 일정을 확인해 주세요.</p>
-          <a class="notice-link" href="tel:010-5254-4496">상담 전화 010-5254-4496 →</a>
+          <a class="notice-link" href="tel:031-565-7371">상담 전화 031-565-7371 →</a>
         </li>
         <li class="notice-card">
           <div class="notice-top">
@@ -582,10 +616,10 @@
               <h3>관리자 승인 대기 중입니다.</h3>
               <p id="pendingWho">가입 정보를 확인한 뒤 관리자가 승인합니다.</p>
               <div class="state-actions">
-                <a class="state-btn outline" href="tel:010-5254-4496">문의 010-5254-4496</a>
+                <a class="state-btn outline" href="tel:031-565-7371">문의 031-565-7371</a>
                 <button type="button" class="state-btn outline" id="pendingLogout">로그아웃</button>
               </div>
-              <p class="lock-note">승인 문의는 010-5254-4496으로 연락해 주세요.</p>
+              <p class="lock-note">승인 문의는 031-565-7371로 연락해 주세요.</p>
             </div>
           </div>
 
@@ -601,10 +635,10 @@
               <span class="lock-cat" id="unlockedCat">벽걸이 냉난방기</span>
               <h3>회원 인증이 완료되었습니다.</h3>
               <p id="unlockedWho">회원 승인됨</p>
-              <p class="unlock-guide">승인된 거래처 회원입니다. 최신 단가표(PDF)는 담당자에게 전화로 요청하시면 확인 후 발송해 드립니다.</p>
+              <p class="unlock-guide">승인된 거래처 회원입니다. 아래 <b>단가표 보기</b>를 누르면 도매 단가표(자재·설치비 포함)를 바로 확인하실 수 있습니다.</p>
               <div class="state-actions">
-                <a class="state-btn primary" href="tel:010-5254-4496">단가표 요청 010-5254-4496</a>
-                <a class="state-btn outline" href="#events">이벤트 모델 보기</a>
+                <button type="button" class="state-btn primary" id="unlockedPriceBtn">단가표 보기</button>
+                <a class="state-btn outline" href="tel:031-565-7371">단가문의 031-565-7371</a>
               </div>
               <p class="lock-note">거래처 단가표는 승인된 회원에게만 개별 안내됩니다.</p>
             </div>
@@ -645,7 +679,7 @@
                 <span class="price-label">가격</span>
                 <span class="price-value">이벤트 특가 문의</span>
               </div>
-              <a class="event-btn solid" href="tel:010-5254-4496">전화 문의</a>
+              <a class="event-btn solid" href="tel:031-565-7371">전화 문의</a>
             </div>
           </div>
         </article>
@@ -690,7 +724,7 @@
                 <span class="price-label">가격</span>
                 <span class="price-value">이벤트 특가 문의</span>
               </div>
-              <a class="event-btn solid" href="tel:010-5254-4496">전화 문의</a>
+              <a class="event-btn solid" href="tel:031-565-7371">전화 문의</a>
             </div>
           </div>
         </article>
@@ -744,7 +778,7 @@
       </div>
       <p class="footer-info">
         사업자등록번호 204-81-89794 · 대표자 정경민<br>
-        상담·설치문의 <a href="tel:010-5254-4496">010-5254-4496</a>
+        상담·설치문의 <a href="tel:031-565-7371">031-565-7371</a>
       </p>
       <div class="footer-links">
         <a class="footer-link" href="https://jkb8245.github.io/carrier-spec/" target="_blank" rel="noopener">캐리어 스펙 조회 앱 ↗</a>
@@ -869,6 +903,67 @@
   </div>
 </div>
 
+<!-- ===== 회원 전용 도매 단가표 모달 ===== -->
+<div class="modal-layer" id="priceModal" hidden>
+  <div class="modal-backdrop" data-close-price></div>
+  <div class="modal modal-wide price-modal" role="dialog" aria-modal="true" aria-labelledby="priceTitle">
+    <button type="button" class="modal-close" data-close-price aria-label="닫기">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="modal-brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="emgPrice" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1971C2"/><stop offset="1" stop-color="#0E4B8A"/>
+          </linearGradient>
+        </defs>
+        <rect width="48" height="48" rx="13" fill="url(#emgPrice)"/>
+        <path d="M11 17.5C17.5 11.5 27 10.5 36 16" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M15 25.5C21 20.8 28.5 20.3 37 24.5" fill="none" stroke="#A9D3FF" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M11 33.5C17.5 28.5 27 27.8 36 32.5" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+      </svg>
+      <span>이앤티명지(주) 회원 전용</span>
+    </div>
+    <h2 id="priceTitle">도매 단가표</h2>
+    <p class="modal-desc">자재·설치비 포함 도매 단가표입니다. 승인된 거래처 회원만 열람할 수 있으며, 대외 공개·무단 전재를 금합니다.</p>
+    <div class="price-toolbar">
+      <div class="price-filter" role="group" aria-label="구분 필터">
+        <button type="button" class="price-filter-btn" data-price-cat="전체" aria-pressed="true">전체</button>
+        <button type="button" class="price-filter-btn" data-price-cat="스탠드" aria-pressed="false">스탠드</button>
+        <button type="button" class="price-filter-btn" data-price-cat="벽걸이" aria-pressed="false">벽걸이</button>
+        <button type="button" class="price-filter-btn" data-price-cat="천장형" aria-pressed="false">천장형</button>
+        <button type="button" class="price-filter-btn" data-price-cat="옵션" aria-pressed="false">옵션</button>
+      </div>
+      <div class="price-search">
+        <input type="search" id="priceSearch" placeholder="모델명·평형 검색 (예: CSV-Q117A)" autocomplete="off" enterkeyhint="search" aria-label="모델명 검색">
+      </div>
+    </div>
+    <p class="price-result-meta" id="priceResultMeta" aria-live="polite"></p>
+    <div class="price-table-wrap" id="priceTableWrap" hidden>
+      <table class="price-table">
+        <thead>
+          <tr>
+            <th class="pl-left">구분</th>
+            <th class="pl-left">모델명</th>
+            <th>평형</th>
+            <th>자재제외</th>
+            <th>자재</th>
+            <th>자재포함</th>
+            <th>소비자가</th>
+            <th>등급</th>
+            <th>설치비</th>
+            <th>계산값</th>
+            <th>천원올림</th>
+          </tr>
+        </thead>
+        <tbody id="priceTableBody"></tbody>
+      </table>
+    </div>
+    <div class="price-state-msg" id="priceStateMsg" role="status" aria-live="polite">불러오는 중…</div>
+    <p class="price-modal-note">※ 2026년 11월 단가표 기준입니다. 계산값 = 자재포함 + 설치비×1.3(일부 품목 1.5), 천원올림은 계산값을 천원 단위로 올림한 금액입니다. 소비자가는 참고용이며, 정확한 견적·재고는 사무실 031-565-7371로 문의해 주세요.</p>
+  </div>
+</div>
+
 <!-- ===== 업무용 모달 (사내 관리자 전용 · 프런트엔드 UI 잠금) ===== -->
 <div class="modal-layer" id="workModal" hidden>
   <div class="modal-backdrop" data-close-work></div>
@@ -944,14 +1039,34 @@
   // ---------- 공통 도우미 ----------
   var toastEl = document.getElementById('siteToast');
   var toastTimer = null;
+  var toastFadeTimer = null;
 
-  function showToast(message, ms) {
+  function dismissToast() {
+    if (!toastEl || toastEl.hidden) return;
+    if (toastTimer) { window.clearTimeout(toastTimer); toastTimer = null; }
+    toastEl.classList.add('is-leaving');
+    if (toastFadeTimer) window.clearTimeout(toastFadeTimer);
+    toastFadeTimer = window.setTimeout(function () {
+      toastEl.hidden = true;
+      toastEl.classList.remove('is-leaving', 'is-welcome');
+      toastFadeTimer = null;
+    }, 380);
+  }
+
+  function showToast(message, ms, opts) {
     if (!toastEl) return;
+    opts = opts || {};
+    if (toastTimer) { window.clearTimeout(toastTimer); toastTimer = null; }
+    if (toastFadeTimer) { window.clearTimeout(toastFadeTimer); toastFadeTimer = null; }
     toastEl.textContent = message;
     toastEl.hidden = false;
-    if (toastTimer) window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(function () { toastEl.hidden = true; }, ms || 4500);
+    toastEl.classList.remove('is-leaving');
+    toastEl.classList.toggle('is-welcome', !!opts.welcome);
+    var stay = (typeof ms === 'number' && ms > 0) ? ms : 4500;
+    toastTimer = window.setTimeout(dismissToast, stay);
   }
+
+  if (toastEl) toastEl.addEventListener('click', dismissToast);
 
   function esc(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
@@ -1037,6 +1152,17 @@
   var pricePending = document.getElementById('pricePending');
   var priceUnlocked = document.getElementById('priceUnlocked');
 
+  var priceModal = document.getElementById('priceModal');
+  var priceDialog = priceModal ? priceModal.querySelector('.modal') : null;
+  var priceSearch = document.getElementById('priceSearch');
+  var priceTableWrap = document.getElementById('priceTableWrap');
+  var priceTableBody = document.getElementById('priceTableBody');
+  var priceResultMeta = document.getElementById('priceResultMeta');
+  var priceStateMsg = document.getElementById('priceStateMsg');
+  var heroPriceBtn = document.getElementById('heroPriceBtn');
+  var unlockedPriceBtn = document.getElementById('unlockedPriceBtn');
+  var lastPriceTrigger = null;
+
   var lastTrigger = null;
   var mode = 'join';
   var formBusy = false;
@@ -1059,7 +1185,7 @@
   };
 
   function syncBodyLock() {
-    var open = (modal && !modal.hidden) || (adminModal && !adminModal.hidden) || (workModal && !workModal.hidden);
+    var open = (modal && !modal.hidden) || (adminModal && !adminModal.hidden) || (workModal && !workModal.hidden) || (priceModal && !priceModal.hidden);
     document.body.classList.toggle('modal-open', !!open);
   }
 
@@ -1119,6 +1245,41 @@
   var adminRows = [];
   var signupNoticePending = false;
 
+  // 표시용 프로필 메타 캐시(토큰·비밀번호는 저장하지 않음) — 다음 방문/재로그인 첫 프레임 깜빡임 방지
+  var PROFILE_CACHE_KEY = 'entmg_profile_meta';
+  var WELCOME_KEY_PREFIX = 'entmg_welcomed_';
+  var cachedProfileMeta = null;
+  try {
+    var cachedRaw = window.localStorage.getItem(PROFILE_CACHE_KEY);
+    if (cachedRaw) {
+      var cachedParsed = JSON.parse(cachedRaw);
+      if (cachedParsed && cachedParsed.uid) cachedProfileMeta = cachedParsed;
+    }
+  } catch (err) { cachedProfileMeta = null; }
+
+  function saveProfileMeta(profile, uid) {
+    if (!profile || !uid) return;
+    cachedProfileMeta = { uid: uid, name: profile.name || '', company_name: profile.company_name || '', role: profile.role || 'member', approved: profile.approved === true };
+    try { window.localStorage.setItem(PROFILE_CACHE_KEY, JSON.stringify(cachedProfileMeta)); } catch (err) {}
+  }
+
+  function clearProfileMeta() {
+    cachedProfileMeta = null;
+    try { window.localStorage.removeItem(PROFILE_CACHE_KEY); } catch (err) {}
+  }
+
+  function hasWelcomed(uid) {
+    try { return window.localStorage.getItem(WELCOME_KEY_PREFIX + uid) === '1'; } catch (err) { return false; }
+  }
+
+  function markWelcomed(uid) {
+    try { window.localStorage.setItem(WELCOME_KEY_PREFIX + uid, '1'); } catch (err) {}
+  }
+
+  function celebrateSignup() {
+    showToast('회원 가입을 축하드립니다!', 3200, { welcome: true });
+  }
+
   function isLoggedIn() {
     return !!(currentSession && currentSession.user);
   }
@@ -1143,9 +1304,14 @@
     return '회원';
   }
 
+  function makeCachedProfile(uid) {
+    return { __uid: uid, name: cachedProfileMeta.name, company_name: cachedProfileMeta.company_name || '', role: cachedProfileMeta.role || 'member', approved: cachedProfileMeta.approved === true, _cached: true };
+  }
+
   function renderAuthUI() {
     var loggedIn = isLoggedIn();
     if (workModal && !workModal.hidden && !isAdminUser()) closeWorkModal();
+    if (priceModal && !priceModal.hidden && !loggedIn) closePriceModal();
     if (headerGuest) headerGuest.hidden = loggedIn;
     if (headerMember) headerMember.hidden = !loggedIn;
 
@@ -1159,17 +1325,26 @@
 
     var profile = currentProfile || {};
     var name = displayName(currentProfile, currentSession);
+    var profilePending = !currentProfile || profile._pending === true;
     var approved = profile.approved === true;
     var isAdmin = profile.role === 'admin';
 
     if (authUserName) {
-      authUserName.innerHTML = esc(name) + '님 <span class="auth-state">(' + (approved ? '회원 승인됨' : '승인 대기') + ')</span>';
-      authUserName.setAttribute('title', name + '님 (' + (approved ? '회원 승인됨' : '승인 대기') + ')');
+      var stateText = profilePending ? '' : ' <span class="auth-state">(' + (approved ? '회원 승인됨' : '승인 대기') + ')</span>';
+      authUserName.innerHTML = esc(name) + '님' + stateText;
+      authUserName.setAttribute('title', name + '님' + (profilePending ? '' : ' (' + (approved ? '회원 승인됨' : '승인 대기') + ')'));
     }
     if (btnAdmin) btnAdmin.hidden = !isAdmin;
 
     if (priceMock) priceMock.hidden = true;
     if (priceLock) priceLock.hidden = true;
+
+    if (profilePending) {
+      // 프로필 조회가 끝날 때까지는 승인 상태 패널을 잠시 숨겨 잘못된 "승인 대기" 문구가 깜빡이지 않게 한다
+      if (pricePending) pricePending.hidden = true;
+      if (priceUnlocked) priceUnlocked.hidden = true;
+      return;
+    }
 
     if (approved) {
       if (pricePending) pricePending.hidden = true;
@@ -1184,20 +1359,52 @@
     }
   }
 
-  function applySession(session) {
+  function applySession(session, opts) {
+    opts = opts || {};
+    var nextSession = session || null;
+    var nextUid = nextSession && nextSession.user ? nextSession.user.id : null;
+    var prevSession = currentSession;
+    var prevUid = prevSession && prevSession.user ? prevSession.user.id : null;
+
+    // 같은 사용자의 세션·프로필이 이미 반영된 상태라면 중복 조회/재렌더를 생략한다
+    if (nextUid && prevUid === nextUid && currentProfile && !currentProfile._pending && !currentProfile._cached && !(prevSession && prevSession.optimistic)) {
+      if (opts.celebrate && !hasWelcomed(nextUid)) { markWelcomed(nextUid); celebrateSignup(); }
+      return;
+    }
+
     var seq = ++sessionSeq;
-    currentSession = session || null;
+    currentSession = nextSession;
+
     if (!currentSession || !currentSession.user) {
       currentProfile = null;
       signupNoticePending = false;
+      if (priceModal && !priceModal.hidden) closePriceModal();
+      if (adminModal && !adminModal.hidden) closeAdminModal();
+      if (!opts.keepCache) clearProfileMeta();
+      resetPriceListState();
       renderAuthUI();
       return;
     }
-    currentProfile = null;
+
+    var uid = currentSession.user.id;
+
+    // 1) 세션을 확인한 즉시 UI를 로그아웃 상태로 전환한다 (프로필 조회는 뒤에서 비동기로)
+    if (currentProfile && currentProfile.__uid !== uid) currentProfile = null;
+    if (!currentProfile) {
+      currentProfile = (cachedProfileMeta && cachedProfileMeta.uid === uid)
+        ? makeCachedProfile(uid)
+        : { __uid: uid, name: displayName(null, currentSession), company_name: '', role: 'member', approved: false, _pending: true };
+    }
     renderAuthUI();
+    if (modal && !modal.hidden) closeAuth();
+
+    // 신규 가입·최초 로그인 축하 토스트 (브라우저당 계정별 1회, 단순 재로그인에는 다시 뜨지 않음)
+    if (opts.celebrate && !hasWelcomed(uid)) {
+      markWelcomed(uid);
+      celebrateSignup();
+    }
 
     if (!sb) return;
-    var uid = currentSession.user.id;
     sb.from('profiles')
       .select('id,email,name,phone,company_name,provider,role,approved,created_at')
       .eq('id', uid)
@@ -1214,11 +1421,14 @@
           showToast('회원 정보를 불러오지 못했습니다. 관리자에게 문의해 주세요.', 5200);
           return;
         }
-        currentProfile = res.data;
+        var profile = res.data;
+        profile.__uid = uid;
+        currentProfile = profile;
+        saveProfileMeta(profile, uid);
         renderAuthUI();
         if (signupNoticePending) {
           signupNoticePending = false;
-          showToast(approvalNotice(currentProfile.approved === true), 4500);
+          if (profile.approved !== true) showToast(approvalNotice(false), 4500);
         }
       })
       .catch(function (err) {
@@ -1228,16 +1438,139 @@
       });
   }
 
+  // ---------- OAuth 콜백 URL 처리 도우미 ----------
+  function readAuthCallback() {
+    var hashParams = {};
+    var queryParams = {};
+    try {
+      var h = window.location.hash ? window.location.hash.slice(1) : '';
+      if (h) new URLSearchParams(h).forEach(function (v, k) { hashParams[k] = v; });
+    } catch (err) {}
+    try {
+      new URLSearchParams(window.location.search).forEach(function (v, k) { queryParams[k] = v; });
+    } catch (err) {}
+    return {
+      hash: hashParams,
+      query: queryParams,
+      hasHashAuth: !!(hashParams.access_token && hashParams.refresh_token),
+      hasCode: !!(queryParams.code && !queryParams.auth_error)
+    };
+  }
+
+  function decodeJwtPayload(token) {
+    try {
+      var parts = String(token || '').split('.');
+      if (parts.length !== 3) return null;
+      var b64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      var bin = window.atob(b64);
+      var json = decodeURIComponent(Array.prototype.map.call(bin, function (c) {
+        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+      }).join(''));
+      return JSON.parse(json);
+    } catch (err) { return null; }
+  }
+
+  function cleanAuthUrl() {
+    try {
+      var url = new URL(window.location.href);
+      url.hash = '';
+      ['access_token', 'refresh_token', 'expires_in', 'token_type', 'provider_token', 'provider_refresh_token', 'type', 'code', 'state', 'error', 'error_description', 'error_code'].forEach(function (k) {
+        url.searchParams.delete(k);
+      });
+      var next = url.pathname + (url.search || '') + url.hash;
+      window.history.replaceState(window.history.state, '', next);
+    } catch (err) {}
+  }
+
   function initAuth() {
-    renderAuthUI();
+    var cb = readAuthCallback();
+    var callbackPending = cb.hasHashAuth || cb.hasCode;
+    var optimisticHash = false;
+
+    // (a) OAuth·매직링크 콜백 해시가 있으면 JWT의 표시 정보로 그 즉시(0초에 가깝게) 로그아웃 상태 UI를 먼저 그린다.
+    //     실제 세션·프로필은 뒤이어 supabase-js 결과로 덮어쓴다.
+    if (cb.hasHashAuth) {
+      var payload = decodeJwtPayload(cb.hash.access_token);
+      var nowSec = Math.floor(Date.now() / 1000);
+      if (payload && payload.sub && (!payload.exp || payload.exp > nowSec)) {
+        optimisticHash = true;
+        sessionSeq += 1;
+        currentSession = {
+          optimistic: true,
+          access_token: cb.hash.access_token,
+          refresh_token: cb.hash.refresh_token,
+          user: { id: payload.sub, email: payload.email || '', user_metadata: payload.user_metadata || {} }
+        };
+        currentProfile = (cachedProfileMeta && cachedProfileMeta.uid === payload.sub)
+          ? makeCachedProfile(payload.sub)
+          : { __uid: payload.sub, name: displayName(null, currentSession), company_name: '', role: 'member', approved: false, _pending: true };
+        renderAuthUI();
+      }
+    } else if (cachedProfileMeta && cachedProfileMeta.uid) {
+      // (b) 다음 방문 첫 프레임: 마지막으로 확인된 프로필 메타로 로그인 상태를 미리 표시 (세션 확인 결과로 바로 덮어씀)
+      sessionSeq += 1;
+      currentSession = { optimistic: true, user: { id: cachedProfileMeta.uid, email: '', user_metadata: { name: cachedProfileMeta.name } } };
+      currentProfile = makeCachedProfile(cachedProfileMeta.uid);
+      renderAuthUI();
+    } else {
+      renderAuthUI();
+    }
+
     if (!sb) return;
-    sb.auth.onAuthStateChange(function (_event, session) {
-      window.setTimeout(function () { applySession(session); }, 0);
+
+    sb.auth.onAuthStateChange(function (event, session) {
+      window.setTimeout(function () {
+        if (session && session.user) {
+          var celebrate = (event === 'SIGNED_IN');
+          if (callbackPending) { callbackPending = false; celebrate = true; }
+          if (optimisticHash) { optimisticHash = false; cleanAuthUrl(); }
+          applySession(session, { celebrate: celebrate });
+        } else if (event === 'SIGNED_OUT') {
+          applySession(null);
+        } else if (event === 'INITIAL_SESSION' && !callbackPending && !optimisticHash) {
+          applySession(null);
+        }
+      }, 0);
     });
+
     sb.auth.getSession().then(function (res) {
       var session = res && res.data ? res.data.session : null;
-      applySession(session);
+      if (session && session.user) {
+        var celebrate = callbackPending;
+        callbackPending = false;
+        optimisticHash = false;
+        applySession(session, { celebrate: celebrate });
+        cleanAuthUrl();
+        return;
+      }
+      // supabase-js가 URL의 세션을 놓친 경우를 위한 보강 처리
+      if (cb.hasHashAuth) {
+        sb.auth.setSession({ access_token: cb.hash.access_token, refresh_token: cb.hash.refresh_token })
+          .then(function (r2) {
+            var s2 = r2 && r2.data ? r2.data.session : null;
+            optimisticHash = false;
+            callbackPending = false;
+            if (s2 && s2.user) { cleanAuthUrl(); applySession(s2, { celebrate: true }); }
+            else applySession(null);
+          })
+          .catch(function () { optimisticHash = false; callbackPending = false; applySession(null); });
+        return;
+      }
+      if (cb.hasCode) {
+        sb.auth.exchangeCodeForSession(cb.query.code)
+          .then(function (r2) {
+            var s2 = r2 && r2.data ? r2.data.session : null;
+            callbackPending = false;
+            if (s2 && s2.user) { cleanAuthUrl(); applySession(s2, { celebrate: true }); }
+            else applySession(null);
+          })
+          .catch(function () { callbackPending = false; applySession(null); });
+        return;
+      }
+      applySession(null);
     }).catch(function () {
+      optimisticHash = false;
       applySession(null);
     });
   }
@@ -1246,15 +1579,20 @@
     if (!sb) return;
     if (btnLogout) btnLogout.disabled = true;
     if (pendingLogout) pendingLogout.disabled = true;
+    // 버튼 클릭 즉시 화면을 로그인(게스트) 상태로 되돌리고, 서버 로그아웃은 이어서 처리
+    sessionSeq += 1;
+    currentSession = null;
+    currentProfile = null;
+    clearProfileMeta();
+    if (priceModal && !priceModal.hidden) closePriceModal();
+    if (adminModal && !adminModal.hidden) closeAdminModal();
+    resetPriceListState();
+    renderAuthUI();
     sb.auth.signOut().then(function (res) {
       if (res && res.error) showToast('로그아웃 중 문제가 발생했습니다.');
       else showToast('로그아웃되었습니다.');
-      currentSession = null;
-      currentProfile = null;
       renderAuthUI();
     }).catch(function () {
-      currentSession = null;
-      currentProfile = null;
       renderAuthUI();
     }).then(function () {
       if (btnLogout) btnLogout.disabled = false;
@@ -1493,6 +1831,160 @@
     lastWorkTrigger = null;
   }
 
+  // ---------- 회원 전용 도매 단가표 (Supabase public.price_list + RLS) ----------
+  var priceRows = [];
+  var priceLoaded = false;
+  var priceLoading = false;
+  var priceCategory = '전체';
+  var priceKeyword = '';
+
+  function fmtWon(v) {
+    if (v === null || v === undefined || v === '') return '';
+    var n = Number(v);
+    if (!isFinite(n)) return '';
+    return n.toLocaleString('ko-KR');
+  }
+
+  function priceCell(v, cls) {
+    var t = fmtWon(v);
+    if (!t) return '<span class="pl-null">-</span>';
+    return '<span' + (cls ? ' class="' + cls + '"' : '') + '>' + t + '</span>';
+  }
+
+  function setPriceStateMessage(text) {
+    if (priceStateMsg) { priceStateMsg.textContent = text; priceStateMsg.hidden = false; }
+    if (priceTableWrap) priceTableWrap.hidden = true;
+    if (priceResultMeta) priceResultMeta.textContent = '';
+  }
+
+  function syncPriceFilterButtons() {
+    var btns = document.querySelectorAll('[data-price-cat]');
+    Array.prototype.forEach.call(btns, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-price-cat') === priceCategory ? 'true' : 'false');
+    });
+  }
+
+  function priceFriendlyError(err) {
+    var raw = '';
+    if (err) raw = err.message || err.msg || err.error_description || err.error || '';
+    var low = String(raw).toLowerCase();
+    if (low.indexOf('does not exist') !== -1 || low.indexOf('not find') !== -1 || low.indexOf('schema cache') !== -1) {
+      return '단가표 준비 중입니다. 단가표 데이터베이스 설정(SQL 실행)이 아직 완료되지 않았습니다.';
+    }
+    if (low.indexOf('permission') !== -1 || low.indexOf('row-level security') !== -1 || low.indexOf('jwt') !== -1 || low.indexOf('unauthorized') !== -1) {
+      return '단가표를 열람할 권한이 없습니다. 승인된 회원으로 로그인해 주세요.';
+    }
+    return '단가표를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';
+  }
+
+  function loadPriceList() {
+    if (priceLoading) return;
+    if (!sb) { setPriceStateMessage('인증 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.'); return; }
+    priceLoading = true;
+    setPriceStateMessage('단가표를 불러오는 중…');
+    sb.from('price_list')
+      .select('sort_order,category,section,model_name,model_code,capacity,price_without_material,material_price,price_with_material,consumer_price,energy_grade,install_fee,install_calc,install_rounded,install_rate,note')
+      .order('sort_order', { ascending: true })
+      .then(function (res) {
+        priceLoading = false;
+        if (res && res.error) { setPriceStateMessage(priceFriendlyError(res.error)); return; }
+        priceRows = (res && res.data) ? res.data : [];
+        priceLoaded = true;
+        if (!priceRows.length) {
+          var pending = !(currentProfile && currentProfile.approved === true);
+          setPriceStateMessage(pending
+            ? '관리자 승인 후 도매 단가표를 열람하실 수 있습니다.'
+            : '단가표 준비 중입니다. 도매 단가표 데이터가 아직 등록되지 않았습니다.');
+          return;
+        }
+        renderPriceTable();
+      })
+      .catch(function (err) {
+        priceLoading = false;
+        setPriceStateMessage(priceFriendlyError(err));
+      });
+  }
+
+  function renderPriceTable() {
+    if (!priceTableBody || !priceTableWrap) return;
+    if (!priceRows.length) return;
+    var kw = String(priceKeyword || '').trim().toLowerCase();
+    var list = priceRows.filter(function (r) {
+      if (priceCategory !== '전체' && r.category !== priceCategory) return false;
+      if (!kw) return true;
+      var hay = [r.category, r.section, r.model_name, r.model_code, r.capacity, r.note].join(' ').toLowerCase();
+      return hay.indexOf(kw) !== -1;
+    });
+    if (!list.length) {
+      setPriceStateMessage('조건에 맞는 모델이 없습니다. 검색어나 구분을 바꿔 보세요.');
+      return;
+    }
+    var html = '';
+    list.forEach(function (r) {
+      var sub = '';
+      if (r.section) sub += '<span class="price-sub">' + esc(r.section) + '</span>';
+      if (r.note) sub += '<span class="price-sub price-note">' + esc(r.note) + '</span>';
+      var rateTip = r.install_rate ? ('자재포함 + 설치비×' + r.install_rate) : '';
+      html += '<tr>' +
+        '<td class="pl-left"><span class="price-cat cat-' + esc(r.category || '') + '">' + esc(r.category || '-') + '</span></td>' +
+        '<td class="pl-left pl-model"><strong>' + esc(r.model_name || '-') + '</strong>' + sub + '</td>' +
+        '<td>' + (r.capacity ? esc(r.capacity) : '<span class="pl-null">-</span>') + '</td>' +
+        '<td>' + priceCell(r.price_without_material) + '</td>' +
+        '<td>' + priceCell(r.material_price) + '</td>' +
+        '<td>' + priceCell(r.price_with_material, 'pl-main') + '</td>' +
+        '<td>' + priceCell(r.consumer_price) + '</td>' +
+        '<td>' + (r.energy_grade ? esc(r.energy_grade) : '<span class="pl-null">-</span>') + '</td>' +
+        '<td>' + priceCell(r.install_fee) + '</td>' +
+        '<td title="' + esc(rateTip) + '">' + priceCell(r.install_calc) + '</td>' +
+        '<td>' + priceCell(r.install_rounded) + '</td>' +
+        '</tr>';
+    });
+    priceTableBody.innerHTML = html;
+    priceTableWrap.hidden = false;
+    if (priceStateMsg) priceStateMsg.hidden = true;
+    if (priceResultMeta) priceResultMeta.textContent = '총 ' + list.length + '개 모델' + (priceRows.length !== list.length ? ' (전체 ' + priceRows.length + '개)' : '') + ' · 2026년 11월 단가표 기준';
+  }
+
+  function openPriceModal(trigger) {
+    lastPriceTrigger = trigger || null;
+    if (!isLoggedIn()) {
+      openAuth('login', trigger, '회원 로그인 후 도매 단가표를 확인하실 수 있습니다.', false);
+      return;
+    }
+    if (!priceModal) return;
+    priceModal.hidden = false;
+    syncBodyLock();
+    priceCategory = '전체';
+    priceKeyword = '';
+    if (priceSearch) priceSearch.value = '';
+    syncPriceFilterButtons();
+    if (priceLoaded) { renderPriceTable(); return; }
+    loadPriceList();
+  }
+
+  function closePriceModal() {
+    if (!priceModal || priceModal.hidden) return;
+    priceModal.hidden = true;
+    syncBodyLock();
+    if (lastPriceTrigger && typeof lastPriceTrigger.focus === 'function') lastPriceTrigger.focus();
+    lastPriceTrigger = null;
+  }
+
+  function resetPriceListState() {
+    priceRows = [];
+    priceLoaded = false;
+    priceLoading = false;
+    priceCategory = '전체';
+    priceKeyword = '';
+    if (priceTableBody) priceTableBody.innerHTML = '';
+    if (priceTableWrap) priceTableWrap.hidden = true;
+    if (priceResultMeta) priceResultMeta.textContent = '';
+    if (priceModal && !priceModal.hidden) {
+      priceModal.hidden = true;
+      syncBodyLock();
+    }
+  }
+
   // ---------- 이벤트 바인딩 ----------
   document.addEventListener('click', function (e) {
     if (!(e.target instanceof Element)) return;
@@ -1505,6 +1997,17 @@
 
     var closeWork = e.target.closest('[data-close-work]');
     if (closeWork && workModal && !workModal.hidden) { closeWorkModal(); return; }
+
+    var closePrice = e.target.closest('[data-close-price]');
+    if (closePrice && priceModal && !priceModal.hidden) { closePriceModal(); return; }
+
+    var priceCatBtn = e.target.closest('[data-price-cat]');
+    if (priceCatBtn) {
+      priceCategory = priceCatBtn.getAttribute('data-price-cat') || '전체';
+      syncPriceFilterButtons();
+      renderPriceTable();
+      return;
+    }
 
     var workAdminBtn = e.target.closest('[data-work-admin]');
     if (workAdminBtn) {
@@ -1529,8 +2032,8 @@
     if (opener) {
       if (isLoggedIn()) {
         var p = currentProfile;
-        if (p && p.approved === true) showToast('회원 인증이 완료되었습니다. 단가표 섹션에서 안내를 확인해 주세요.');
-        else showToast('관리자 승인 대기 중입니다.');
+        if (p && p.approved === true) { openPriceModal(opener); return; }
+        showToast('관리자 승인 대기 중입니다.');
         var priceSection = document.getElementById('pricelist');
         if (priceSection && typeof priceSection.scrollIntoView === 'function') priceSection.scrollIntoView({ behavior: 'smooth' });
         return;
@@ -1605,15 +2108,15 @@
           if (res && res.data && res.data.session) {
             closeAuth();
             signupNoticePending = true;
-            applySession(res.data.session);
+            applySession(res.data.session, { celebrate: true });
           } else {
             showFeedback('가입 신청이 완료되었습니다. 이메일로 보낸 확인 링크를 클릭한 뒤 로그인해 주세요.', false);
           }
         } else {
           if (res && res.data && res.data.session) {
             closeAuth();
-            applySession(res.data.session);
-            showToast('로그인되었습니다.');
+            applySession(res.data.session, { celebrate: true });
+            if (!toastEl || toastEl.hidden) showToast('로그인되었습니다.');
           } else {
             showFeedback('로그인 정보를 확인하지 못했습니다. 다시 시도해 주세요.', true);
           }
@@ -1631,18 +2134,23 @@
   if (btnLogout) btnLogout.addEventListener('click', doLogout);
   if (pendingLogout) pendingLogout.addEventListener('click', doLogout);
   if (adminReload) adminReload.addEventListener('click', loadAdminList);
+  if (heroPriceBtn) heroPriceBtn.addEventListener('click', function () { openPriceModal(heroPriceBtn); });
+  if (unlockedPriceBtn) unlockedPriceBtn.addEventListener('click', function () { openPriceModal(unlockedPriceBtn); });
+  if (priceSearch) priceSearch.addEventListener('input', function () { priceKeyword = priceSearch.value || ''; renderPriceTable(); });
 
   document.addEventListener('keydown', function (e) {
     var activeDialog = null;
     if (modal && !modal.hidden) activeDialog = dialog;
     else if (adminModal && !adminModal.hidden) activeDialog = adminDialog;
     else if (workModal && !workModal.hidden) activeDialog = workDialog;
+    else if (priceModal && !priceModal.hidden) activeDialog = priceDialog;
     if (!activeDialog) return;
 
     if (e.key === 'Escape') {
       if (modal && !modal.hidden) closeAuth();
       else if (adminModal && !adminModal.hidden) closeAdminModal();
-      else closeWorkModal();
+      else if (workModal && !workModal.hidden) closeWorkModal();
+      else if (priceModal && !priceModal.hidden) closePriceModal();
       return;
     }
     if (e.key === 'Tab') {
