@@ -152,6 +152,10 @@
   }
   .detail-card { order: -1; scroll-margin-top: 56px; }
   .layout.searching .list-card { order: -2; }
+  /* 모바일 첫 화면(검색어 없음 + 모델 카드·대표 모델 칩을 누르기 전): 리스트만 표시하고 상세 스펙 카드는 숨김 */
+  @media (max-width: 759px) {
+    .layout:not(.searching):not(.detail-open) .detail-card { display: none; }
+  }
   @media (min-width: 760px) {
     .layout {
       display: grid;
@@ -590,6 +594,7 @@ SPECS.forEach(item => {
 let filterType = 'all';
 let query = '';
 let selectedIdx = 0;
+let detailOpen = false; // 모바일: 모델 카드·대표 모델 칩을 눌러 상세 스펙 카드를 연 상태
 
 const qEl = document.getElementById('q');
 const clearBtn = document.getElementById('clearBtn');
@@ -613,6 +618,7 @@ function snapshotNav() {
     query: query,
     filterType: filterType,
     selectedIdx: selectedIdx,
+    detailOpen: detailOpen,
     scrollY: window.pageYOffset || document.documentElement.scrollTop || 0
   };
 }
@@ -629,6 +635,7 @@ function restoreNav(s) {
   filterType = s.filterType || 'all';
   document.querySelectorAll('#typeChips .chip').forEach(c => c.classList.toggle('active', c.dataset.type === filterType));
   selectedIdx = (typeof s.selectedIdx === 'number' && s.selectedIdx >= 0) ? s.selectedIdx : -1;
+  detailOpen = !!s.detailOpen;
   render();
   const y = Math.max(0, s.scrollY || 0);
   window.scrollTo(0, y);
@@ -640,6 +647,7 @@ function resetSpecView() {
   filterType = 'all';
   document.querySelectorAll('#typeChips .chip').forEach(c => c.classList.toggle('active', c.dataset.type === 'all'));
   selectedIdx = 0;
+  detailOpen = false;
   render();
   window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
 }
@@ -797,6 +805,7 @@ function render() {
   const items = filtered();
   const searching = query.trim().length > 0;
   layout.classList.toggle('searching', searching);
+  layout.classList.toggle('detail-open', detailOpen);
   clearBtn.classList.toggle('show', query.length > 0);
   listMeta.textContent = `${items.length}개 모델`;
 
@@ -1045,6 +1054,7 @@ qEl.addEventListener('input', (e) => {
   }
   query = nextQuery;
   selectedIdx = -1;
+  if (isEmpty) detailOpen = false; // 검색어를 지워 첫 화면(리스트만)으로 돌아오면 상세 카드 닫기
   render();
 });
 clearBtn.addEventListener('click', () => {
@@ -1053,6 +1063,7 @@ clearBtn.addEventListener('click', () => {
   query = '';
   qEl.value = '';
   selectedIdx = -1;
+  detailOpen = false;
   render();
   qEl.focus();
 });
@@ -1078,6 +1089,7 @@ document.getElementById('quickChips').addEventListener('click', (e) => {
   filterType = 'all';
   document.querySelectorAll('#typeChips .chip').forEach(c => c.classList.toggle('active', c.dataset.type === 'all'));
   selectedIdx = idx;
+  detailOpen = true;
   render();
   scrollToDetail();
 });
@@ -1087,6 +1099,7 @@ modelList.addEventListener('click', (e) => {
   const nextIdx = Number(item.dataset.idx);
   if (nextIdx !== selectedIdx || (isMobileView() && !detailInView())) pushNav();
   selectedIdx = nextIdx;
+  detailOpen = true;
   render();
   scrollToDetail();
 });
