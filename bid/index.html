@@ -178,7 +178,7 @@
   .aw-tel{background:#0F766E;color:#fff;border-color:#0F766E;box-shadow:0 3px 9px rgba(15,118,110,.22)}
   .aw-tel:hover{background:#115E59}
   .aw-naver{background:#03C75A;color:#fff;border-color:#03C75A;box-shadow:0 3px 9px rgba(3,199,90,.22)}
-  .aw-mail{background:#fff;color:#0E4B8A;border-color:#9DB9D6}
+  .aw-mail{background:#fff;color:#0E4B8A;border-color:#9DB9D6}.aw-fax{background:#fff;color:#334155;border-color:#CBD5E1}.aw-wide{grid-column:1/-1}
   .aw-mail:hover{background:#EAF3FB}
   .aw-mail .aw-mail-addr{font-size:12.5px;line-height:1.35;word-break:break-all;overflow-wrap:anywhere;letter-spacing:0}
   .aw-off{background:#F1F5F9;color:#64748B;border-color:#CBD5E1}
@@ -905,7 +905,7 @@
     var d = String(phone || '').replace(/[^0-9+]/g, '');
     return d.replace(/\D/g, '').length >= 7 ? 'tel:' + d : '';
   }
-  function awardNaverUrl(a) {
+  function awardFax(a) { var s = txt(a.faxText) + ' ' + txt(a.fax) + ' ' + txt(a.faxNumber) + ' ' + txt(a.faxNo) + ' ' + txt(a['팩스']) + ' ' + txt(a['팩스번호']); var m = s.match(/(?:\+82[-\s.]?|0)\d{1,2}[-\s.]?\d{3,4}[-\s.]?\d{4}/); if (m) return m[0].replace(/\s+/g, ''); var t = txt(a.fax) || txt(a['팩스']); return (!t || /미확인|확인\s*필요|없음/.test(t)) ? '' : t; } function awardNaverUrl(a) {
     var u = txt(a.naverUrl);
     if (u) return u;
     return 'https://search.naver.com/search.naver?query=' + encodeURIComponent(((txt(a.winner) || '') + ' ' + (txt(a.region) || '')).trim());
@@ -1057,7 +1057,7 @@
     } else {
       html += '<span class="aw-cbtn aw-off"><span>✉️ 이메일 미확인</span><span class="aw-csub">아래 영업 메일로 주소 입력</span></span>';
     }
-    html += '</div></div>';
+    var fax = awardFax(a); var showNaverExtra = !!tel && !email; html += fax ? '<span class="aw-cbtn aw-fax' + (showNaverExtra ? '' : ' aw-wide') + '"><span>📠 팩스 ' + esc(fax) + '</span><span class="aw-csub">팩스번호</span></span>' : '<span class="aw-cbtn aw-off' + (showNaverExtra ? '' : ' aw-wide') + '"><span>📠 팩스 미확인</span><span class="aw-csub">팩스번호 확인 필요</span></span>'; if (showNaverExtra) { html += '<a class="aw-cbtn aw-naver" href="' + esc(naverUrl) + '" target="_blank" rel="noopener noreferrer"><span>🔎 네이버에서 업체 검색</span><span class="aw-csub">이메일 미확인 · 업체명으로 검색</span></a>'; } html += '</div></div>';
     return html;
   }
   function awardPriceLine(a) {
