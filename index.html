@@ -1000,6 +1000,115 @@
     .pzoom-tel{font-size:15px;padding:0 10px}
     .price-contact-bar{grid-template-columns:1fr}
   }
+
+  /* ---------- 업무용: 조달·입찰 데일리 보고 카드 강조 ---------- */
+  .work-card-bid{background:linear-gradient(145deg,#0E4B8A,#1864AB);border-color:#0E4B8A;box-shadow:0 10px 26px rgba(14,75,138,.26)}
+  .work-card-bid .work-card-no{background:rgba(255,255,255,.2);color:#fff}
+  .work-card-bid .work-card-title{color:#fff}
+  .work-card-bid .work-card-desc{color:#DBE9F8}
+  .work-card-bid .work-card-go{color:#fff}
+  .work-card-bid:hover{border-color:#0E4B8A;box-shadow:0 14px 30px rgba(14,75,138,.34)}
+
+  /* ---------- 조달·입찰 데일리 보고 (관리자 전용 · 전체화면 모달 · Supabase public.bid_reports RLS) ---------- */
+  .modal-layer.bid-layer{align-items:center;padding:18px;z-index:120}
+  .bid-modal{max-width:820px;width:100%;max-height:calc(100vh - 36px);display:flex;flex-direction:column;padding:0;border-radius:22px;overflow:hidden;background:#F7FAFD;font-variant-numeric:tabular-nums}
+  .bid-top{flex:0 0 auto;padding:16px 20px 0;background:#fff;border-bottom:1px solid var(--line)}
+  .bid-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .bid-eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--blue-700);margin:0 0 2px}
+  .bid-modal h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--blue-900);line-height:1.25}
+  .bid-updated{margin:4px 0 0;font-size:12px;font-weight:700;color:#475569;line-height:1.45}
+  .bid-close{position:static;flex:0 0 auto;width:40px;height:40px}
+  .bid-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 10px}
+  .bid-sum{background:#F1F6FB;border:1px solid #D7E3F0;border-radius:12px;padding:8px 10px;min-width:0}
+  .bid-sum-label{display:block;font-size:11px;font-weight:800;color:#41546B;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bid-sum-val{display:block;font-size:17px;font-weight:800;color:var(--blue-900);line-height:1.3;font-variant-numeric:tabular-nums}
+  .bid-sum-val.is-time{font-size:12.5px}
+  .bid-conds{display:flex;align-items:center;gap:5px;overflow-x:auto;white-space:nowrap;padding:0 0 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .bid-conds::-webkit-scrollbar{display:none}
+  .bid-cond{flex:0 0 auto;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:var(--blue-050);border:1px solid #C7D8EA;color:var(--blue-900);font-size:11.5px;font-weight:800}
+  .bid-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 0 10px}
+  .bid-tab{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;min-height:42px;padding:5px 6px;border:1.5px solid #CBD9E8;border-radius:12px;background:#F4F8FC;color:#334155;font-family:inherit;font-size:13px;font-weight:800;line-height:1.25;cursor:pointer;text-align:center}
+  .bid-tab[aria-selected="true"]{background:var(--blue-900);border-color:var(--blue-900);color:#fff;box-shadow:0 6px 16px rgba(14,75,138,.22)}
+  .bid-tab-sub{font-size:11px;font-weight:700;opacity:.88}
+  .bid-tab-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:19px;padding:0 6px;border-radius:999px;background:#fff;color:var(--blue-900);font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
+  .bid-tab[aria-selected="true"] .bid-tab-count{background:rgba(255,255,255,.22);color:#fff}
+  .bid-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 20px 18px}
+  .bid-pane{display:block}
+  .bid-state{margin:10px 0;padding:22px 14px;border:1px dashed #B9CBE0;border-radius:14px;background:#fff;color:#334155;font-size:14px;font-weight:700;text-align:center;line-height:1.6}
+  .bid-state strong{display:block;font-size:16.5px;font-weight:800;color:var(--blue-900);margin-bottom:4px}
+  .bid-state .bid-state-sub{display:block;margin-top:4px;font-size:12.5px;font-weight:600;color:#475569;line-height:1.55}
+  .bid-state .bid-state-btn{margin-top:12px;display:inline-flex;min-height:42px}
+  .bid-empty{padding:20px 16px;border:1px solid #D7E3F0;border-radius:16px;background:#fff}
+  .bid-empty-icon{font-size:28px;line-height:1}
+  .bid-empty h3{margin:6px 0 4px;font-size:18px;font-weight:800;color:var(--blue-900)}
+  .bid-empty p{margin:0 0 8px;font-size:13.5px;color:#334155;font-weight:600;line-height:1.6}
+  .bid-empty .bid-hint{margin:8px 0 4px;font-size:12.5px;color:#475569}
+  .bid-breakdown{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+  .bid-chip{display:inline-flex;align-items:center;gap:4px;min-height:26px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800;line-height:1.2;white-space:nowrap}
+  .bid-chip.tag-region{background:#FEF3C7;color:#92400E}
+  .bid-chip.tag-license{background:#FDE2E4;color:#9F1239}
+  .bid-chip.tag-install{background:#E0E7FF;color:#3730A3}
+  .bid-chip.tag-etc{background:#E2E8F0;color:#334155}
+  .bid-chip.tag-new{background:#FEE2E2;color:#B91C1C}
+  .bid-chip.tag-source{background:#E1EEFB;color:var(--blue-900)}
+  .bid-chip.tag-reason{background:#F1F5F9;color:#475569}
+  .bid-card{background:#fff;border:1px solid #D7E3F0;border-radius:16px;padding:14px 16px;margin:0 0 10px;box-shadow:0 4px 14px rgba(14,75,138,.05)}
+  .bid-card-top{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap;margin:0 0 6px}
+  .bid-card-title{margin:0;font-size:15.5px;font-weight:800;color:var(--blue-900);line-height:1.4;flex:1 1 240px;word-break:keep-all;overflow-wrap:anywhere}
+  .bid-meta{margin:2px 0 6px;font-size:12.5px;font-weight:700;color:#41546B;line-height:1.5;overflow-wrap:anywhere}
+  .bid-row{display:flex;flex-wrap:wrap;gap:4px 14px;margin:4px 0;font-size:13px;color:#1F2937;font-weight:600;line-height:1.5}
+  .bid-row > span{min-width:0;overflow-wrap:anywhere}
+  .bid-k{color:#64748B;font-weight:700}
+  .bid-v{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+  .bid-reason{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#F8FAFC;border:1px solid #E2E8F0;font-size:12.5px;color:#334155;line-height:1.55;font-weight:600;overflow-wrap:anywhere}
+  .bid-bidbox{margin:8px 0 4px;padding:10px 12px;border-radius:12px;background:#ECFDF5;border:1px solid #A7F3D0}
+  .bid-bid-label{font-size:12px;font-weight:800;color:#065F46}
+  .bid-bid-num{font-size:20px;font-weight:800;color:#064E3B;font-variant-numeric:tabular-nums}
+  .bid-bid-formula{font-size:12px;font-weight:700;color:#047857;margin-top:2px;overflow-wrap:anywhere}
+  .bid-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .bid-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 14px;border-radius:12px;font-size:13.5px;font-weight:800;text-decoration:none;white-space:nowrap;cursor:pointer;font-family:inherit}
+  .bid-link.primary{background:var(--blue-900);border:1.5px solid var(--blue-900);color:#fff;flex:1 1 160px}
+  .bid-link.primary:hover{background:var(--blue-700)}
+  .bid-link.secondary{background:#fff;border:1.5px solid #9DB9D6;color:var(--blue-900);flex:0 1 auto}
+  .bid-link.secondary:hover{background:var(--blue-050)}
+  .bid-link.green{background:#0F766E;border:1.5px solid #0F766E;color:#fff;flex:0 1 auto}
+  .bid-link.green:hover{background:#0E6A62}
+  .bid-toolbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+  .bid-search{flex:1 1 180px;min-width:0;min-height:42px;padding:0 12px;border:2px solid #1E3A5F;border-radius:10px;background:#fff;font-family:inherit;font-size:14px;font-weight:700;color:#0F172A}
+  .bid-search::placeholder{color:#64748B;opacity:1;font-weight:600}
+  .bid-search:focus{outline:none;border-color:var(--blue-600);box-shadow:0 0 0 3px rgba(25,113,194,.2)}
+  .bid-select{min-height:42px;padding:0 8px;border:2px solid #1E3A5F;border-radius:10px;background:#fff;font-family:inherit;font-size:13px;font-weight:800;color:#0F172A}
+  .bid-toggle{min-height:42px;padding:0 12px;border:2px solid #1E3A5F;border-radius:10px;background:#fff;color:#0F172A;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .bid-toggle[aria-pressed="true"]{background:var(--blue-900);border-color:var(--blue-900);color:#fff}
+  .bid-result-meta{margin:0 0 8px;font-size:12.5px;font-weight:700;color:#41546B}
+  .bid-navbar{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 22px rgba(14,75,138,.08)}
+  .bid-navbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:0 10px;border-radius:12px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+  .bid-navbtn:active{transform:scale(.985)}
+  .bid-nav-back{background:#fff;border:1.5px solid #9DB9D6;color:var(--blue-900)}
+  .bid-nav-home{background:var(--blue-900);border:1.5px solid var(--blue-900);color:#fff}
+  @media (max-width:640px){
+    .modal-layer.bid-layer{align-items:stretch;padding:0}
+    .bid-modal{max-width:none;max-height:none;height:100vh;height:100dvh;border-radius:0}
+    .bid-top{padding:12px 14px 0}
+    .bid-modal h2{font-size:19px}
+    .bid-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 8px}
+    .bid-sum{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 9px;border-radius:10px}
+    .bid-sum-label{font-size:10.5px;white-space:normal;line-height:1.25}
+    .bid-sum-val{font-size:16px}
+    .bid-sum-val.is-time{font-size:11px}
+    .bid-tabs{gap:4px;padding-bottom:8px}
+    .bid-tab{font-size:11.5px;min-height:40px;padding:4px 3px;gap:3px}
+    .bid-tab-sub{display:none}
+    .bid-tab-count{min-width:18px;height:18px;font-size:10.5px}
+    .bid-body{padding:10px 12px 14px}
+    .bid-navbar{padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+    .bid-navbtn{min-height:48px;font-size:14.5px}
+    .bid-card{padding:12px 12px;border-radius:14px}
+    .bid-card-title{font-size:14.5px;flex-basis:100%}
+    .bid-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+    .bid-link.primary{width:100%}
+    .bid-actions .bid-link:only-child{grid-column:1 / -1}
+  }
 </style>
 </head>
 <body id="top">
@@ -2004,6 +2113,78 @@
   </div>
 </div>
 
+<!-- ===== 조달·입찰 데일리 보고 (관리자 전용 · Supabase public.bid_reports RLS 전용 테이블에서만 조회) ===== -->
+<div class="modal-layer bid-layer" id="bidModal" hidden>
+  <div class="modal-backdrop" data-close-bid></div>
+  <div class="modal modal-wide bid-modal" role="dialog" aria-modal="true" aria-labelledby="bidTitle">
+    <div class="bid-top">
+      <div class="bid-title-row">
+        <div>
+          <div class="bid-eyebrow">이앤티명지(주) · 관리자 전용 업무용</div>
+          <h2 id="bidTitle">조달·입찰 데일리 보고</h2>
+          <p class="bid-updated" id="bidUpdated">갱신 시각 불러오는 중…</p>
+        </div>
+        <button type="button" class="modal-close bid-close" data-close-bid aria-label="닫기">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="bid-summary" id="bidSummary">
+        <div class="bid-sum"><span class="bid-sum-label">갱신 시각</span><span class="bid-sum-val is-time" id="bidSumUpdated">—</span></div>
+        <div class="bid-sum"><span class="bid-sum-label">입찰 대상(납품건)</span><span class="bid-sum-val" id="bidSumTarget">—</span></div>
+        <div class="bid-sum"><span class="bid-sum-label">참고 추적 공고</span><span class="bid-sum-val" id="bidSumTracked">—</span></div>
+        <div class="bid-sum"><span class="bid-sum-label">최근 낙찰업체</span><span class="bid-sum-val" id="bidSumAwards">—</span></div>
+      </div>
+      <div class="bid-conds" id="bidConds" aria-label="적용 조건"></div>
+      <div class="bid-tabs" role="tablist" aria-label="조달 보고 구분">
+        <button type="button" class="bid-tab" role="tab" id="bidTabTargets" data-bid-tab="targets" aria-selected="true" aria-controls="bidPaneTargets">🎯 입찰 대상<span class="bid-tab-sub">(납품건)</span> <span class="bid-tab-count" id="bidCountTargets">0</span></button>
+        <button type="button" class="bid-tab" role="tab" id="bidTabAwards" data-bid-tab="awards" aria-selected="false" aria-controls="bidPaneAwards" tabindex="-1">🏆 낙찰업체 정보 <span class="bid-tab-count" id="bidCountAwards">0</span></button>
+        <button type="button" class="bid-tab" role="tab" id="bidTabTracked" data-bid-tab="tracked" aria-selected="false" aria-controls="bidPaneTracked" tabindex="-1">📋 전체 추적 <span class="bid-tab-count" id="bidCountTracked">0</span></button>
+      </div>
+    </div>
+    <div class="bid-body" id="bidBody">
+      <div class="bid-state" id="bidState" role="status" aria-live="polite" hidden></div>
+      <section class="bid-pane" id="bidPaneTargets" role="tabpanel" aria-labelledby="bidTabTargets" hidden></section>
+      <section class="bid-pane" id="bidPaneAwards" role="tabpanel" aria-labelledby="bidTabAwards" hidden>
+        <div class="bid-toolbar">
+          <input type="search" class="bid-search" id="bidAwardSearch" placeholder="상호 · 공고명 · 발주처 · 지역 검색" autocomplete="off" enterkeyhint="search" aria-label="낙찰업체 검색">
+          <button type="button" class="bid-toggle" id="bidAwardMetro" aria-pressed="false">수도권만</button>
+        </div>
+        <p class="bid-result-meta" id="bidAwardMeta"></p>
+        <div id="bidAwardList"></div>
+      </section>
+      <section class="bid-pane" id="bidPaneTracked" role="tabpanel" aria-labelledby="bidTabTracked" hidden>
+        <div class="bid-toolbar">
+          <input type="search" class="bid-search" id="bidNoticeSearch" placeholder="공고명 · 발주처 · 지역 검색" autocomplete="off" enterkeyhint="search" aria-label="공고 검색">
+          <select class="bid-select" id="bidNoticeKeyword" aria-label="키워드 필터">
+            <option value="전체">키워드 전체</option>
+            <option value="냉난방기">냉난방기</option>
+            <option value="에어컨">에어컨</option>
+            <option value="제습기">제습기</option>
+          </select>
+          <select class="bid-select" id="bidNoticeRegion" aria-label="지역 필터">
+            <option value="전체">지역 전체</option>
+            <option value="수도권">수도권(서울·경기·인천)</option>
+            <option value="전국">지역제한 없음(전국)</option>
+            <option value="타지역">타지역</option>
+          </select>
+          <select class="bid-select" id="bidNoticeStatus" aria-label="상태 필터">
+            <option value="전체">상태 전체</option>
+            <option value="대상">입찰 대상(조건 충족)</option>
+            <option value="제외">제외(사유 있음)</option>
+            <option value="신규">신규 등장</option>
+          </select>
+        </div>
+        <p class="bid-result-meta" id="bidNoticeMeta"></p>
+        <div id="bidNoticeList"></div>
+      </section>
+    </div>
+    <div class="bid-navbar" role="group" aria-label="이동">
+      <button type="button" class="bid-navbtn bid-nav-back" data-bid-back>← 뒤로가기</button>
+      <button type="button" class="bid-navbtn bid-nav-home" data-bid-home>⌂ 처음으로</button>
+    </div>
+  </div>
+</div>
+
 <!-- ===== 홈 화면 추가 안내 모달 (2단계) ===== -->
 <div class="modal-layer" id="pwaModal" hidden>
   <div class="modal-backdrop" data-close-pwa></div>
@@ -2341,6 +2522,30 @@
   var workNote = document.getElementById('workNote');
   var btnWork = document.getElementById('btnWork');
 
+  var bidModal = document.getElementById('bidModal');
+  var bidDialog = bidModal ? bidModal.querySelector('.modal') : null;
+  var bidStateEl = document.getElementById('bidState');
+  var bidUpdatedEl = document.getElementById('bidUpdated');
+  var bidSumUpdated = document.getElementById('bidSumUpdated');
+  var bidSumTarget = document.getElementById('bidSumTarget');
+  var bidSumTracked = document.getElementById('bidSumTracked');
+  var bidSumAwards = document.getElementById('bidSumAwards');
+  var bidCondsEl = document.getElementById('bidConds');
+  var bidPaneTargets = document.getElementById('bidPaneTargets');
+  var bidPaneAwards = document.getElementById('bidPaneAwards');
+  var bidPaneTracked = document.getElementById('bidPaneTracked');
+  var bidAwardList = document.getElementById('bidAwardList');
+  var bidAwardMeta = document.getElementById('bidAwardMeta');
+  var bidAwardSearch = document.getElementById('bidAwardSearch');
+  var bidAwardMetro = document.getElementById('bidAwardMetro');
+  var bidNoticeList = document.getElementById('bidNoticeList');
+  var bidNoticeMeta = document.getElementById('bidNoticeMeta');
+  var bidNoticeSearch = document.getElementById('bidNoticeSearch');
+  var bidNoticeKeyword = document.getElementById('bidNoticeKeyword');
+  var bidNoticeRegion = document.getElementById('bidNoticeRegion');
+  var bidNoticeStatus = document.getElementById('bidNoticeStatus');
+  var bidTabEls = Array.prototype.slice.call(document.querySelectorAll('[data-bid-tab]'));
+
   var headerGuest = document.getElementById('headerGuest');
   var headerMember = document.getElementById('headerMember');
   var authUserName = document.getElementById('authUserName');
@@ -2577,7 +2782,7 @@
   };
 
   function syncBodyLock() {
-    var open = (modal && !modal.hidden) || (leadModal && !leadModal.hidden) || (profileCompleteModal && !profileCompleteModal.hidden) || (adminModal && !adminModal.hidden) || (workModal && !workModal.hidden) || (priceModal && !priceModal.hidden) || (priceZoomModal && !priceZoomModal.hidden) || (pwaModal && !pwaModal.hidden) || (model2027Modal && !model2027Modal.hidden);
+    var open = (modal && !modal.hidden) || (leadModal && !leadModal.hidden) || (profileCompleteModal && !profileCompleteModal.hidden) || (adminModal && !adminModal.hidden) || (workModal && !workModal.hidden) || (bidModal && !bidModal.hidden) || (priceModal && !priceModal.hidden) || (priceZoomModal && !priceZoomModal.hidden) || (pwaModal && !pwaModal.hidden) || (model2027Modal && !model2027Modal.hidden);
     document.body.classList.toggle('modal-open', !!open);
   }
 
@@ -2802,6 +3007,7 @@
     if (modal && !modal.hidden) closeAuth();
     if (adminModal && !adminModal.hidden) closeAdminModal();
     if (workModal && !workModal.hidden) closeWorkModal();
+    if (bidModal && !bidModal.hidden) closeBidModal(false);
     openProfileComplete(priceWasOpen, trig);
   }
 
@@ -2919,6 +3125,7 @@
     var lead = (!loggedIn && hasLeadAccess()) ? leadProfile : null;
     var active = loggedIn || !!lead;
     if (workModal && !workModal.hidden && !isAdminUser()) closeWorkModal();
+    if (bidModal && !bidModal.hidden && !isAdminUser()) closeBidModal(false);
     if (priceModal && !priceModal.hidden && !active) closePriceModal();
     if (headerGuest) headerGuest.hidden = active;
     if (headerMember) headerMember.hidden = !active;
@@ -3277,6 +3484,8 @@
     if (priceModal && !priceModal.hidden) closePriceModal();
     if (adminModal && !adminModal.hidden) closeAdminModal();
     if (leadModal && !leadModal.hidden) closeLeadModal();
+    if (workModal && !workModal.hidden) closeWorkModal();
+    if (bidModal && !bidModal.hidden) closeBidModal(false);
     closeProfileComplete();
     resetPriceListState();
     renderAuthUI();
@@ -3364,6 +3573,7 @@
     if (adminModal && !adminModal.hidden) closeAdminModal();
     if (leadModal && !leadModal.hidden) closeLeadModal();
     if (workModal && !workModal.hidden) closeWorkModal();
+    if (bidModal && !bidModal.hidden) closeBidModal(false);
     if (model2027Modal && !model2027Modal.hidden) closeModel2027Modal();
     closeProfileComplete();
     resetPriceListState();
@@ -3718,6 +3928,7 @@
   // ---------- 업무용 (사내 관리자 전용) ----------
   // 내부 바로가기 URL만 둡니다. ERP/스토어 비밀번호·API 키·매입원가 등 민감 정보는 절대 넣지 않습니다.
   var WORK_TOOLS = [
+    { no: '★', title: '조달·입찰 데일리 보고', desc: '관리자 전용 · 입찰 대상(납품건)·추천 투찰가·낙찰업체 정보 · 원문 링크', action: 'bid', go: '열기 →', cls: 'work-card-bid' },
     { no: '01', title: '캐리어 스펙 조회 (98종)', desc: '정격용량·배관·통신선 등 표준규격 확인 · 모델명뿐 아니라 키워드(예: 6평 벽걸이 냉전, 천장형 23평, 1등급)로도 50% 이상 매칭 검색', href: './spec/', go: '새 탭 ↗' },
     { no: '02', title: 'BimsERP (사내 ERP)', desc: '출하수금 전표·매출·수금 관리', href: 'https://bims.co.kr', go: '새 탭 ↗' },
     { no: '03', title: '네이버 스마트스토어센터', desc: '구리남양주총판 상품·주문 관리', href: 'https://sell.smartstore.naver.com', go: '새 탭 ↗' },
@@ -3741,6 +3952,8 @@
         '<span class="work-card-go" aria-hidden="true">' + esc(t.go) + '</span>';
       if (t.action === 'admin') {
         html += '<button type="button" class="work-card" data-work-admin>' + inner + '</button>';
+      } else if (t.action === 'bid') {
+        html += '<button type="button" class="work-card' + (t.cls ? ' ' + esc(t.cls) : '') + '" data-work-bid>' + inner + '</button>';
       } else {
         html += '<a class="work-card" href="' + esc(t.href) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>';
       }
@@ -3774,6 +3987,339 @@
     syncBodyLock();
     if (lastWorkTrigger && typeof lastWorkTrigger.focus === 'function') lastWorkTrigger.focus();
     lastWorkTrigger = null;
+  }
+
+  // ---------- 관리자 전용 조달·입찰 데일리 보고 (Supabase public.bid_reports + RLS) ----------
+  //  · 조달 추천 투찰가·낙찰업체 영업 데이터는 공개 GitHub(jkb8245/entmg)에 넣지 않는다.
+  //    관리자(profiles.role='admin' 또는 jkb8245@gmail.com JWT)만 SELECT 가능한 RLS 테이블에서만 읽는다.
+  //  · 테이블 미생성/빈 데이터이면 "조달 보고 데이터 준비 중 (관리자 SQL 1회 실행 필요)" 안내를 보여 준다.
+  var bidData = null;
+  var bidLoading = false;
+  var bidTab = 'targets';
+  var bidAwardQuery = '';
+  var bidAwardMetroOnly = false;
+  var bidNoticeQuery = '';
+  var bidNoticeKeywordVal = '전체';
+  var bidNoticeRegionVal = '전체';
+  var bidNoticeStatusVal = '전체';
+  var lastBidTrigger = null;
+
+  function bidNum(v) {
+    var n = Number(v);
+    if (!isFinite(n)) return '';
+    return n.toLocaleString('ko-KR');
+  }
+
+  function bidShortTime(s) {
+    var m = String(s || '').match(/(20\d\d)-(\d\d)-(\d\d)\s*(\d\d:\d\d)/);
+    if (m) return m[2] + '-' + m[3] + ' ' + m[4];
+    return String(s || '').slice(0, 16) || '—';
+  }
+
+  function bidChip(text, cls) {
+    return '<span class="bid-chip ' + (cls || 'tag-reason') + '">' + esc(text == null ? '' : text) + '</span>';
+  }
+
+  function bidReasonClass(tag) {
+    if (tag === '지역제한') return 'tag-region';
+    if (tag === '면허') return 'tag-license';
+    if (tag === '설치·공사') return 'tag-install';
+    return 'tag-etc';
+  }
+
+  function bidMatches(hay, query) {
+    var q = String(query || '').trim().toLowerCase();
+    if (!q) return true;
+    var tokens = q.split(/\s+/).filter(Boolean);
+    for (var i = 0; i < tokens.length; i++) {
+      if (hay.indexOf(tokens[i]) === -1) return false;
+    }
+    return true;
+  }
+
+  function bidRegionBucket(region) {
+    var r = String(region || '');
+    if (/서울|경기|인천/.test(r)) return '수도권';
+    if (/전국|제한 없음/.test(r)) return '전국';
+    return '타지역';
+  }
+
+  function bidErrorHtml(err) {
+    var raw = '';
+    if (err) raw = err.message || err.msg || err.error_description || err.error || '';
+    var low = String(raw).toLowerCase();
+    if (low.indexOf('does not exist') !== -1 || low.indexOf('not find') !== -1 || low.indexOf('schema cache') !== -1 || low.indexOf('could not find') !== -1 || low.indexOf('pgrst205') !== -1) {
+      return '<strong>조달 보고 데이터 준비 중</strong>관리자 SQL 1회 실행 필요<span class="bid-state-sub">Supabase SQL Editor에서 <b>downloads/entmg_bid_board_setup.sql</b>을 실행하면 최신 보고가 이 화면에 표시됩니다.</span><button type="button" class="bid-link secondary bid-state-btn" data-bid-reload>다시 불러오기</button>';
+    }
+    if (low.indexOf('permission') !== -1 || low.indexOf('row-level security') !== -1 || low.indexOf('jwt') !== -1 || low.indexOf('unauthorized') !== -1 || low.indexOf('42501') !== -1) {
+      return '<strong>관리자만 열람할 수 있습니다</strong>관리자 계정으로 로그인해 주세요. (RLS: public.bid_reports)<button type="button" class="bid-link secondary bid-state-btn" data-bid-reload>다시 불러오기</button>';
+    }
+    return '<strong>불러오지 못했습니다</strong>조달 보고 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.<button type="button" class="bid-link secondary bid-state-btn" data-bid-reload>다시 불러오기</button>';
+  }
+
+  var BID_PREP_HTML = '<strong>조달 보고 데이터 준비 중</strong>관리자 SQL 1회 실행 필요<span class="bid-state-sub">Supabase SQL Editor에서 <b>downloads/entmg_bid_board_setup.sql</b>을 실행하면 최신 보고가 이 화면에 표시됩니다.</span><button type="button" class="bid-link secondary bid-state-btn" data-bid-reload>다시 불러오기</button>';
+
+  function showBidState(html) {
+    if (bidStateEl) {
+      bidStateEl.innerHTML = html;
+      bidStateEl.hidden = false;
+    }
+    if (bidPaneTargets) bidPaneTargets.hidden = true;
+    if (bidPaneAwards) bidPaneAwards.hidden = true;
+    if (bidPaneTracked) bidPaneTracked.hidden = true;
+  }
+
+  function setBidTab(name) {
+    bidTab = (name === 'awards' || name === 'tracked') ? name : 'targets';
+    bidTabEls.forEach(function (el) {
+      var on = el.getAttribute('data-bid-tab') === bidTab;
+      el.setAttribute('aria-selected', on ? 'true' : 'false');
+      el.tabIndex = on ? 0 : -1;
+    });
+    var ready = !!(bidData && bidData.summary);
+    if (ready && bidStateEl) bidStateEl.hidden = true;
+    if (bidPaneTargets) bidPaneTargets.hidden = !(ready && bidTab === 'targets');
+    if (bidPaneAwards) bidPaneAwards.hidden = !(ready && bidTab === 'awards');
+    if (bidPaneTracked) bidPaneTracked.hidden = !(ready && bidTab === 'tracked');
+  }
+
+  function bidTargetCard(t) {
+    var rec = t.recommendedBidText || (t.recommendedBid != null ? bidNum(t.recommendedBid) + '원' : '원문 확인 필요');
+    var base = t.basePriceText || t.priceText || '원문 확인 필요';
+    var rate = t.lowerRateText || (t.lowerRate != null ? String(t.lowerRate) : '원문 확인 필요');
+    var cls = t.priority === '상' ? 'tag-new' : (t.priority === '중' ? 'tag-region' : 'tag-etc');
+    return '<article class="bid-card">' +
+      '<div class="bid-card-top">' +
+      (t.priority ? bidChip('우선순위 ' + t.priority, cls) : '') +
+      bidChip(t.source || '출처', 'tag-source') +
+      (t.keyword ? bidChip(t.keyword, 'tag-reason') : '') +
+      '</div>' +
+      '<h3 class="bid-card-title">' + esc(t.title || '') + '</h3>' +
+      '<div class="bid-meta">' + esc(t.org || '') + (t.region ? ' · ' + esc(t.region) : '') + '</div>' +
+      '<div class="bid-row"><span><span class="bid-k">추정가격/기초금액</span> <span class="bid-v">' + esc(base) + '</span></span>' +
+      '<span><span class="bid-k">낙찰하한율</span> <span class="bid-v">' + esc(rate) + '</span></span></div>' +
+      '<div class="bid-bidbox"><div class="bid-bid-label">추천 투찰가</div><div class="bid-bid-num">' + esc(rec) + '</div>' +
+      (t.bidFormula ? '<div class="bid-bid-formula">계산식: ' + esc(t.bidFormula) + '</div>' : '') + '</div>' +
+      '<div class="bid-row"><span><span class="bid-k">마감일시</span> <span class="bid-v">' + esc(t.deadline || '') + '</span></span>' +
+      '<span><span class="bid-k">낙찰방법</span> <span class="bid-v">' + esc(t.method || '원문 참고') + '</span></span>' +
+      '<span><span class="bid-k">면허·자격</span> <span class="bid-v">' + esc(t.license || '원문 참고') + '</span></span></div>' +
+      '<div class="bid-actions"><a class="bid-link primary" href="' + esc(t.url || '#') + '" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div>' +
+      '</article>';
+  }
+
+  function renderBidTargets() {
+    if (!bidPaneTargets) return;
+    var targets = (bidData && bidData.targets) || [];
+    if (!targets.length) {
+      var sum = (bidData && bidData.summary) || {};
+      var bd = sum.breakdown || {};
+      var order = ['지역제한', '면허', '설치·공사', '금액미공개', '실적', '적격심사', '금액초과'];
+      var chips = '';
+      order.forEach(function (k) {
+        if (bd[k]) chips += bidChip(k + ' ' + bd[k] + '건', bidReasonClass(k));
+      });
+      bidPaneTargets.innerHTML = '<div class="bid-empty">' +
+        '<div class="bid-empty-icon" aria-hidden="true">🎯</div>' +
+        '<h3>지금 조건에 맞는 납품건이 0건</h3>' +
+        '<p>' + esc((bidData && bidData.targetsNote) || '조건을 모두 충족하는 진행 중 납품건이 없습니다.') + '</p>' +
+        '<div class="bid-breakdown" aria-label="제외 사유 집계">' + chips + '</div>' +
+        '<p class="bid-hint">📋 전체 추적 탭에서 ' + esc((bidData && bidData.summary && bidData.summary.trackedCount) || 0) + '건의 제외 사유와 원문 링크를 바로 확인할 수 있습니다.</p>' +
+        '<div class="bid-actions"><button type="button" class="bid-link secondary" data-bid-go-tab="tracked">📋 전체 추적 공고 보기 →</button></div>' +
+        '</div>';
+      return;
+    }
+    var html = '';
+    targets.forEach(function (t) { html += bidTargetCard(t); });
+    bidPaneTargets.innerHTML = html;
+  }
+
+  function renderBidAwards() {
+    if (!bidAwardList) return;
+    var awards = (bidData && bidData.awards) || [];
+    var out = [];
+    awards.forEach(function (a) {
+      if (bidAwardMetroOnly && !a.metro) return;
+      var hay = [a.winner, a.title, a.org, a.region, a.regionDetail, a.bizno, a.method, a.license, a.openDate].join(' ').toLowerCase();
+      if (!bidMatches(hay, bidAwardQuery)) return;
+      out.push(a);
+    });
+    var meta = '전체 ' + awards.length + '건' + (bidAwardMetroOnly ? ' · 수도권 ' + awards.filter(function (x) { return x.metro; }).length + '건 중 ' : ' 중 ') + out.length + '건 표시' + (bidAwardMetroOnly ? ' (수도권만)' : '') + ' · 개찰 최신순';
+    if (bidAwardMeta) bidAwardMeta.textContent = meta;
+    if (!out.length) {
+      bidAwardList.innerHTML = '<div class="bid-state"><strong>검색 결과가 없습니다</strong>검색어나 수도권 필터를 바꿔 보세요.</div>';
+      return;
+    }
+    var html = '';
+    out.forEach(function (a) {
+      html += '<article class="bid-card">' +
+        '<div class="bid-card-top">' +
+        bidChip(a.kind || '낙찰', 'tag-source') +
+        bidChip('개찰 ' + (a.openDate || ''), 'tag-reason') +
+        (a.metro ? bidChip('수도권', 'tag-region') : '') +
+        '</div>' +
+        '<h3 class="bid-card-title">' + esc(a.winner || '') + '</h3>' +
+        '<div class="bid-meta">상호 <b>' + esc(a.winner || '') + '</b> · 사업자번호 ' + esc(a.bizno || '미확인') + ' · 발주처 ' + esc(a.org || '') + '</div>' +
+        '<div class="bid-meta">' + esc(a.title || '') + '</div>' +
+        '<div class="bid-row"><span><span class="bid-k">낙찰금액</span> <span class="bid-v">' + esc(a.amount || '—') + '</span></span>' +
+        '<span><span class="bid-k">투찰률</span> <span class="bid-v">' + esc(a.rate || '—') + '</span></span>' +
+        '<span><span class="bid-k">참가사수</span> <span class="bid-v">' + esc(a.participants || '—') + '</span></span></div>' +
+        '<div class="bid-row"><span><span class="bid-k">개찰일</span> <span class="bid-v">' + esc(a.openDate || '—') + '</span></span>' +
+        '<span><span class="bid-k">지역</span> <span class="bid-v">' + esc(a.region || '—') + (a.regionDetail ? ' (' + esc(a.regionDetail) + ')' : '') + '</span></span></div>' +
+        '<div class="bid-row"><span><span class="bid-k">낙찰방법</span> <span class="bid-v">' + esc(a.method || '원문 확인') + '</span></span>' +
+        '<span><span class="bid-k">면허·자격</span> <span class="bid-v">' + esc(a.license || '원문 확인') + '</span></span></div>' +
+        '<div class="bid-row"><span><span class="bid-k">전화</span> <span class="bid-v">' + esc(a.phoneText || a.phone || '미확인') + '</span></span>' +
+        '<span><span class="bid-k">이메일</span> <span class="bid-v">' + esc(a.emailText || a.email || '미확인') + '</span></span></div>' +
+        '<div class="bid-row"><span><span class="bid-k">출처</span> ' + esc(a.source || '비드맵(나라장터 공공데이터) 낙찰결과') + '</span></div>' +
+        (a.noticeContact ? '<div class="bid-row"><span><span class="bid-k">공고 담당</span> ' + esc(a.noticeContact) + '</span></div>' : '') +
+        '<div class="bid-actions"><a class="bid-link primary" href="' + esc(a.url || '#') + '" target="_blank" rel="noopener noreferrer">공고 원문 ↗</a>' +
+        '<a class="bid-link green" href="' + esc(a.naverUrl || '#') + '" target="_blank" rel="noopener noreferrer">네이버 검색 ↗</a></div>' +
+        '</article>';
+    });
+    bidAwardList.innerHTML = html;
+  }
+
+  function renderBidTracked() {
+    if (!bidNoticeList) return;
+    var notices = (bidData && bidData.notices) || [];
+    var out = [];
+    notices.forEach(function (n) {
+      if (bidNoticeKeywordVal !== '전체' && n.keyword !== bidNoticeKeywordVal) return;
+      if (bidNoticeRegionVal !== '전체' && bidRegionBucket(n.region) !== bidNoticeRegionVal) return;
+      if (bidNoticeStatusVal === '대상' && n.status !== 'target') return;
+      if (bidNoticeStatusVal === '제외' && n.status !== 'excluded') return;
+      if (bidNoticeStatusVal === '신규' && !n.isNew) return;
+      var hay = [n.title, n.org, n.region, n.id, n.source, n.keyword, n.badge, n.reason].join(' ').toLowerCase();
+      if (!bidMatches(hay, bidNoticeQuery)) return;
+      out.push(n);
+    });
+    if (bidNoticeMeta) bidNoticeMeta.textContent = '전체 ' + notices.length + '건 중 ' + out.length + '건 표시' + (out.length !== notices.length ? ' (필터 적용)' : '');
+    if (!out.length) {
+      bidNoticeList.innerHTML = '<div class="bid-state"><strong>검색 결과가 없습니다</strong>검색어나 필터를 바꿔 보세요.</div>';
+      return;
+    }
+    var html = '';
+    out.forEach(function (n) {
+      var tags = (n.reasons || []).map(function (tag) { return bidChip(tag, bidReasonClass(tag)); }).join('');
+      html += '<article class="bid-card">' +
+        '<div class="bid-card-top">' +
+        (n.isNew ? bidChip('신규', 'tag-new') : '') +
+        (n.status === 'target' ? bidChip('입찰 대상', 'tag-new') : bidChip('제외', 'tag-etc')) +
+        bidChip(n.source || '', 'tag-source') +
+        bidChip(n.keyword || '', 'tag-reason') +
+        bidChip('마감 ' + (n.deadline || ''), 'tag-reason') +
+        '</div>' +
+        '<h3 class="bid-card-title">' + esc(n.title || '') + '</h3>' +
+        '<div class="bid-meta">' + esc(n.org || '') + ' · ' + esc(n.region || '') + ' · ' + esc(n.priceText || '추정가격 미공개') + '</div>' +
+        '<div class="bid-breakdown">' + tags + '</div>' +
+        (n.reason ? '<p class="bid-reason">' + esc(n.reason) + '</p>' : '') +
+        '<div class="bid-actions"><a class="bid-link primary" href="' + esc(n.url || '#') + '" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div>' +
+        '</article>';
+    });
+    bidNoticeList.innerHTML = html;
+  }
+
+  function renderBidReport(data) {
+    bidData = data || null;
+    if (!bidData || !bidData.summary) {
+      showBidState(BID_PREP_HTML);
+      return;
+    }
+    var sum = bidData.summary || {};
+    var updated = bidData.updatedAt || sum.updatedAt || '';
+    if (bidStateEl) bidStateEl.hidden = true;
+    if (bidUpdatedEl) {
+      bidUpdatedEl.textContent = '갱신 ' + bidShortTime(updated) + ' KST' + (bidData.nextCheck ? ' · 다음 점검 ' + bidData.nextCheck : '');
+      bidUpdatedEl.title = '갱신 ' + updated + (bidData.checkedAt ? ' · 추가확인 ' + bidData.checkedAt : '');
+    }
+    if (bidSumUpdated) bidSumUpdated.textContent = bidShortTime(updated);
+    if (bidSumTarget) bidSumTarget.textContent = (sum.targetCount != null ? sum.targetCount : (bidData.targets || []).length) + '건';
+    if (bidSumTracked) bidSumTracked.textContent = (sum.trackedCount != null ? sum.trackedCount : (bidData.notices || []).length) + '건';
+    if (bidSumAwards) bidSumAwards.textContent = (sum.awardCount != null ? sum.awardCount : (bidData.awards || []).length) + '건';
+    if (bidCondsEl) {
+      var conds = bidData.conditions || [];
+      bidCondsEl.innerHTML = conds.map(function (c) { return bidChip(c, 'tag-source'); }).join('');
+    }
+    var ct = document.getElementById('bidCountTargets');
+    var ca = document.getElementById('bidCountAwards');
+    var ck = document.getElementById('bidCountTracked');
+    if (ct) ct.textContent = String((bidData.targets || []).length);
+    if (ca) ca.textContent = String((bidData.awards || []).length);
+    if (ck) ck.textContent = String((bidData.notices || []).length);
+    renderBidTargets();
+    renderBidAwards();
+    renderBidTracked();
+    setBidTab(bidTab);
+  }
+
+  function loadBidReport(force) {
+    if (bidLoading) return;
+    if (bidData && !force) { renderBidReport(bidData); return; }
+    if (!sb) {
+      showBidState('<strong>인증 서버에 연결할 수 없습니다</strong>잠시 후 다시 시도해 주세요.<button type="button" class="bid-link secondary bid-state-btn" data-bid-reload>다시 불러오기</button>');
+      return;
+    }
+    bidLoading = true;
+    if (bidStateEl) { bidStateEl.hidden = false; }
+    showBidState('<strong>불러오는 중…</strong>조달 보고 데이터를 확인하고 있습니다.');
+    var request;
+    try {
+      request = sb.from('bid_reports')
+        .select('report_date,updated_at,payload')
+        .order('report_date', { ascending: false })
+        .limit(1);
+    } catch (err) {
+      bidLoading = false;
+      showBidState(bidErrorHtml(err));
+      return;
+    }
+    request.then(function (res) {
+      bidLoading = false;
+      if (res && res.error) { showBidState(bidErrorHtml(res.error)); return; }
+      var rows = (res && res.data) || [];
+      if (!rows.length) { showBidState(BID_PREP_HTML); return; }
+      var payload = rows[0] && rows[0].payload;
+      if (typeof payload === 'string') { try { payload = JSON.parse(payload); } catch (err) { payload = null; } }
+      if (!payload || !payload.summary) { showBidState(BID_PREP_HTML); return; }
+      bidData = payload;
+      renderBidReport(bidData);
+    }).catch(function (err) {
+      bidLoading = false;
+      showBidState(bidErrorHtml(err));
+    });
+  }
+
+  function openBidModal(trigger) {
+    if (!bidModal) return;
+    if (!isAdminUser()) {
+      showToast('관리자만 열람할 수 있습니다.');
+      return;
+    }
+    lastBidTrigger = trigger || null;
+    bidModal.hidden = false;
+    syncBodyLock();
+    if (bidData) renderBidReport(bidData);
+    else loadBidReport(false);
+  }
+
+  function closeBidModal(backToWork) {
+    if (!bidModal || bidModal.hidden) return;
+    bidModal.hidden = true;
+    syncBodyLock();
+    if (backToWork && btnWork && isAdminUser()) {
+      openWorkModal(btnWork);
+    } else if (lastBidTrigger && typeof lastBidTrigger.focus === 'function') {
+      lastBidTrigger.focus();
+    }
+    lastBidTrigger = null;
+  }
+
+  function bidGoHome() {
+    if (bidModal && !bidModal.hidden) bidModal.hidden = true;
+    if (workModal && !workModal.hidden) closeWorkModal();
+    syncBodyLock();
+    var root = document.documentElement;
+    root.style.scrollBehavior = '';
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
   }
 
   // ---------- 회원 전용 도매 단가표 (Supabase public.price_list + RLS) ----------
@@ -4991,6 +5537,46 @@
       return;
     }
 
+    var workBidBtn = e.target.closest('[data-work-bid]');
+    if (workBidBtn) {
+      var bidWasTrigger = btnWork || workBidBtn;
+      closeWorkModal();
+      openBidModal(bidWasTrigger);
+      return;
+    }
+
+    var bidTabBtn = e.target.closest('[data-bid-tab]');
+    if (bidTabBtn && bidModal && !bidModal.hidden) {
+      setBidTab(bidTabBtn.getAttribute('data-bid-tab'));
+      var bbTab = document.getElementById('bidBody');
+      if (bbTab) bbTab.scrollTop = 0;
+      return;
+    }
+
+    var bidGoTabBtn = e.target.closest('[data-bid-go-tab]');
+    if (bidGoTabBtn && bidModal && !bidModal.hidden) {
+      setBidTab(bidGoTabBtn.getAttribute('data-bid-go-tab'));
+      var bbGo = document.getElementById('bidBody');
+      if (bbGo) bbGo.scrollTop = 0;
+      return;
+    }
+
+    var bidReloadBtn = e.target.closest('[data-bid-reload]');
+    if (bidReloadBtn && bidModal && !bidModal.hidden) {
+      bidData = null;
+      loadBidReport(true);
+      return;
+    }
+
+    var closeBid = e.target.closest('[data-close-bid]');
+    if (closeBid && bidModal && !bidModal.hidden) { closeBidModal(false); return; }
+
+    var bidBackBtn = e.target.closest('[data-bid-back]');
+    if (bidBackBtn && bidModal && !bidModal.hidden) { closeBidModal(true); return; }
+
+    var bidHomeBtn = e.target.closest('[data-bid-home]');
+    if (bidHomeBtn && bidModal && !bidModal.hidden) { bidGoHome(); return; }
+
     var oauthBtn = e.target.closest('[data-oauth="kakao"]');
     if (oauthBtn) { startKakao(oauthBtn); return; }
 
@@ -5302,6 +5888,31 @@
   if (pcLogoutBtn) pcLogoutBtn.addEventListener('click', function () { doLogout(); });
 
   if (btnWork) btnWork.addEventListener('click', function () { openWorkModal(btnWork); });
+  if (bidAwardSearch) bidAwardSearch.addEventListener('input', function () {
+    bidAwardQuery = bidAwardSearch.value || '';
+    renderBidAwards();
+  });
+  if (bidAwardMetro) bidAwardMetro.addEventListener('click', function () {
+    bidAwardMetroOnly = bidAwardMetro.getAttribute('aria-pressed') !== 'true';
+    bidAwardMetro.setAttribute('aria-pressed', bidAwardMetroOnly ? 'true' : 'false');
+    renderBidAwards();
+  });
+  if (bidNoticeSearch) bidNoticeSearch.addEventListener('input', function () {
+    bidNoticeQuery = bidNoticeSearch.value || '';
+    renderBidTracked();
+  });
+  if (bidNoticeKeyword) bidNoticeKeyword.addEventListener('change', function () {
+    bidNoticeKeywordVal = bidNoticeKeyword.value || '전체';
+    renderBidTracked();
+  });
+  if (bidNoticeRegion) bidNoticeRegion.addEventListener('change', function () {
+    bidNoticeRegionVal = bidNoticeRegion.value || '전체';
+    renderBidTracked();
+  });
+  if (bidNoticeStatus) bidNoticeStatus.addEventListener('change', function () {
+    bidNoticeStatusVal = bidNoticeStatus.value || '전체';
+    renderBidTracked();
+  });
   if (pzoomIn) pzoomIn.addEventListener('click', function () { applyPriceZoom(priceZoomLevel + PRICE_ZOOM_STEP); });
   if (pzoomOut) pzoomOut.addEventListener('click', function () { applyPriceZoom(priceZoomLevel - PRICE_ZOOM_STEP); });
   if (pzoomReset) pzoomReset.addEventListener('click', function () { applyPriceZoom(1); });
@@ -5362,6 +5973,7 @@
     else if (leadModal && !leadModal.hidden) activeDialog = leadDialog;
     else if (adminModal && !adminModal.hidden) activeDialog = adminDialog;
     else if (workModal && !workModal.hidden) activeDialog = workDialog;
+    else if (bidModal && !bidModal.hidden) activeDialog = bidDialog;
     else if (priceZoomModal && !priceZoomModal.hidden) activeDialog = priceZoomDialog;
     else if (priceModal && !priceModal.hidden) activeDialog = priceDialog;
     else if (pwaModal && !pwaModal.hidden) activeDialog = pwaDialog;
@@ -5375,6 +5987,7 @@
       else if (leadModal && !leadModal.hidden) closeLeadModal();
       else if (adminModal && !adminModal.hidden) closeAdminModal();
       else if (workModal && !workModal.hidden) closeWorkModal();
+      else if (bidModal && !bidModal.hidden) closeBidModal(false);
       else if (priceZoomModal && !priceZoomModal.hidden) closePriceZoom();
       else if (priceModal && !priceModal.hidden) closePriceModal();
       else if (pwaModal && !pwaModal.hidden) pwaCloseGuide();
