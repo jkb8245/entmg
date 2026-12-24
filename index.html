@@ -2125,78 +2125,6 @@
   </div>
 </div>
 
-<!-- ===== 조달·입찰 데일리 보고 (관리자 전용 · Supabase public.bid_reports RLS 전용 테이블에서만 조회) ===== -->
-<div class="modal-layer bid-layer" id="bidModal" hidden>
-  <div class="modal-backdrop" data-close-bid></div>
-  <div class="modal modal-wide bid-modal" role="dialog" aria-modal="true" aria-labelledby="bidTitle">
-    <div class="bid-top">
-      <div class="bid-title-row">
-        <div>
-          <div class="bid-eyebrow">이앤티명지(주) · 관리자 전용 업무용</div>
-          <h2 id="bidTitle">조달·입찰 데일리 보고</h2>
-          <p class="bid-updated" id="bidUpdated">갱신 시각 불러오는 중…</p>
-        </div>
-        <button type="button" class="modal-close bid-close" data-close-bid aria-label="닫기">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-      <div class="bid-summary" id="bidSummary">
-        <div class="bid-sum"><span class="bid-sum-label">갱신 시각</span><span class="bid-sum-val is-time" id="bidSumUpdated">—</span></div>
-        <div class="bid-sum"><span class="bid-sum-label">입찰 대상(납품건)</span><span class="bid-sum-val" id="bidSumTarget">—</span></div>
-        <div class="bid-sum"><span class="bid-sum-label">참고 추적 공고</span><span class="bid-sum-val" id="bidSumTracked">—</span></div>
-        <div class="bid-sum"><span class="bid-sum-label">최근 낙찰업체</span><span class="bid-sum-val" id="bidSumAwards">—</span></div>
-      </div>
-      <div class="bid-conds" id="bidConds" aria-label="적용 조건"></div>
-      <div class="bid-tabs" role="tablist" aria-label="조달 보고 구분">
-        <button type="button" class="bid-tab" role="tab" id="bidTabTargets" data-bid-tab="targets" aria-selected="true" aria-controls="bidPaneTargets">🎯 입찰 대상<span class="bid-tab-sub">(납품건)</span> <span class="bid-tab-count" id="bidCountTargets">0</span></button>
-        <button type="button" class="bid-tab" role="tab" id="bidTabAwards" data-bid-tab="awards" aria-selected="false" aria-controls="bidPaneAwards" tabindex="-1">🏆 낙찰업체 정보 <span class="bid-tab-count" id="bidCountAwards">0</span></button>
-        <button type="button" class="bid-tab" role="tab" id="bidTabTracked" data-bid-tab="tracked" aria-selected="false" aria-controls="bidPaneTracked" tabindex="-1">📋 전체 추적 <span class="bid-tab-count" id="bidCountTracked">0</span></button>
-      </div>
-    </div>
-    <div class="bid-body" id="bidBody">
-      <div class="bid-state" id="bidState" role="status" aria-live="polite" hidden></div>
-      <section class="bid-pane" id="bidPaneTargets" role="tabpanel" aria-labelledby="bidTabTargets" hidden></section>
-      <section class="bid-pane" id="bidPaneAwards" role="tabpanel" aria-labelledby="bidTabAwards" hidden>
-        <div class="bid-toolbar">
-          <input type="search" class="bid-search" id="bidAwardSearch" placeholder="상호 · 공고명 · 발주처 · 지역 검색" autocomplete="off" enterkeyhint="search" aria-label="낙찰업체 검색">
-          <button type="button" class="bid-toggle" id="bidAwardMetro" aria-pressed="false">수도권만</button>
-        </div>
-        <p class="bid-result-meta" id="bidAwardMeta"></p>
-        <div id="bidAwardList"></div>
-      </section>
-      <section class="bid-pane" id="bidPaneTracked" role="tabpanel" aria-labelledby="bidTabTracked" hidden>
-        <div class="bid-toolbar">
-          <input type="search" class="bid-search" id="bidNoticeSearch" placeholder="공고명 · 발주처 · 지역 검색" autocomplete="off" enterkeyhint="search" aria-label="공고 검색">
-          <select class="bid-select" id="bidNoticeKeyword" aria-label="키워드 필터">
-            <option value="전체">키워드 전체</option>
-            <option value="냉난방기">냉난방기</option>
-            <option value="에어컨">에어컨</option>
-            <option value="제습기">제습기</option>
-          </select>
-          <select class="bid-select" id="bidNoticeRegion" aria-label="지역 필터">
-            <option value="전체">지역 전체</option>
-            <option value="수도권">수도권(서울·경기·인천)</option>
-            <option value="전국">지역제한 없음(전국)</option>
-            <option value="타지역">타지역</option>
-          </select>
-          <select class="bid-select" id="bidNoticeStatus" aria-label="상태 필터">
-            <option value="전체">상태 전체</option>
-            <option value="대상">입찰 대상(조건 충족)</option>
-            <option value="제외">제외(사유 있음)</option>
-            <option value="신규">신규 등장</option>
-          </select>
-        </div>
-        <p class="bid-result-meta" id="bidNoticeMeta"></p>
-        <div id="bidNoticeList"></div>
-      </section>
-    </div>
-    <div class="bid-navbar" role="group" aria-label="이동">
-      <button type="button" class="bid-navbtn bid-nav-back" data-bid-back>← 뒤로가기</button>
-      <button type="button" class="bid-navbtn bid-nav-home" data-bid-home>⌂ 처음으로</button>
-    </div>
-  </div>
-</div>
-
 <!-- ===== 홈 화면 추가 안내 모달 (2단계) ===== -->
 <div class="modal-layer" id="pwaModal" hidden>
   <div class="modal-backdrop" data-close-pwa></div>
@@ -3955,7 +3883,7 @@
   // ---------- 업무용 (사내 관리자 전용) ----------
   // 내부 바로가기 URL만 둡니다. ERP/스토어 비밀번호·API 키·매입원가 등 민감 정보는 절대 넣지 않습니다.
   var WORK_TOOLS = [
-    { no: '★', title: '조달·입찰 데일리 보고', desc: '관리자 전용 · 입찰 대상(납품건)·추천 투찰가·낙찰업체 정보 · 원문 링크', action: 'bid', go: '열기 →', cls: 'work-card-bid' },
+    { no: '★', title: '조달·입찰 데일리 보고', desc: '관리자 전용 · 부합률순 전체 공고 · 📦 납품건/🔧 설치건 구분 · 출처 링크 · 낙찰업체', href: './bid/', sameTab: true, go: '전체 페이지 →', cls: 'work-card-bid' },
     { no: '01', title: '캐리어 스펙 조회 (98종)', desc: '정격용량·배관·통신선 등 표준규격 확인 · 모델명뿐 아니라 키워드(예: 6평 벽걸이 냉전, 천장형 23평, 1등급)로도 50% 이상 매칭 검색', href: './spec/', go: '새 탭 ↗' },
     { no: '02', title: 'BimsERP (사내 ERP)', desc: '출하수금 전표·매출·수금 관리', href: 'https://bims.co.kr', go: '새 탭 ↗' },
     { no: '03', title: '네이버 스마트스토어센터', desc: '구리남양주총판 상품·주문 관리', href: 'https://sell.smartstore.naver.com', go: '새 탭 ↗' },
@@ -3979,10 +3907,8 @@
         '<span class="work-card-go" aria-hidden="true">' + esc(t.go) + '</span>';
       if (t.action === 'admin') {
         html += '<button type="button" class="work-card" data-work-admin>' + inner + '</button>';
-      } else if (t.action === 'bid') {
-        html += '<button type="button" class="work-card' + (t.cls ? ' ' + esc(t.cls) : '') + '" data-work-bid>' + inner + '</button>';
       } else {
-        html += '<a class="work-card" href="' + esc(t.href) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>';
+        html += '<a class="work-card' + (t.cls ? ' ' + esc(t.cls) : '') + '" href="' + esc(t.href) + '"' + (t.sameTab ? '' : ' target="_blank" rel="noopener noreferrer"') + '>' + inner + '</a>';
       }
     });
     workTools.innerHTML = html;

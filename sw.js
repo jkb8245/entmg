@@ -64,6 +64,12 @@ self.addEventListener('fetch', function (event) {
   // Supabase(로그인·인증·DB·Edge Function) 요청은 가로채지 않음 = 네트워크 전용, 캐시 없음
   if (isSupabaseRequest(url)) return;
 
+  // 조달·입찰 전체페이지(/bid/)는 캐시 예외 — 항상 최신본을 네트워크에서 직접 받는다
+  if (url.pathname === '/bid' || url.pathname.indexOf('/bid/') === 0) {
+    event.respondWith(fetch(request, { cache: 'no-store' }));
+    return;
+  }
+
   // 외부 CDN 등 다른 출처 요청도 가로채지 않음
   if (url.origin !== self.location.origin) return;
 
