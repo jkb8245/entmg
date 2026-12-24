@@ -72,19 +72,15 @@
   .state{margin:12px 0;padding:26px 14px;border:1px dashed #B9CBE0;border-radius:16px;background:#fff;color:#334155;font-size:14px;font-weight:700;text-align:center;line-height:1.6}
   .state strong{display:block;font-size:17px;font-weight:800;color:var(--blue-900);margin-bottom:4px}
   .state button{margin-top:12px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:13px 14px;margin:0 0 11px;box-shadow:0 4px 14px rgba(14,75,138,.055)}
+  /* ===== v15 카드 UI (샘플 카드 양식) ===== */
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 14px 13px;margin:0 0 12px;box-shadow:0 4px 14px rgba(14,75,138,.055)}
   .card[data-verdict="가능"]{border-color:#86EFAC;box-shadow:0 5px 16px rgba(22,163,74,.10)}
   .card[data-verdict="확인필요"]{border-color:#FCD34D}
   .card[data-verdict="불가"]{border-color:#E2E8F0}
-  .card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px}
-  .score{display:flex;align-items:baseline;gap:6px;min-width:0}
-  .score-num{font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.05;color:var(--blue-900);font-variant-numeric:tabular-nums}
-  .card[data-verdict="가능"] .score-num{color:#15803D}
-  .card[data-verdict="확인필요"] .score-num{color:#B45309}
-  .card[data-verdict="불가"] .score-num{color:#475569}
-  .score-label{font-size:11px;font-weight:800;color:#64748B;white-space:nowrap}
-  .badges{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
-  .badge{display:inline-flex;align-items:center;height:25px;padding:0 8px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap;border:1px solid transparent}
+  .card[data-status="done"]{border-color:#9DB9D6;box-shadow:0 5px 16px rgba(14,75,138,.10)}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:0 0 7px}
+  .badges{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-start;align-items:center}
+  .badge{display:inline-flex;align-items:center;min-height:25px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap;border:1px solid transparent;line-height:1.2}
   .badge-supply{background:#CCFBF1;color:#0F5F58;border-color:#5EEAD4}
   .badge-install{background:#FFEDD5;color:#9A3412;border-color:#FDBA74}
   .badge-ok{background:#DCFCE7;color:#166534;border-color:#86EFAC}
@@ -92,35 +88,83 @@
   .badge-no{background:#F1F5F9;color:#475569;border-color:#CBD5E1}
   .badge-new{background:#FEE2E2;color:#B91C1C;border-color:#FCA5A5}
   .badge-kw{background:#E1EEFB;color:var(--blue-900);border-color:#C7D8EA}
-  .bar{height:8px;border-radius:999px;background:#E2E8F0;overflow:hidden;margin:0 0 8px}
-  .bar-fill{display:block;height:100%;border-radius:999px;background:#64748B}
-  .bar-ok{background:#16A34A}.bar-warn{background:#F59E0B}.bar-no{background:#94A3B8}
-  .crit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 9px}
-  .crit-item{border-radius:9px;padding:4px 3px;text-align:center;border:1px solid #E2E8F0;background:#F8FAFC;line-height:1.25;min-width:0}
-  .crit-item .k{display:block;font-size:10px;font-weight:800;color:#64748B;white-space:nowrap}
-  .crit-item .v{display:block;font-size:11px;font-weight:800;white-space:nowrap}
-  .crit-ok{background:#F0FDF4;border-color:#BBF7D0}.crit-ok .v{color:#166534}
-  .crit-mid{background:#FFFBEB;border-color:#FDE68A}.crit-mid .v{color:#92400E}
-  .crit-fail{background:#F8FAFC;border-color:#CBD5E1}.crit-fail .v{color:#64748B}
-  .card-title{margin:0 0 4px;font-size:15.5px;font-weight:800;color:var(--blue-900);line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
-  .meta{margin:0 0 5px;font-size:12.5px;font-weight:700;color:#41546B;line-height:1.5}
-  .vline{margin:0 0 5px;padding:6px 9px;border-radius:9px;font-size:12.5px;font-weight:800;line-height:1.45}
+  /* 뚜렷한 상태 배지: 🏁 개찰완료 / 🔵 진행중 / ✅ 가능 / ⚠️ 확인필요 / ❌ 불가 */
+  .badge-status{min-height:28px;padding:2px 11px;font-size:12.5px;font-weight:900;letter-spacing:-.01em;box-shadow:0 2px 5px rgba(15,23,42,.10)}
+  .st-progress{background:#1D4ED8;color:#fff;border-color:#1D4ED8}
+  .st-done{background:#0B1F3A;color:#FFD166;border-color:#0B1F3A}
+  .st-ok{background:#15803D;color:#fff;border-color:#15803D}
+  .st-warn{background:#B45309;color:#fff;border-color:#B45309}
+  .st-no{background:#475569;color:#fff;border-color:#475569}
+  .card-title{margin:0 0 3px;font-size:16.5px;font-weight:900;color:var(--blue-900);line-height:1.38;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:anywhere}
+  .card-sub{margin:0 0 6px;font-size:12px;font-weight:700;color:#475569;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+  .vline{margin:0 0 5px;padding:6px 9px;border-radius:9px;font-size:12px;font-weight:800;line-height:1.45}
   .vline.v-ok{background:#ECFDF5;color:#166534}
   .vline.v-warn{background:#FFFBEB;color:#92400E}
   .vline.v-no{background:#F1F5F9;color:#475569}
-  .reason{margin:5px 0 0;padding:7px 9px;border-radius:9px;background:#F8FAFC;border:1px solid #E2E8F0;font-size:12px;color:#334155;font-weight:600;line-height:1.55}
-  .bidbox{margin:7px 0 4px;padding:9px 11px;border-radius:11px;background:#ECFDF5;border:1px solid #A7F3D0}
-  .bidbox .l{font-size:11.5px;font-weight:800;color:#065F46}
-  .bidbox .n{font-size:18px;font-weight:800;color:#064E3B}
-  .bidbox .f{font-size:11.5px;font-weight:700;color:#047857;margin-top:2px}
+  .reason{margin:5px 0 0;padding:6px 9px;border-radius:9px;background:#F8FAFC;border:1px solid #E2E8F0;font-size:12px;color:#334155;font-weight:600;line-height:1.5}
+  /* 핵심 금액 강조 박스 */
+  .moneybox{margin:8px 0 0;padding:10px;border-radius:13px;background:linear-gradient(180deg,#F3F8FE,#EAF3FB);border:1px solid #BFD9F2}
+  .moneybox.money-done{background:linear-gradient(180deg,#F1FBF4,#E8F8ED);border-color:#A7E3BC}
+  .money-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:7px;align-items:stretch}
+  .money-item{min-width:0;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.82);border:1px solid rgba(14,75,138,.13)}
+  .money-item .m-label{display:block;font-size:10.5px;font-weight:800;color:#475569;letter-spacing:.01em;line-height:1.3}
+  .money-item .m-value{display:block;font-size:19px;font-weight:900;letter-spacing:-.025em;color:var(--blue-900);line-height:1.24;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+  .money-item.money-main .m-value{font-size:22px}
+  .moneybox.money-done .money-item .m-value{color:#065F46}
+  .money-item .m-sub{display:block;font-size:11px;font-weight:700;color:#64748B;margin-top:1px}
+  .money-item .muted{font-size:13px;font-weight:700;color:#64748B}
+  .rate-pill{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;background:#15803D;color:#fff;font-size:11px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums}
+  .bidbox{margin:8px 0 0;padding:8px 10px;border-radius:11px;background:#ECFDF5;border:1px solid #A7F3D0}
+  .bidbox .l{font-size:11px;font-weight:800;color:#065F46;line-height:1.3}
+  .bidbox .n{font-size:19px;font-weight:900;color:#064E3B;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.3}
+  .bidbox .f{font-size:11px;font-weight:700;color:#047857;margin-top:2px;line-height:1.4}
+  .fitbox{margin:8px 0 0;padding:8px 9px;border-radius:11px;background:rgba(255,255,255,.78);border:1px solid rgba(14,75,138,.12)}
+  .fit-head{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+  .fit-score{font-size:22px;font-weight:900;color:var(--blue-900);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .card[data-verdict="가능"] .fit-score{color:#15803D}
+  .card[data-verdict="확인필요"] .fit-score{color:#B45309}
+  .card[data-verdict="불가"] .fit-score{color:#475569}
+  .fit-label{font-size:11px;font-weight:800;color:#475569}
+  .crit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .crit-item{border-radius:8px;padding:3px 2px;text-align:center;border:1px solid #E2E8F0;background:#F8FAFC;line-height:1.22;min-width:0}
+  .crit-item .k{display:block;font-size:9.5px;font-weight:800;color:#64748B;white-space:nowrap}
+  .crit-item .v{display:block;font-size:10.5px;font-weight:800;white-space:nowrap}
+  .crit-ok{background:#F0FDF4;border-color:#BBF7D0}.crit-ok .v{color:#166534}
+  .crit-mid{background:#FFFBEB;border-color:#FDE68A}.crit-mid .v{color:#92400E}
+  .crit-fail{background:#F8FAFC;border-color:#CBD5E1}.crit-fail .v{color:#64748B}
+  /* 2열 정돈 정보 영역 */
+  .info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 9px;margin:9px 0 0}
+  .info-cell{display:grid;grid-template-columns:76px minmax(0,1fr);gap:6px;align-items:start;padding:7px 9px;border-radius:10px;background:#F8FAFC;border:1px solid #E2E8F0;min-width:0}
+  .info-cell .i-label{font-size:10.5px;font-weight:800;color:#586B82;line-height:1.5;letter-spacing:-.01em}
+  .info-cell .i-val{font-size:12px;font-weight:700;color:#1E293B;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+  .info-cell .i-val b{font-weight:900;color:var(--blue-900)}
+  .info-cell .muted{color:#64748B;font-weight:600}
+  .dup-note{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#FEF2F2;border:1px solid #FCA5A5;border-left:5px solid #EF4444;color:#991B1B;font-size:12px;font-weight:800;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+  /* 눈에 띄는 물품명세서 박스 */
+  .specbox{margin:10px 0 0;padding:10px 11px 11px;border-radius:13px;background:#FFFBEB;border:1px solid #FDE68A;border-left:5px solid #F59E0B}
+  .specbox-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:14px;font-weight:900;color:var(--blue-900);margin:0 0 6px;line-height:1.3}
+  .specbox-head .spec-sum{font-size:10.5px;font-weight:800;color:#92400E;background:#FEF3C7;border:1px solid #FCD34D;border-radius:999px;padding:2px 8px;line-height:1.3}
+  .specbox ol{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+  .specbox li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:6px;align-items:start;font-size:12px;font-weight:700;color:#1E293B;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+  .spec-no{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:#F59E0B;color:#fff;font-size:10.5px;font-weight:900;line-height:1;margin-top:1px}
+  .spec-body b{color:var(--blue-900);font-weight:900}
+  .spec-body .dot{color:#B45309;font-weight:900}
+  .spec-carrier{display:inline-block;padding:1px 7px;border-radius:999px;background:#E1EEFB;border:1px solid #C7D8EA;color:var(--blue-900);font-size:10.5px;font-weight:800;line-height:1.45}
+  .spec-empty{font-size:12px;font-weight:700;color:#92400E;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+  .spec-scope{margin-top:7px;padding-top:6px;border-top:1px dashed #FCD34D;font-size:11.5px;font-weight:700;color:#78350F;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+  /* 출처 */
   .src-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px dashed #D7E3F0}
-  .src-badge{display:inline-flex;align-items:center;min-height:28px;padding:2px 9px;border-radius:8px;background:#E1EEFB;color:var(--blue-900);font-size:11.5px;font-weight:800;line-height:1.3}
+  .src-badge{display:inline-flex;align-items:center;min-height:26px;padding:2px 9px;border-radius:8px;background:#E1EEFB;color:var(--blue-900);font-size:11px;font-weight:800;line-height:1.3;word-break:keep-all}
+  /* 하단 큰 액션 버튼 2개 */
+  .card-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+  .card-actions.single{grid-template-columns:1fr}
   .btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 15px;border-radius:12px;border:1.5px solid var(--blue-900);background:var(--blue-900);color:#fff;font-size:13.5px;font-weight:800;text-decoration:none;white-space:nowrap;cursor:pointer;font-family:inherit}
   .btn-primary:hover{background:var(--blue-700)}
-  .btn-green{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid #0F766E;background:#0F766E;color:#fff;font-size:13.5px;font-weight:800;text-decoration:none;white-space:nowrap}
-  .award-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-  .award-actions .btn-primary{flex:1 1 150px}
-  .award-actions .btn-green{flex:0 1 auto}
+  .btn-green{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid #0F766E;background:#0F766E;color:#fff;font-size:13.5px;font-weight:800;text-decoration:none;white-space:nowrap;cursor:pointer;font-family:inherit}
+  .btn-green:hover{background:#115E59}
+  .btn-lg{flex-direction:column;min-height:56px;padding:7px 10px;border-radius:14px;font-size:14.5px;font-weight:900;letter-spacing:-.01em;white-space:normal;text-align:center;line-height:1.25;box-shadow:0 4px 10px rgba(14,75,138,.14)}
+  .btn-lg .btn-s{display:block;font-size:10.5px;font-weight:800;opacity:.88;letter-spacing:0;line-height:1.3}
+  .card-actions .btn-primary,.card-actions .btn-green{width:100%;min-height:56px}
   .toolbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
   .toolbar .search{flex:1 1 190px;margin:0}
   .toggle{min-height:44px;padding:0 13px;border-radius:11px;border:2px solid #1E3A5F;background:#fff;color:#0F172A;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
@@ -142,11 +186,14 @@
     .summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
     .sum span{font-size:16px}
     .maintab{font-size:12.5px;min-height:46px}
-    .score-num{font-size:25px}
-    .card{padding:12px 12px;border-radius:15px}
-    .card-title{font-size:14.5px}
-    .src-row{gap:6px}
-    .src-row .btn-primary{flex:1 1 160px}
+    .card{padding:12px 12px 12px;border-radius:16px}
+    .card-title{font-size:15.5px}
+    .info-grid{grid-template-columns:1fr}
+    .info-cell{grid-template-columns:74px minmax(0,1fr)}
+    .money-item.money-main .m-value{font-size:20px}
+    .card-actions{grid-template-columns:1fr}
+    .btn-lg{min-height:52px}
+    .card-actions .btn-primary,.card-actions .btn-green{min-height:52px}
   }
   @media (max-width:360px){
     .crit{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -584,6 +631,151 @@
       return matchesQuery(hay, listQuery);
     });
   }
+  // ---------- v15 카드 UI 도우미 ----------
+  function txt(v) { return String(v == null ? '' : v).trim(); }
+  function escMultiline(v) { return esc(v).replace(/\r?\n/g, '<br>'); }
+  function sourceSiteName(src) {
+    var s = String(src || '');
+    if (/비드맵|나라장터/.test(s)) return '비드맵';
+    if (/K-아파트|K-APT/i.test(s)) return 'K-아파트';
+    if (/LH/i.test(s)) return 'LH e-Bid';
+    if (/D2B|국방/.test(s)) return '국방전자조달 D2B';
+    if (/S2B|학교장터/.test(s)) return '학교장터 S2B';
+    return s || '공고 원문';
+  }
+  function estimateInfo(pt) {
+    var s = String(pt || '').replace(/,/g, '');
+    var m = s.match(/추정\s*([0-9]+(?:\.[0-9]+)?)\s*(억|만)/);
+    if (!m) return null;
+    var v = Number(m[1]) * (m[2] === '억' ? 100000000 : 10000);
+    if (!isFinite(v) || v <= 0) return null;
+    var sub = /부가세\s*별도|VAT\s*별도/i.test(s) ? 'VAT 별도' : '';
+    return { value: numText(Math.round(v)) + '원', sub: sub };
+  }
+  function regionLimitText(r) {
+    var s = txt(r);
+    if (!s) return '지역제한 미확인';
+    if (/전국|제한\s*없음/.test(s)) return '지역제한 없음';
+    return '지역제한 ' + s;
+  }
+  function infoCell(label, valHtml) {
+    return '<div class="info-cell"><span class="i-label">' + esc(label) + '</span><span class="i-val">' + valHtml + '</span></div>';
+  }
+  function specRowHtml(sp, i) {
+    if (sp == null) return '';
+    var no = '<span class="spec-no" aria-hidden="true">' + (i + 1) + '</span>';
+    if (typeof sp === 'string' || typeof sp === 'number') {
+      return '<li>' + no + '<span class="spec-body">' + esc(sp) + '</span></li>';
+    }
+    var sp2 = sp || {};
+    if (typeof sp2 === 'string') return '<li>' + no + '<span class="spec-body">' + esc(sp2) + '</span></li>';
+    var pos = txt(sp2.pos || sp2.location || sp2.place || sp2.room);
+    var type = txt(sp2.type || sp2.kind || sp2.spec);
+    var cap = txt(sp2.capacity);
+    if (!cap) {
+      var cparts = [];
+      if (txt(sp2.cool || sp2.cooling)) cparts.push('냉방 ' + txt(sp2.cool || sp2.cooling));
+      if (txt(sp2.heat || sp2.heating)) cparts.push('난방 ' + txt(sp2.heat || sp2.heating));
+      cap = cparts.join(' / ');
+    }
+    var qtyRaw = sp2.qty != null ? String(sp2.qty).trim() : '';
+    var qty = qtyRaw ? (/대$/.test(qtyRaw) ? qtyRaw : qtyRaw + '대') : '';
+    var carrier = txt(sp2.carrier || sp2.carrierCandidate || sp2.carrierModel);
+    var segs = [];
+    if (pos) segs.push('<b>' + esc(pos) + '</b>');
+    if (type) segs.push(esc(type));
+    if (cap) segs.push(esc(cap));
+    if (qty) segs.push('<b>' + esc(qty) + '</b>');
+    var body = segs.join(' <span class="dot">·</span> ');
+    if (carrier) body += ' <span class="spec-carrier">캐리어 동급 후보: ' + esc(carrier) + '</span>';
+    return '<li>' + no + '<span class="spec-body">' + body + '</span></li>';
+  }
+  function specBox(item) {
+    var it = item || {};
+    var specs = Array.isArray(it.specs) ? it.specs.filter(function (x) { return x != null && x !== ''; }) : [];
+    var summary = txt(it.specSummary);
+    var scope = txt(it.workScope || it.work);
+    var hasSpecs = specs.length > 0;
+    var html = '<div class="specbox"><div class="specbox-head"><span>📋 물품명세서</span>' +
+      (hasSpecs && summary ? '<span class="spec-sum">' + esc(summary) + '</span>' : '') + '</div>';
+    if (hasSpecs) {
+      html += '<ol>';
+      for (var i = 0; i < specs.length; i++) html += specRowHtml(specs[i], i);
+      html += '</ol>';
+    } else if (summary) {
+      html += '<div class="spec-empty">' + escMultiline(summary) + '</div>';
+    } else {
+      html += '<div class="spec-empty">상세 물품명세서: 공고 원문에서 확인</div>';
+    }
+    if (scope) html += '<div class="spec-scope">작업 범위: ' + esc(scope) + '</div>';
+    html += '</div>';
+    return html;
+  }
+  function actionsHtml(primaryUrl, sourceName, naverUrl) {
+    var html = '<div class="card-actions' + (naverUrl ? '' : ' single') + '">';
+    html += '<a class="btn-primary btn-lg" href="' + esc(primaryUrl || '#') + '" target="_blank" rel="noopener noreferrer"><span>공고 원문 열기 ↗</span>' +
+      (sourceName ? '<span class="btn-s">' + esc(sourceName) + '</span>' : '') + '</a>';
+    if (naverUrl) {
+      html += '<a class="btn-green btn-lg" href="' + esc(naverUrl) + '" target="_blank" rel="noopener noreferrer"><span>네이버 업체 검색 ↗</span><span class="btn-s">상호로 검색</span></a>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  // 진행 중 공고: 핵심 금액 박스(추정가격/기초금액 + 추천 투찰가 + 조건 부합률)
+  function noticeMoneyBox(n, m) {
+    var priceVal = txt(n.priceText) || (n.price != null && n.price !== '' && isFinite(Number(n.price)) ? numText(n.price) + '원' : '');
+    var baseVal = txt(n.basePriceText) || (n.basePrice != null && n.basePrice !== '' && isFinite(Number(n.basePrice)) ? numText(n.basePrice) + '원' : '');
+    var recText = txt(n.recommendedBidText) || (n.recommendedBid != null && n.recommendedBid !== '' ? numText(n.recommendedBid) + '원' : '');
+    var html = '<div class="moneybox">';
+    if (priceVal || baseVal) {
+      html += '<div class="money-row">';
+      html += '<div class="money-item money-main"><span class="m-label">추정가격</span><span class="m-value">' + (priceVal ? esc(priceVal) : '<span class="muted">미공개</span>') + '</span></div>';
+      if (baseVal) html += '<div class="money-item"><span class="m-label">기초금액</span><span class="m-value">' + esc(baseVal) + '</span></div>';
+      html += '</div>';
+    }
+    if (recText || txt(n.bidFormula)) {
+      html += '<div class="bidbox"><div class="l">추천 투찰가</div><div class="n">' + esc(recText || '원문 확인 필요') + '</div>' +
+        (txt(n.bidFormula) ? '<div class="f">계산식: ' + esc(n.bidFormula) + '</div>' : '') + '</div>';
+    }
+    html += '<div class="fitbox">' +
+      '<div class="fit-head"><span class="fit-score">' + m.total + '%</span><span class="fit-label">이앤티명지 조건 부합률</span></div>' +
+      '<div class="crit">' +
+        critItem('지역', m.region) + critItem('금액', m.amount) + critItem('조건', m.cond) + critItem('납품', m.type) +
+      '</div></div>';
+    html += '</div>';
+    return html;
+  }
+
+  // 진행 중 공고: 2열 정돈 정보 영역
+  function noticeInfoGrid(n) {
+    var cells = [];
+    var deadline = txt(n.deadline);
+    cells.push(infoCell('입찰기간 / 개찰', deadline ? '입찰 마감 <b>' + esc(deadline) + '</b>' : '<span class="muted">원문 확인</span>'));
+    var cond = [
+      esc(txt(n.method) || '낙찰방법 원문 확인'),
+      esc(txt(n.license) || '면허/자격 원문 확인'),
+      esc(regionLimitText(n.region))
+    ];
+    if (txt(n.participants)) cond.push('참가사수 ' + esc(n.participants));
+    cells.push(infoCell('입찰 조건', cond.join(' · ')));
+    var contact = txt(n.noticeContact || n.contact);
+    cells.push(infoCell('발주처 담당', contact ? esc(contact) : '<span class="muted">원문 확인</span>'));
+    if (txt(n.winner)) {
+      var wp = ['<b>' + esc(n.winner) + '</b>'];
+      wp.push('대표 ' + esc(txt(n.ceo) || '미확인'));
+      wp.push('사업자번호 ' + esc(txt(n.bizno) || '미확인'));
+      cells.push(infoCell('낙찰업체', wp.join(' · ')));
+    }
+    if (txt(n.address) || txt(n.industry)) {
+      cells.push(infoCell('주소 / 업종', [esc(txt(n.address)), esc(txt(n.industry))].filter(Boolean).join(' · ')));
+    }
+    if (txt(n.phone) || txt(n.phoneText) || txt(n.email) || txt(n.emailText)) {
+      cells.push(infoCell('업체 전화 / 이메일', '전화 ' + esc(txt(n.phoneText) || txt(n.phone) || '미확인') + ' · 이메일 ' + esc(txt(n.emailText) || txt(n.email) || '미확인')));
+    }
+    return '<div class="info-grid">' + cells.join('') + '</div>';
+  }
+
   function listCard(item) {
     var n = item.raw, m = item.m;
     var isSupply = m.type.kind === 'supply';
@@ -591,43 +783,31 @@
       ? '<span class="badge badge-supply">📦 납품건</span>'
       : '<span class="badge badge-install">🔧 냉난방기 설치건</span>';
     var verdictBadge = m.verdict === '가능'
-      ? '<span class="badge badge-ok">✅ 가능</span>'
-      : (m.verdict === '확인필요' ? '<span class="badge badge-warn">⚠️ 확인필요</span>' : '<span class="badge badge-no">❌ 불가</span>');
-    var extra = '';
-    if (n.isNew) extra += '<span class="badge badge-new">신규</span>';
-    if (n.keyword) extra += '<span class="badge badge-kw">' + esc(n.keyword) + '</span>';
-    if (item.target) extra += '<span class="badge badge-ok">입찰 대상</span>';
-    var metaParts = [];
-    metaParts.push(esc(n.org || '발주처 미표기'));
-    metaParts.push(esc(n.region || '지역 미확인'));
-    metaParts.push(esc(n.priceText || (n.price != null ? numText(n.price) + '원' : '추정가격 미공개')));
-    metaParts.push('마감 ' + esc(n.deadline || '원문 확인'));
-    var bidBox = '';
-    if (n.recommendedBidText || n.recommendedBid != null || n.bidFormula) {
-      var rec = n.recommendedBidText || (n.recommendedBid != null ? numText(n.recommendedBid) + '원' : '원문 확인 필요');
-      bidBox = '<div class="bidbox"><div class="l">추천 투찰가</div><div class="n">' + esc(rec) + '</div>' +
-        (n.bidFormula ? '<div class="f">계산식: ' + esc(n.bidFormula) + '</div>' : '') + '</div>';
-    }
-    return '<article class="card" data-verdict="' + esc(m.verdict) + '" data-type="' + m.type.kind + '" data-total="' + m.total + '">' +
-      '<div class="card-head">' +
-        '<div class="score"><span class="score-num">' + m.total + '%</span><span class="score-label">조건 부합률</span></div>' +
-        '<div class="badges">' + typeBadge + verdictBadge + extra + '</div>' +
-      '</div>' +
-      '<div class="bar"><span class="bar-fill bar-' + m.verdictCls + '" style="width:' + m.total + '%"></span></div>' +
-      '<div class="crit">' +
-        critItem('지역', m.region) + critItem('금액', m.amount) + critItem('조건', m.cond) + critItem('납품', m.type) +
-      '</div>' +
-      '<h3 class="card-title">' + esc(n.title || '') + '</h3>' +
-      '<div class="meta">' + metaParts.join(' · ') + '</div>' +
-      '<div class="vline v-' + m.verdictCls + '">' + (m.verdict === '가능' ? '✅ 가능 — ' : (m.verdict === '확인필요' ? '⚠️ 확인필요 — ' : '❌ 불가 — ')) + esc(m.verdictReason) + '</div>' +
+      ? '<span class="badge badge-status st-ok">✅ 가능</span>'
+      : (m.verdict === '확인필요' ? '<span class="badge badge-status st-warn">⚠️ 확인필요</span>' : '<span class="badge badge-status st-no">❌ 불가</span>');
+    var badges = '<span class="badge badge-status st-progress">🔵 진행중</span>' + verdictBadge + typeBadge;
+    if (n.isNew) badges += '<span class="badge badge-new">신규</span>';
+    if (n.keyword) badges += '<span class="badge badge-kw">' + esc(n.keyword) + '</span>';
+    if (item.target) badges += '<span class="badge badge-ok">입찰 대상</span>';
+    var subParts = [esc(txt(n.org) || '발주처 미표기'), esc(txt(n.id) || '공고번호 미확인')];
+    if (txt(n.keyword)) subParts.push(esc(n.keyword));
+    var vline = '<div class="vline v-' + m.verdictCls + '">' + (m.verdict === '가능' ? '✅ 가능 — ' : (m.verdict === '확인필요' ? '⚠️ 확인필요 — ' : '❌ 불가 — ')) + esc(m.verdictReason) + '</div>';
+    var dup = txt(n.dupNote) || txt(n.note);
+    return '<article class="card" data-verdict="' + esc(m.verdict) + '" data-type="' + m.type.kind + '" data-status="open" data-total="' + m.total + '" data-id="' + esc(txt(n.id)) + '">' +
+      '<div class="card-head"><div class="badges">' + badges + '</div></div>' +
+      '<h3 class="card-title">' + esc(txt(n.title) || '공고명 미확인') + '</h3>' +
+      '<p class="card-sub">' + subParts.join(' · ') + '</p>' +
+      vline +
       (n.reason ? '<p class="reason">' + esc(n.reason) + '</p>' : '') +
-      bidBox +
-      '<div class="src-row">' +
-        '<span class="src-badge">출처: ' + esc(sourceLabel(n.source)) + '</span>' +
-        '<a class="btn-primary" href="' + esc(n.url || '#') + '" target="_blank" rel="noopener noreferrer">공고 원문 열기 ↗</a>' +
-      '</div>' +
+      noticeMoneyBox(n, m) +
+      noticeInfoGrid(n) +
+      (dup ? '<div class="dup-note">⚠️ ' + esc(dup) + '</div>' : '') +
+      specBox(n) +
+      '<div class="src-row"><span class="src-badge">출처: ' + esc(sourceLabel(n.source)) + '</span></div>' +
+      actionsHtml(n.url, sourceSiteName(n.source), '') +
     '</article>';
   }
+
   function renderList() {
     var all = listItems();
     var shown = filteredList(all);
@@ -646,13 +826,91 @@
     shown.forEach(function (item) { html += listCard(item); });
     box.innerHTML = html;
   }
+
+  // 낙찰업체 카드(샘플 카드 양식): 🏁 개찰완료 · 낙찰가/투찰률 · 입찰조건 · 담당 · 업체 · 물품명세서 · 원문/네이버
+  function awardMoneyBox(a) {
+    var amount = txt(a.amount) || '미확인';
+    var rate = txt(a.rate);
+    var est = estimateInfo(a.priceText);
+    var html = '<div class="moneybox money-done"><div class="money-row">';
+    html += '<div class="money-item money-main"><span class="m-label">낙찰가</span><span class="m-value">' + esc(amount) + '</span>' +
+      (rate && rate !== '미확인' ? '<span class="rate-pill">투찰률 ' + esc(rate) + '</span>' : '') + '</div>';
+    html += '<div class="money-item"><span class="m-label">추정가격</span>' +
+      (est ? '<span class="m-value">' + esc(est.value) + '</span>' + (est.sub ? '<span class="m-sub">' + esc(est.sub) + '</span>' : '') : '<span class="m-value"><span class="muted">원문 확인</span></span>') +
+      '</div>';
+    html += '</div></div>';
+    return html;
+  }
+  function awardInfoGrid(a) {
+    var cells = [];
+    // 입찰기간 / 개찰
+    var period = txt(a.bidPeriod);
+    var open = txt(a.awardedAt) || txt(a.openDateText) || txt(a.openDate);
+    var openParts = [];
+    if (period) openParts.push('입찰기간 ' + esc(period));
+    if (open) openParts.push(esc(open));
+    cells.push(infoCell('입찰기간 / 개찰', openParts.length ? openParts.join(' · ') : '<span class="muted">원문 확인</span>'));
+    // 입찰 조건: 낙찰방법 · 면허/자격 · 지역제한 · 참가사수
+    var rd = txt(a.regionDetail);
+    var regionTxt;
+    if (rd) regionTxt = /제한\s*없음|전국/.test(rd) ? ('지역제한 없음' + (/전국/.test(rd) ? '(전국)' : '')) : '지역제한 ' + esc(rd);
+    else regionTxt = '지역 ' + esc(txt(a.region) || '미확인');
+    var licText = txt(a.license);
+    if (/^[-—–]/.test(licText)) licText = licText.replace(/^[-—–]\s*/, '');
+    var cond = [
+      esc(txt(a.method) || '낙찰방법 원문 확인'),
+      esc(licText || '면허/자격 원문 확인'),
+      regionTxt,
+      '참가 ' + esc(txt(a.participants) || '미확인')
+    ];
+    cells.push(infoCell('입찰 조건', cond.join(' · ')));
+    // 발주처 담당
+    var nc = txt(a.noticeContact || a.contact);
+    cells.push(infoCell('발주처 담당', nc ? esc(nc) : '<span class="muted">원문 확인</span>'));
+    // 낙찰업체
+    var wp = ['<b>' + esc(txt(a.winner) || '미확인') + '</b>'];
+    wp.push('대표 ' + esc(txt(a.ceo) || '미확인'));
+    wp.push('사업자번호 ' + esc(txt(a.bizno) || '미확인'));
+    cells.push(infoCell('낙찰업체', wp.join(' · ')));
+    // 주소 / 업종 (있으면 표시)
+    var addr = txt(a.address), ind = txt(a.industry);
+    if (addr || ind) cells.push(infoCell('주소 / 업종', [esc(addr), esc(ind)].filter(Boolean).join(' · ')));
+    // 업체 전화 / 이메일 (미확인 명시)
+    var ph = txt(a.phoneText) || txt(a.phone) || '미확인';
+    var em = txt(a.emailText) || txt(a.email) || '미확인';
+    cells.push(infoCell('업체 전화 / 이메일', '전화 ' + esc(ph) + ' · 이메일 ' + esc(em)));
+    return '<div class="info-grid">' + cells.join('') + '</div>';
+  }
+  function awardCard(a) {
+    var od = txt(a.openDateText) || txt(a.openDate);
+    var badges = '<span class="badge badge-status st-done">🏁 개찰완료</span>';
+    if (txt(a.kind)) badges += '<span class="badge badge-kw">' + esc(a.kind) + '</span>';
+    if (a.metro) badges += '<span class="badge badge-ok">수도권</span>';
+    if (od) badges += '<span class="badge badge-no">개찰 ' + esc(od) + '</span>';
+    var sub = [esc(txt(a.org) || '발주처 미표기'), esc(txt(a.bidno) || txt(a.id) || '공고번호 미확인')];
+    if (txt(a.kind)) sub.push(esc(a.kind) + '·낙찰결과');
+    var naverUrl = txt(a.naverUrl) || ('https://search.naver.com/search.naver?query=' + encodeURIComponent(((txt(a.winner) || '') + ' ' + (txt(a.region) || '')).trim()));
+    var dup = txt(a.dupNote) || txt(a.note);
+    return '<article class="card card-award" data-status="done" data-winner="' + esc(txt(a.winner)) + '" data-id="' + esc(txt(a.id) || txt(a.bidno)) + '">' +
+      '<div class="card-head"><div class="badges">' + badges + '</div></div>' +
+      '<h3 class="card-title">' + esc(txt(a.title) || '공고명 미확인') + '</h3>' +
+      '<p class="card-sub">' + sub.join(' · ') + '</p>' +
+      awardMoneyBox(a) +
+      awardInfoGrid(a) +
+      (dup ? '<div class="dup-note">⚠️ ' + esc(dup) + '</div>' : '') +
+      specBox(a) +
+      '<div class="src-row"><span class="src-badge">출처: ' + esc(sourceLabel(a.source || '비드맵(나라장터 공공데이터) 낙찰결과')) + '</span></div>' +
+      actionsHtml(a.url, sourceSiteName(a.source || '비드맵'), naverUrl) +
+    '</article>';
+  }
+
   function renderAwards() {
     var p = currentPayload || {};
     var awards = p.awards || [];
     var out = [];
     awards.forEach(function (a) {
       if (awardMetroOnly && !a.metro) return;
-      var hay = [a.winner, a.title, a.org, a.region, a.regionDetail, a.bizno, a.method, a.license, a.openDate, a.source].join(' ').toLowerCase();
+      var hay = [a.winner, a.ceo, a.title, a.org, a.region, a.regionDetail, a.bizno, a.method, a.license, a.openDate, a.openDateText, a.source, a.address, a.industry].join(' ').toLowerCase();
       if (!matchesQuery(hay, awardQuery)) return;
       out.push(a);
     });
@@ -665,29 +923,7 @@
       return;
     }
     var html = '';
-    out.forEach(function (a) {
-      html += '<article class="card">' +
-        '<div class="card-head"><div class="badges">' +
-          (a.kind ? '<span class="badge badge-kw">' + esc(a.kind) + '</span>' : '') +
-          (a.openDate ? '<span class="badge badge-no">개찰 ' + esc(a.openDate) + '</span>' : '') +
-          (a.metro ? '<span class="badge badge-ok">수도권</span>' : '') +
-        '</div></div>' +
-        '<h3 class="card-title">' + esc(a.winner || '') + '</h3>' +
-        '<div class="meta">상호 <b>' + esc(a.winner || '') + '</b> · 사업자번호 ' + esc(a.bizno || '미확인') + ' · 발주처 ' + esc(a.org || '') + '</div>' +
-        '<div class="meta">' + esc(a.title || '') + '</div>' +
-        '<div class="meta">낙찰금액 <b>' + esc(a.amount || '—') + '</b> · 투찰률 <b>' + esc(a.rate || '—') + '</b> · 참가사수 <b>' + esc(a.participants || '—') + '</b></div>' +
-        '<div class="meta">지역 ' + esc(a.region || '—') + (a.regionDetail ? ' (' + esc(a.regionDetail) + ')' : '') + ' · 낙찰방법 ' + esc(a.method || '원문 확인') + '</div>' +
-        '<div class="meta">면허·자격 ' + esc(a.license || '원문 확인') + ' · 전화 ' + esc(a.phoneText || a.phone || '미확인') + ' · 이메일 ' + esc(a.emailText || a.email || '미확인') + '</div>' +
-        (a.noticeContact ? '<div class="meta">공고 담당 ' + esc(a.noticeContact) + '</div>' : '') +
-        '<div class="src-row">' +
-          '<span class="src-badge">출처: ' + esc(sourceLabel(a.source || '비드맵(나라장터 공공데이터) 낙찰결과')) + '</span>' +
-          '<span class="award-actions">' +
-            '<a class="btn-primary" href="' + esc(a.url || '#') + '" target="_blank" rel="noopener noreferrer">공고 원문 ↗</a>' +
-            '<a class="btn-green" href="' + esc(a.naverUrl || '#') + '" target="_blank" rel="noopener noreferrer">네이버 검색 ↗</a>' +
-          '</span>' +
-        '</div>' +
-      '</article>';
-    });
+    out.forEach(function (a) { html += awardCard(a); });
     box.innerHTML = html;
   }
   function setTab(name) {
