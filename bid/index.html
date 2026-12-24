@@ -354,7 +354,7 @@
   // ===== 공개 설정 (공개용 publishable 키만 사용 · 비밀 키 없음) =====
   var SUPABASE_URL = 'https://zvsufyoeslaupprpivgg.supabase.co';
   var SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_0vSo-QsS5gpYxzRuo5CBvA_UV4OBs3T';
-  var ADMIN_EMAIL = 'jkb8245@gmail.com';
+  var ADMIN_EMAILS = ['jkb8245@gmail.com', 'ddkong5@naver.com'];
   var AUTH_KEY = 'sb-zvsufyoeslaupprpivgg-auth-token';
   var PROFILE_CACHE_KEY = 'entmg_profile_meta';
   var LAST_ACTIVITY_KEY = 'entmg_last_activity';
@@ -422,7 +422,7 @@
     var exp = Number(s.expires_at || 0);
     return !!(s.refresh_token || (exp > 0 && exp * 1000 > Date.now()));
   }
-  function isAdminEmail(email) { return String(email || '').trim().toLowerCase() === ADMIN_EMAIL; }
+  function isAdminEmail(email) { return ADMIN_EMAILS.indexOf(String(email || '').trim().toLowerCase()) !== -1; }
   function readLastActivity() {
     try {
       var raw = window.localStorage.getItem(LAST_ACTIVITY_KEY);

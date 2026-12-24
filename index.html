@@ -1175,7 +1175,7 @@
   var AUTH_KEY = 'sb-zvsufyoeslaupprpivgg-auth-token';
   var PROFILE_CACHE_KEY = 'entmg_profile_meta';
   var LAST_ACTIVITY_KEY = 'entmg_last_activity';
-  var ADMIN_EMAIL = 'jkb8245@gmail.com'; // 화면 전환용 판별(실제 데이터는 Supabase JWT·RLS가 검증)
+  var ADMIN_EMAILS = ['jkb8245@gmail.com', 'ddkong5@naver.com']; // 화면 전환용 판별(실제 데이터는 Supabase JWT·RLS가 검증)
   var IDLE_TIMEOUT_MS = 15 * 60 * 1000; // 15분 무활동 자동 로그아웃
   var root = document.documentElement;
 
@@ -1183,7 +1183,7 @@
     try { return raw ? JSON.parse(raw) : null; } catch (err) { return null; }
   }
   function isAdminEmail(email) {
-    return String(email || '').trim().toLowerCase() === ADMIN_EMAIL;
+    return ADMIN_EMAILS.indexOf(String(email || '').trim().toLowerCase()) !== -1;
   }
   function readStoredSession() {
     try {
@@ -2173,7 +2173,7 @@
   var SUPABASE_URL = 'https://zvsufyoeslaupprpivgg.supabase.co';
   var SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_0vSo-QsS5gpYxzRuo5CBvA_UV4OBs3T';
   // 관리자 화면 즉시 전환용 이메일 기준(데이터 접근은 계속 서버 JWT·RLS가 검증: profiles.role=admin / bid_reports JWT email)
-  var ADMIN_EMAIL = 'jkb8245@gmail.com';
+  var ADMIN_EMAILS = ['jkb8245@gmail.com', 'ddkong5@naver.com'];
   var NAVER_AUTH_URL = SUPABASE_URL + '/functions/v1/smart-task';
   var NAVER_ERROR_MESSAGES = {
     access_denied: '네이버 로그인이 취소되었습니다.',
@@ -3036,7 +3036,7 @@
   }
 
   function isAdminEmail(email) {
-    return String(email || '').trim().toLowerCase() === ADMIN_EMAIL;
+    return ADMIN_EMAILS.indexOf(String(email || '').trim().toLowerCase()) !== -1;
   }
 
   function isAdminSessionEmail(session) {
