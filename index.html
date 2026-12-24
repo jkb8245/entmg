@@ -11,6 +11,12 @@
 <title>이앤티명지(주) | 캐리어 구리·남양주 총판 · 캐리어구리 · 구리캐리어 설치</title>
 <link rel="canonical" href="https://entmg.co.kr/">
 <meta name="naver-site-verification" content="9c5b6a3d820a2df87bb95b60b507245ca5a5f3f6" />
+<!-- v14: 관리자 로그인 속도 — Supabase CDN·Auth 서버 조기 연결 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://zvsufyoeslaupprpivgg.supabase.co" crossorigin>
+<link rel="dns-prefetch" href="https://zvsufyoeslaupprpivgg.supabase.co">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" as="script">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="이앤티명지(주)">
 <meta property="og:locale" content="ko_KR">
@@ -1169,11 +1175,15 @@
   var AUTH_KEY = 'sb-zvsufyoeslaupprpivgg-auth-token';
   var PROFILE_CACHE_KEY = 'entmg_profile_meta';
   var LAST_ACTIVITY_KEY = 'entmg_last_activity';
+  var ADMIN_EMAIL = 'jkb8245@gmail.com'; // 화면 전환용 판별(실제 데이터는 Supabase JWT·RLS가 검증)
   var IDLE_TIMEOUT_MS = 15 * 60 * 1000; // 15분 무활동 자동 로그아웃
   var root = document.documentElement;
 
   function readJsonRaw(raw) {
     try { return raw ? JSON.parse(raw) : null; } catch (err) { return null; }
+  }
+  function isAdminEmail(email) {
+    return String(email || '').trim().toLowerCase() === ADMIN_EMAIL;
   }
   function readStoredSession() {
     try {
@@ -1225,6 +1235,7 @@
   var pendingText = document.getElementById('authPendingText');
   var btnAdmin = document.getElementById('btnAdmin');
   var btnLogout = document.getElementById('btnLogout');
+  var btnWork = document.getElementById('btnWork');
   if (!guest || !member) return;
 
   function showPending() {
@@ -1248,7 +1259,7 @@
     var md = user.user_metadata || {};
     var name = (cached && cached.name) || md.name || md.full_name || md.nickname || (user.email ? String(user.email).split('@')[0] : '') || '회원';
     var approved = cached ? cached.approved === true : false;
-    var isAdmin = cached ? cached.role === 'admin' : false;
+    var isAdmin = (cached ? cached.role === 'admin' : false) || isAdminEmail(user.email);
 
     guest.hidden = true;
     member.hidden = false;
@@ -1260,6 +1271,7 @@
       userName.setAttribute('title', name + '님' + (cached ? ' (' + (approved ? '회원 승인됨' : '승인 대기') + ')' : ''));
     }
     if (btnAdmin) btnAdmin.hidden = !isAdmin;
+    if (isAdmin && btnWork) { btnWork.hidden = false; btnWork.removeAttribute('hidden'); }
     if (btnLogout) btnLogout.hidden = false;
     root.setAttribute('data-auth-early', 'member');
     return true;
@@ -2232,6 +2244,8 @@
   // ===== Supabase 공개 설정 (공개용 publishable 키만 사용 · 비밀 키는 넣지 않음) =====
   var SUPABASE_URL = 'https://zvsufyoeslaupprpivgg.supabase.co';
   var SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_0vSo-QsS5gpYxzRuo5CBvA_UV4OBs3T';
+  // 관리자 화면 즉시 전환용 이메일 기준(데이터 접근은 계속 서버 JWT·RLS가 검증: profiles.role=admin / bid_reports JWT email)
+  var ADMIN_EMAIL = 'jkb8245@gmail.com';
   var NAVER_AUTH_URL = SUPABASE_URL + '/functions/v1/smart-task';
   var NAVER_ERROR_MESSAGES = {
     access_denied: '네이버 로그인이 취소되었습니다.',
@@ -2915,6 +2929,7 @@
     [authName, authCompany, authPhone].forEach(function (input) {
       if (input) input.disabled = mode !== 'join';
     });
+    if (authEmail) authEmail.setAttribute('autocomplete', mode === 'join' ? 'email' : 'username');
     if (authPassword) authPassword.setAttribute('autocomplete', mode === 'join' ? 'new-password' : 'current-password');
     clearFeedback();
     if (message) showFeedback(message, isError);
@@ -3092,8 +3107,19 @@
     return !!(currentSession && currentSession.user);
   }
 
+  function isAdminEmail(email) {
+    return String(email || '').trim().toLowerCase() === ADMIN_EMAIL;
+  }
+
+  function isAdminSessionEmail(session) {
+    return !!(session && session.user && isAdminEmail(session.user.email));
+  }
+
   function isAdminUser() {
-    return !!(currentSession && currentSession.user && currentProfile && currentProfile.role === 'admin');
+    if (!(currentSession && currentSession.user)) return false;
+    if (currentProfile && currentProfile.role === 'admin') return true;
+    // 관리자 이메일이면 profiles 조회를 기다리지 않고 바로 관리자 UI를 연다(데이터는 서버 RLS가 검증).
+    return isAdminEmail(currentSession.user.email);
   }
 
   function approvalNotice(approved) {
@@ -3114,6 +3140,15 @@
 
   function makeCachedProfile(uid) {
     return { __uid: uid, name: cachedProfileMeta.name, company_name: cachedProfileMeta.company_name || '', role: cachedProfileMeta.role || 'member', approved: cachedProfileMeta.approved === true, _cached: true };
+  }
+
+  // 프로필 조회 전에 먼저 그릴 프로필: 캐시 → 관리자 이메일(즉시 관리자 UI) → 승인 대기(일반 회원)
+  function initialProfileFor(uid, email) {
+    if (cachedProfileMeta && cachedProfileMeta.uid === uid) return makeCachedProfile(uid);
+    if (isAdminEmail(email)) {
+      return { __uid: uid, name: displayName(null, currentSession), company_name: '', role: 'admin', approved: true, _pending: false, _cached: false, _optimisticAdmin: true };
+    }
+    return { __uid: uid, name: displayName(null, currentSession), company_name: '', role: 'member', approved: false, _pending: true };
   }
 
   var unlockedTitle = document.getElementById('unlockedTitle');
@@ -3167,7 +3202,7 @@
     var name = displayName(currentProfile, currentSession);
     var profilePending = !currentProfile || profile._pending === true;
     var approved = profile.approved === true;
-    var isAdmin = profile.role === 'admin';
+    var isAdmin = profile.role === 'admin' || isAdminSessionEmail(currentSession);
 
     if (authUserName) {
       var stateText = profilePending ? '' : ' <span class="auth-state">(' + (approved ? '회원 승인됨' : '승인 대기') + ')</span>';
@@ -3247,11 +3282,7 @@
 
     // 1) 세션을 확인한 즉시 UI를 로그아웃 상태로 전환한다 (프로필 조회는 뒤에서 비동기로)
     if (currentProfile && currentProfile.__uid !== uid) currentProfile = null;
-    if (!currentProfile) {
-      currentProfile = (cachedProfileMeta && cachedProfileMeta.uid === uid)
-        ? makeCachedProfile(uid)
-        : { __uid: uid, name: displayName(null, currentSession), company_name: '', role: 'member', approved: false, _pending: true };
-    }
+    if (!currentProfile) currentProfile = initialProfileFor(uid, currentSession.user.email);
     renderAuthUI();
     if (modal && !modal.hidden) closeAuth();
 
@@ -3379,9 +3410,7 @@
           refresh_token: cb.hash.refresh_token,
           user: { id: payload.sub, email: payload.email || '', user_metadata: payload.user_metadata || {} }
         };
-        currentProfile = (cachedProfileMeta && cachedProfileMeta.uid === payload.sub)
-          ? makeCachedProfile(payload.sub)
-          : { __uid: payload.sub, name: displayName(null, currentSession), company_name: '', role: 'member', approved: false, _pending: true };
+        currentProfile = initialProfileFor(payload.sub, payload.email || '');
         renderAuthUI();
       } else if (callbackPending) {
         showAuthPendingState();
@@ -3397,9 +3426,7 @@
         if (storedUid) {
           sessionSeq += 1;
           currentSession = { optimistic: true, user: { id: storedUid, email: (storedAuth.user && storedAuth.user.email) || '', user_metadata: (storedAuth.user && storedAuth.user.user_metadata) || {} } };
-          currentProfile = (cachedProfileMeta && cachedProfileMeta.uid === storedUid)
-            ? makeCachedProfile(storedUid)
-            : { __uid: storedUid, name: displayName(null, currentSession), company_name: '', role: 'member', approved: false, _pending: true };
+          currentProfile = initialProfileFor(storedUid, (storedAuth.user && storedAuth.user.email) || '');
           renderAuthUI();
         } else {
           renderAuthUI();
@@ -5668,7 +5695,18 @@
       }
 
       formBusy = true;
-      if (submitBtn) submitBtn.disabled = true;
+      var reqMode = mode;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = reqMode === 'join' ? '가입 중…' : '로그인 중…';
+      }
+      var restoreSubmit = function () {
+        formBusy = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = mode === 'join' ? COPY.join.submit : COPY.login.submit;
+        }
+      };
 
       var request;
       if (mode === 'join') {
@@ -5689,8 +5727,7 @@
       }
 
       request.then(function (res) {
-        formBusy = false;
-        if (submitBtn) submitBtn.disabled = false;
+        restoreSubmit();
         if (res && res.error) {
           showFeedback(friendlyAuthError(res.error), true);
           return;
@@ -5713,8 +5750,7 @@
           }
         }
       }).catch(function (err) {
-        formBusy = false;
-        if (submitBtn) submitBtn.disabled = false;
+        restoreSubmit();
         showFeedback(friendlyAuthError(err), true);
       });
     });
