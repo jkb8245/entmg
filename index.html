@@ -154,8 +154,12 @@
     .main-nav a,.main-nav button{font-size:14px;padding:0 5px;gap:4px}
     .main-nav .nav-lock{width:12px;height:12px}
   }
+  @media (max-width:420px){
+    .main-nav{gap:0}
+    .main-nav a,.main-nav button{padding:0 4px;font-size:13.5px}
+  }
   @media (max-width:340px){
-    .main-nav a,.main-nav button{font-size:13px;padding:0 3px;gap:3px}
+    .main-nav a,.main-nav button{font-size:12.5px;padding:0 2px;gap:2px}
     .main-nav .nav-lock{width:11px;height:11px}
   }
 
@@ -365,6 +369,58 @@
     .price-lock-card > p{font-size:14.5px}
     .mock-row{grid-template-columns:1.3fr .6fr .9fr 1fr;gap:8px}
     .mock-row.mock-head{font-size:11.5px}
+  }
+
+  /* ---------- Location (오시는 길 · 회사 약도) ---------- */
+  .section-location{background:linear-gradient(180deg,#F4F7FA 0%,#EDF3FA 100%)}
+  .loc-card{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);background:#fff;border:1px solid #D9E4F0;border-radius:24px;overflow:hidden;box-shadow:var(--shadow-lg)}
+  .loc-map{display:flex;flex-direction:column;min-width:0;text-decoration:none;color:inherit;border-right:1px solid #E3EBF4;cursor:pointer}
+  .loc-map-frame{display:block;position:relative;aspect-ratio:3/2;background:#E4ECF4;overflow:hidden}
+  .loc-map-frame img{width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+  .loc-map:hover .loc-map-frame img{transform:scale(1.02)}
+  .loc-map:focus-visible{outline-offset:-3px;border-radius:24px 0 0 24px}
+  .loc-map-hint{display:block;min-height:44px;padding:11px 12px;border-top:1px solid #E3EBF4;background:var(--blue-050);color:var(--blue-900);font-size:13.5px;font-weight:700;letter-spacing:-.01em;line-height:1.4;text-align:center}
+  .loc-map-hint b{font-weight:800;color:var(--blue-900)}
+  .loc-info{display:flex;flex-direction:column;gap:14px;padding:28px 28px 24px;min-width:0}
+  .loc-kicker{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:6px;background:var(--blue-050);color:var(--blue-900);font-size:12.5px;font-weight:700;letter-spacing:.01em;align-self:flex-start}
+  .loc-name{margin:0;font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:var(--ink)}
+  .loc-name small{display:block;margin-top:3px;font-size:14px;font-weight:700;color:var(--blue-700);letter-spacing:0}
+  .loc-addr{display:flex;align-items:flex-start;gap:9px;margin:0;padding:14px 16px;border-radius:14px;background:var(--blue-050);border:1px solid #CFE0F1;font-size:16.5px;font-weight:800;color:#0E4B8A;line-height:1.45;letter-spacing:-.01em}
+  .loc-addr svg{flex:0 0 auto;margin-top:2px;color:var(--blue-700)}
+  .loc-addr span{display:block}
+  .loc-addr small{display:block;margin-top:2px;font-size:13px;font-weight:600;color:#3F5B78;letter-spacing:0}
+  .loc-tels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .loc-tel{display:flex;flex-direction:column;justify-content:center;gap:1px;min-height:60px;padding:9px 13px;border-radius:14px;border:1px solid #C7D8EA;background:#fff;text-decoration:none;line-height:1.3;transition:background .15s ease,border-color .15s ease}
+  .loc-tel:hover{background:var(--blue-050);border-color:#A9C4DF}
+  .loc-tel b{font-size:12.5px;font-weight:700;color:var(--muted)}
+  .loc-tel span{font-size:16.5px;font-weight:800;color:var(--blue-900);letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .loc-maps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .loc-mapbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:52px;padding:0 10px;border-radius:14px;font-size:15px;font-weight:800;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transition:filter .15s ease,transform .06s ease}
+  .loc-mapbtn:active{transform:scale(.98)}
+  .loc-mapbtn.naver{background:#03C75A;color:#fff;box-shadow:0 8px 18px rgba(3,199,90,.22)}
+  .loc-mapbtn.naver:hover{filter:brightness(.95)}
+  .loc-mapbtn.kakao{background:#FEE500;color:#191919;box-shadow:0 8px 18px rgba(254,229,0,.3)}
+  .loc-mapbtn.kakao:hover{filter:brightness(.97)}
+  .loc-note{margin:auto 0 0;padding-top:2px;font-size:13px;color:#6B7280;line-height:1.55}
+  @media (max-width:900px){
+    .loc-card{grid-template-columns:1fr}
+    .loc-map{border-right:0;border-bottom:1px solid #E3EBF4}
+    .loc-map:focus-visible{border-radius:24px 24px 0 0}
+    .loc-info{padding:22px 20px 20px}
+  }
+  @media (max-width:640px){
+    .loc-info{padding:18px 16px 16px;gap:12px}
+    .loc-name{font-size:21px}
+    .loc-addr{font-size:15.5px;padding:12px 13px}
+    .loc-tels{gap:8px}
+    .loc-tel{min-height:56px;padding:8px 11px}
+    .loc-tel span{font-size:15.5px}
+    .loc-maps{gap:8px}
+    .loc-mapbtn{min-height:50px;font-size:14.5px;padding:0 6px}
+    .loc-map-hint{font-size:12.5px;min-height:40px;padding:10px 10px}
+  }
+  @media (max-width:350px){
+    .loc-tels,.loc-maps{grid-template-columns:1fr}
   }
 
   /* ---------- Event models ---------- */
@@ -1146,6 +1202,7 @@
       <a href="#greeting">인사말</a>
       <a href="#notice">전달사항</a>
       <a href="#pricelist">단가표</a>
+      <a href="#location" aria-label="오시는 길 · 회사 약도">약도</a>
       <a href="#events">이벤트 모델</a>
       <button type="button" class="nav-work" id="btnWork" aria-haspopup="dialog" aria-controls="workModal" title="사내 관리자 전용"><svg class="nav-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.4" r="1.4" fill="currentColor" stroke="none"/></svg>업무용</button>
     </nav>
@@ -1552,6 +1609,45 @@
               <p class="lock-note" id="unlockedNote">거래처 단가표는 승인된 회원에게만 개별 안내됩니다.</p>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 오시는 길 (회사 약도) ===== -->
+  <section class="section section-location" id="location">
+    <div class="container">
+      <div class="section-head">
+        <h2>오시는 길</h2>
+        <p>구리·남양주 캐리어 총판 창고·사무실 위치입니다. 방문 전 전화로 확인해 주세요.</p>
+      </div>
+
+      <div class="loc-card">
+        <a class="loc-map" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B5%AC%EB%A6%AC%EC%8B%9C%20%EB%8F%99%EA%B5%AC%EB%A6%89%EB%A1%9C%20416" target="_blank" rel="noopener" aria-label="이앤티명지(주) 약도 — 네이버 지도에서 크게 보기">
+          <span class="loc-map-frame">
+            <img src="images/location-map.png" alt="이앤티명지(주) 약도 — 경기도 구리시 동구릉로 416 (사노동), 수도권제1순환고속도로 퇴계원IC와 동구릉로 인근" width="768" height="512" loading="lazy" decoding="async">
+          </span>
+          <span class="loc-map-hint">약도를 누르면 <b>네이버 지도</b>에서 크게 보실 수 있습니다 <span aria-hidden="true">↗</span></span>
+        </a>
+
+        <div class="loc-info">
+          <span class="loc-kicker">회사 약도</span>
+          <h3 class="loc-name">이앤티명지(주)<small>구리남양주총판 · 캐리어 창고·사무실</small></h3>
+          <p class="loc-addr">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            <span>경기도 구리시 동구릉로 416 (사노동)
+              <small>수도권제1순환고속도로 퇴계원IC · 동구릉로 인근</small>
+            </span>
+          </p>
+          <div class="loc-tels">
+            <a class="loc-tel" href="tel:031-565-7371"><b>단가문의</b><span>031-565-7371</span></a>
+            <a class="loc-tel" href="tel:010-5254-4496"><b>설치문의</b><span>010-5254-4496</span></a>
+          </div>
+          <div class="loc-maps">
+            <a class="loc-mapbtn naver" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B5%AC%EB%A6%AC%EC%8B%9C%20%EB%8F%99%EA%B5%AC%EB%A6%89%EB%A1%9C%20416" target="_blank" rel="noopener"><span class="social-mark" aria-hidden="true">N</span>네이버 지도로 보기 ↗</a>
+            <a class="loc-mapbtn kakao" href="https://map.kakao.com/link/map/%EC%9D%B4%EC%95%A4%ED%8B%B0%EB%AA%85%EC%A7%80(%EC%A3%BC),37.634514,127.138577" target="_blank" rel="noopener">카카오맵으로 보기 ↗</a>
+          </div>
+          <p class="loc-note">지도 데이터 © OpenStreetMap contributors · 표시 위치는 이앤티명지(주) 기준입니다.</p>
         </div>
       </div>
     </div>
