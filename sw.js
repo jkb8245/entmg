@@ -3,11 +3,12 @@
  * - HTML 문서는 network-first(항상 최신 페이지 우선, 오프라인일 때만 캐시 폴백).
  * - 아이콘·이미지(/images/)·manifest 등 정적 자산만 cache-first로 보관합니다.
  */
-var CACHE_VERSION = 'entmg-pwa-v19';
+var CACHE_VERSION = 'entmg-pwa-v20';
 var STATIC_CACHE = CACHE_VERSION + '-static';
 var PRECACHE_URLS = [
   '/',
   '/index.html',
+  '/privacy/',
   '/manifest.json',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
