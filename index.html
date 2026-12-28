@@ -950,12 +950,14 @@
     .pwa-add-icon{width:34px;height:34px;border-radius:10px}
   }
 
-  /* ---------- 홈 화면 추가 안내 모달 (2단계) ---------- */
+  /* ---------- 홈 화면 추가 안내 모달 (2단계 · 3구분) ---------- */
   .pwa-modal{max-width:520px}
-  .pwa-guide-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-  .pwa-guide-tab{min-height:38px;padding:0 12px;border-radius:999px;border:1px solid #F3C9A8;background:#FFF7F0;color:#9A3D06;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s ease,border-color .15s ease,color .15s ease}
+  .pwa-guide-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+  .pwa-guide-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:58px;padding:7px 4px;border-radius:14px;border:1.5px solid #F3C9A8;background:#FFF7F0;color:#9A3D06;font-family:inherit;font-size:15px;font-weight:800;line-height:1.25;cursor:pointer;white-space:nowrap;transition:background .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease}
+  .pwa-guide-tab .pwa-tab-sub{font-size:10.5px;font-weight:600;color:#B4622A;letter-spacing:-.01em}
   .pwa-guide-tab:hover{background:#FFEDDD}
   .pwa-guide-tab[aria-selected="true"]{background:linear-gradient(135deg,#F97316,#EA580C);border-color:#EA580C;color:#fff;box-shadow:0 4px 12px rgba(234,88,12,.3)}
+  .pwa-guide-tab[aria-selected="true"] .pwa-tab-sub{color:rgba(255,255,255,.88)}
   .pwa-guide-detected{margin:0 0 12px;font-size:13px;font-weight:700;color:#C2410C;background:#FFF4E8;border:1px solid #FBD7B5;border-radius:12px;padding:8px 12px}
   .pwa-guide-steps{list-style:none;counter-reset:pwa-step;margin:0;padding:0;display:grid;gap:10px}
   .pwa-guide-steps li{position:relative;counter-increment:pwa-step;padding:14px 14px 14px 54px;border:1px solid #F3D6BE;border-radius:16px;background:#FFFBF7;font-size:15px;font-weight:600;line-height:1.55;color:var(--ink)}
@@ -2221,7 +2223,7 @@
   </div>
 </div>
 
-<!-- ===== 홈 화면 추가 안내 모달 (2단계) ===== -->
+<!-- ===== 홈 화면 추가 안내 모달 (2단계 · 삼성폰 / 아이폰 / PC 브라우저 3구분) ===== -->
 <div class="modal-layer" id="pwaModal" hidden>
   <div class="modal-backdrop" data-close-pwa></div>
   <div class="modal pwa-modal" role="dialog" aria-modal="true" aria-labelledby="pwaTitle" aria-describedby="pwaDesc">
@@ -2243,13 +2245,11 @@
       <span>이앤티명지(주) 홈 화면 추가</span>
     </div>
     <h2 id="pwaTitle">홈 화면에 추가하는 방법</h2>
-    <p class="modal-desc" id="pwaDesc">한번 추가하면 언제나 홈 화면 아이콘으로 바로 접속할 수 있습니다. 아래 두 단계만 따라 해 주세요.</p>
+    <p class="modal-desc" id="pwaDesc">한번 추가하면 언제나 홈 화면 아이콘으로 바로 접속할 수 있습니다. 아래에서 사용하시는 기기를 고르고 두 단계만 따라 해 주세요.</p>
     <div class="pwa-guide-tabs" role="tablist" aria-label="기기·브라우저 선택">
-      <button type="button" class="pwa-guide-tab" role="tab" data-pwa-tab="android" aria-selected="false">안드로이드 크롬</button>
-      <button type="button" class="pwa-guide-tab" role="tab" data-pwa-tab="samsung" aria-selected="false">삼성 인터넷</button>
-      <button type="button" class="pwa-guide-tab" role="tab" data-pwa-tab="ios" aria-selected="false">아이폰 사파리</button>
-      <button type="button" class="pwa-guide-tab" role="tab" data-pwa-tab="kakao" aria-selected="false">카카오톡</button>
-      <button type="button" class="pwa-guide-tab" role="tab" data-pwa-tab="pc" aria-selected="false">PC 브라우저</button>
+      <button type="button" class="pwa-guide-tab" role="tab" data-pwa-tab="samsung" aria-selected="false"><span class="pwa-tab-main">삼성폰</span><span class="pwa-tab-sub">삼성 인터넷</span></button>
+      <button type="button" class="pwa-guide-tab" role="tab" data-pwa-tab="ios" aria-selected="false"><span class="pwa-tab-main">아이폰</span><span class="pwa-tab-sub">Safari</span></button>
+      <button type="button" class="pwa-guide-tab" role="tab" data-pwa-tab="pc" aria-selected="false"><span class="pwa-tab-main">PC 브라우저</span><span class="pwa-tab-sub">Chrome · Edge</span></button>
     </div>
     <p class="pwa-guide-detected" id="pwaDetectedNote"></p>
     <ol class="pwa-guide-steps" id="pwaGuideSteps"></ol>
@@ -2662,30 +2662,20 @@
   var pwaLastTrigger = null;
 
   var PWA_GUIDES = {
-    android: {
-      label: '안드로이드 크롬',
-      steps: ['화면 오른쪽 위 <b>⋮</b> 메뉴를 누릅니다.', '<b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 누르고 <b>추가</b>를 선택합니다.'],
-      note: '추가한 뒤에는 홈 화면의 <b>이앤티명지</b> 아이콘을 눌러 언제나 바로 접속할 수 있습니다.'
-    },
     samsung: {
-      label: '삼성 인터넷',
-      steps: ['화면 오른쪽 아래 <b>≡</b> 메뉴를 누릅니다.', '<b>현재 페이지 추가</b> → <b>홈 화면</b>을 선택합니다.'],
+      label: '삼성폰 (갤럭시 · 삼성 인터넷)',
+      steps: ['화면 <b>오른쪽 아래 ≡</b> 메뉴를 누릅니다.', '<b>홈 화면에 추가</b>를 누릅니다. (<b>현재 페이지 추가</b> → <b>홈 화면</b>으로 보일 수도 있습니다)'],
       note: '추가한 뒤에는 홈 화면의 <b>이앤티명지</b> 아이콘을 눌러 언제나 바로 접속할 수 있습니다.'
     },
     ios: {
-      label: '아이폰 사파리',
-      steps: ['하단 가운데 <b>공유</b> 버튼 <b>□↑</b>을 누릅니다.', '<b>홈 화면에 추가</b>를 눌러 추가합니다.'],
+      label: '아이폰 (Safari)',
+      steps: ['하단 가운데 <b>공유</b> 버튼 <b>↑</b>을 누릅니다.', '<b>홈 화면에 추가</b>를 누르고 <b>추가</b>를 선택합니다.'],
       note: '사파리에서 열지 않으셨다면 사파리로 열어 같은 방법으로 추가해 주세요. 추가한 뒤에는 홈 화면의 <b>이앤티명지</b> 아이콘으로 언제나 바로 접속할 수 있습니다.'
     },
-    kakao: {
-      label: '카카오톡',
-      steps: ['오른쪽 아래 <b>⋮</b> 메뉴를 누릅니다.', '<b>다른 브라우저로 열기</b>를 누른 뒤, 열린 브라우저에서 <b>홈 화면에 추가</b>를 선택합니다.'],
-      note: '카카오톡 안에서는 바로 추가할 수 없어 다른 브라우저로 여는 두 단계가 필요합니다.'
-    },
     pc: {
-      label: 'PC 브라우저',
-      steps: ['주소창 오른쪽의 <b>설치</b> 아이콘을 누르거나, 오른쪽 위 <b>⋮</b> → <b>앱 설치</b>를 선택합니다.', '<b>설치</b>를 누르면 앱처럼 언제나 바로 실행할 수 있습니다.'],
-      note: '추가한 뒤에는 바탕화면·작업표시줄의 <b>이앤티명지</b> 아이콘으로 언제나 바로 접속할 수 있습니다.'
+      label: 'PC 브라우저 (Chrome · Edge)',
+      steps: ['주소창 오른쪽의 <b>설치</b> 아이콘을 누르거나, 브라우저 오른쪽 위 <b>⋮</b> 메뉴 → <b>앱 설치</b>(이 사이트를 앱으로 설치)를 선택합니다.', '<b>설치</b>를 누르면 앱처럼 언제나 바로 실행할 수 있습니다.'],
+      note: '<b>설치</b> 아이콘이 없을 때는 <b>즐겨찾기 추가</b>(북마크)로도 바로가기를 만들 수 있습니다. 추가한 뒤에는 바탕화면·작업표시줄의 <b>이앤티명지</b> 아이콘으로 언제나 바로 접속할 수 있습니다.'
     }
   };
 
@@ -2693,12 +2683,14 @@
     return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
   }
 
+  function pwaIsKakaoTalk() {
+    return /KAKAOTALK|KakaoTalk/i.test(navigator.userAgent || '');
+  }
+
   function pwaDetectDevice() {
     var ua = navigator.userAgent || '';
-    if (/KAKAOTALK|KakaoTalk/i.test(ua)) return 'kakao';
     if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
-    if (/SamsungBrowser/i.test(ua)) return 'samsung';
-    if (/Android/i.test(ua)) return 'android';
+    if (/Android/i.test(ua)) return 'samsung';
     return 'pc';
   }
 
@@ -2708,7 +2700,8 @@
   }
 
   function pwaRenderGuide(device) {
-    var guide = PWA_GUIDES[device] || PWA_GUIDES.android;
+    if (!PWA_GUIDES[device]) device = 'samsung';
+    var guide = PWA_GUIDES[device];
     pwaGuideTabs.forEach(function (tab) {
       var on = tab.getAttribute('data-pwa-tab') === device;
       tab.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -2719,7 +2712,11 @@
         return '<li>' + step + '</li>';
       }).join('');
     }
-    if (pwaDetectedNote) pwaDetectedNote.textContent = '내 기기에 맞는 안내: ' + guide.label;
+    if (pwaDetectedNote) {
+      var detectedText = '내 기기에 맞는 안내: ' + guide.label;
+      if (pwaIsKakaoTalk()) detectedText += ' · 카카오톡 안이면 다른 브라우저로 연 뒤 따라 해 주세요.';
+      pwaDetectedNote.textContent = detectedText;
+    }
     if (pwaGuideNote) pwaGuideNote.innerHTML = guide.note;
   }
 
