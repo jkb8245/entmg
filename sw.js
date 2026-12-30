@@ -3,7 +3,7 @@
  * - HTML 문서는 network-first(항상 최신 페이지 우선, 오프라인일 때만 캐시 폴백).
  * - 아이콘·이미지(/images/)·manifest 등 정적 자산만 cache-first로 보관합니다.
  */
-var CACHE_VERSION = 'entmg-pwa-v21';
+var CACHE_VERSION = 'entmg-pwa-v22';
 var STATIC_CACHE = CACHE_VERSION + '-static';
 var PRECACHE_URLS = [
   '/',
@@ -16,7 +16,8 @@ var PRECACHE_URLS = [
   '/icons/icon-maskable-512.png',
   '/icons/apple-touch-icon.png',
   '/icons/favicon-32.png',
-  '/images/location-map.png'
+  '/images/location-map.png',
+  '/images/hero-2027-newyear.jpg'
 ];
 
 self.addEventListener('install', function (event) {
