@@ -17,6 +17,12 @@
 <link rel="preconnect" href="https://zvsufyoeslaupprpivgg.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://zvsufyoeslaupprpivgg.supabase.co">
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" as="script">
+<!-- v21: 카카오 로그인 체감 속도 — 카카오 인증(kauth)·로그인(accounts) 서버 조기 연결 -->
+<link rel="preconnect" href="https://kauth.kakao.com">
+<link rel="dns-prefetch" href="https://kauth.kakao.com">
+<link rel="preconnect" href="https://accounts.kakao.com">
+<link rel="dns-prefetch" href="https://accounts.kakao.com">
+<link rel="dns-prefetch" href="https://accounts.kakaocdn.net">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="이앤티명지(주)">
 <meta property="og:locale" content="ko_KR">
@@ -171,13 +177,14 @@
   .hero-media{position:absolute;inset:0;z-index:-2}
   .hero-media img{width:100%;height:100%;object-fit:cover;object-position:70% center}
   .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,43,82,.9) 0%,rgba(10,54,102,.7) 38%,rgba(14,75,138,.2) 68%,rgba(14,75,138,0) 100%)}
-  .hero-inner{max-width:1240px;margin:0 auto;padding:98px 24px 104px}
-  .hero-copy{max-width:640px}
-  .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 22px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);font-size:14px;font-weight:600;letter-spacing:.01em}
+  /* v21: PC 첫 화면도 모바일과 같은 구성 — 2열(단가표·스펙) / 블로그 한 줄 전체 / 2열(단가·설치 문의) / 홈 화면 추가 버튼까지 스크롤 없이 한 화면에 */
+  .hero-inner{max-width:1240px;margin:0 auto;padding:46px 24px 46px}
+  .hero-copy{max-width:560px}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);font-size:13.5px;font-weight:600;letter-spacing:.01em}
   .hero-eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#7FD1FF;flex:0 0 auto}
-  .hero h1{margin:0 0 18px;font-size:clamp(32px,4.4vw,54px);line-height:1.16;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
-  .hero-lead{margin:0 0 30px;max-width:600px;font-size:clamp(16.5px,1.45vw,19.5px);line-height:1.68;font-weight:500;color:rgba(255,255,255,.94)}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+  .hero h1{margin:0 0 12px;font-size:clamp(30px,3.4vw,46px);line-height:1.14;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+  .hero-lead{margin:0 0 16px;max-width:560px;font-size:clamp(15.5px,1.25vw,17.5px);line-height:1.6;font-weight:500;color:rgba(255,255,255,.94)}
+  .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:540px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:14px;border:1px solid transparent;font-size:15.5px;font-weight:700;text-decoration:none;cursor:pointer;transition:background .15s ease,border-color .15s ease,transform .06s ease,box-shadow .15s ease;white-space:nowrap}
   .btn:active{transform:scale(.98)}
   .btn-hero-white{background:#fff;color:var(--blue-900);box-shadow:0 10px 26px rgba(3,22,46,.28)}
@@ -191,7 +198,10 @@
   .btn-tel{flex-direction:column;gap:1px;line-height:1.25;padding-top:6px;padding-bottom:6px;min-height:56px}
   .btn-tel-label{font-size:14.5px;font-weight:700}
   .btn-tel-num{font-size:13px;font-weight:700;opacity:.92;letter-spacing:.01em;font-variant-numeric:tabular-nums}
-  .hero-keywords{margin:-16px 0 26px;font-size:13.5px;font-weight:600;letter-spacing:.01em;color:rgba(255,255,255,.84)}
+  .hero-actions .btn{width:100%;min-width:0;min-height:50px;padding:0 12px;font-size:15px}
+  .hero-actions .btn-hero-blog{grid-column:1 / -1;min-height:46px}
+  .hero-actions .btn-tel{min-height:54px;padding:5px 8px}
+  .hero-keywords{margin:0 0 18px;font-size:13px;font-weight:600;letter-spacing:.01em;color:rgba(255,255,255,.84)}
 
   @media (max-width:640px){
     .hero::after{background:linear-gradient(180deg,rgba(8,43,82,.9) 0%,rgba(10,54,102,.8) 55%,rgba(12,62,116,.68) 100%)}
@@ -200,6 +210,7 @@
     .hero-eyebrow{margin-bottom:18px;font-size:13px;padding:6px 12px}
     .hero-lead{margin-bottom:10px;font-size:16px}
     .hero-keywords{margin:0 0 22px;font-size:12.5px}
+    .hero-actions,.pwa-add-wrap{max-width:none}
     .hero-actions{gap:10px}
     .hero-actions .btn{flex:1 1 calc(50% - 5px);padding:0 10px;font-size:14.5px;min-height:50px}
     .hero-actions .btn-hero-blog{flex:1 1 100%}
@@ -656,6 +667,12 @@
   .lock-social .social-btn{min-height:50px}
   .lock-divider{margin:14px 0 12px}
   .hdr-quick{display:inline-flex;align-items:center;height:18px;padding:0 5px;margin-left:3px;border-radius:999px;background:#191919;color:#FEE500;font-size:10.5px;font-weight:800;line-height:1}
+  /* v21: 카카오 로그인 클릭 즉시 '연결 중' 스피너 피드백 */
+  [data-oauth].is-loading{cursor:progress;opacity:.92}
+  [data-oauth].is-loading:disabled{cursor:progress}
+  .oauth-spin{display:inline-block;width:13px;height:13px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-2px;margin-right:5px;animation:oauthSpin .7s linear infinite}
+  .social-btn .oauth-spin{margin-right:0;flex:0 0 auto}
+  @keyframes oauthSpin{to{transform:rotate(360deg)}}
   @media (max-width:640px){
     .lock-social{grid-template-columns:1fr}
   }
@@ -933,19 +950,19 @@
   }
 
   /* ---------- PWA 홈 화면 추가 (주황색 강조 버튼) ---------- */
-  .pwa-add-wrap{margin-top:16px}
-  .pwa-add-btn{position:relative;display:inline-flex;align-items:center;gap:12px;width:auto;max-width:100%;min-height:62px;padding:12px 20px 12px 16px;border:0;border-radius:18px;background:linear-gradient(135deg,#F97316 0%,#EA580C 55%,#DC4E0A 100%);color:#fff;font-family:inherit;font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.35;text-align:left;cursor:pointer;box-shadow:0 6px 0 #B93F08,0 16px 30px rgba(234,88,12,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .08s ease,box-shadow .15s ease,filter .15s ease}
+  .pwa-add-wrap{margin-top:14px;max-width:540px}
+  .pwa-add-btn{position:relative;display:inline-flex;align-items:center;gap:10px;width:100%;max-width:100%;min-height:60px;padding:10px 18px 10px 14px;border:0;border-radius:17px;background:linear-gradient(135deg,#F97316 0%,#EA580C 55%,#DC4E0A 100%);color:#fff;font-family:inherit;font-weight:800;letter-spacing:-.01em;font-size:15.5px;line-height:1.35;text-align:left;cursor:pointer;box-shadow:0 6px 0 #B93F08,0 16px 30px rgba(234,88,12,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .08s ease,box-shadow .15s ease,filter .15s ease}
   .pwa-add-btn::after{content:"";position:absolute;inset:-5px;border-radius:23px;border:2px solid rgba(249,115,22,.55);pointer-events:none;animation:pwaRing 2.4s ease-out infinite}
   @keyframes pwaRing{0%{opacity:.85;transform:scale(.98)}70%{opacity:0;transform:scale(1.035)}100%{opacity:0;transform:scale(1.035)}}
   .pwa-add-btn:hover{filter:brightness(1.04);box-shadow:0 6px 0 #B93F08,0 20px 36px rgba(234,88,12,.5),inset 0 1px 0 rgba(255,255,255,.35)}
   .pwa-add-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #B93F08,0 8px 18px rgba(234,88,12,.4),inset 0 1px 0 rgba(255,255,255,.3)}
   .pwa-add-btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
-  .pwa-add-icon{flex:0 0 auto;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+  .pwa-add-icon{flex:0 0 auto;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
   .pwa-add-icon svg{display:block}
   .pwa-add-text{flex:1 1 auto}
   .pwa-add-go{flex:0 0 auto;font-size:19px;font-weight:800;line-height:1}
   @media (max-width:640px){
-    .pwa-add-wrap{margin-top:12px}
+    .pwa-add-wrap{margin-top:12px;max-width:none}
     .pwa-add-btn{width:100%;min-height:60px;padding:11px 14px;gap:10px;font-size:15px;border-radius:16px}
     .pwa-add-icon{width:34px;height:34px;border-radius:10px}
   }
@@ -3651,6 +3668,24 @@
   }
 
   // ---------- 카카오·네이버 OAuth ----------
+  // v21: 버튼을 누른 즉시 '연결 중' 스피너로 바꿔 페이지가 멈춘 것처럼 보이지 않게 한다.
+  function setKakaoLoading(btn) {
+    if (!btn) return null;
+    var prev = { html: btn.innerHTML };
+    var small = btn.classList.contains('btn-auth');
+    btn.classList.add('is-loading');
+    btn.setAttribute('aria-busy', 'true');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="oauth-spin" aria-hidden="true"></span>' + (small ? '연결 중' : '연결 중…');
+    return prev;
+  }
+  function clearKakaoLoading(btn, prev) {
+    if (!btn) return;
+    btn.classList.remove('is-loading');
+    btn.removeAttribute('aria-busy');
+    btn.disabled = false;
+    if (prev && typeof prev.html === 'string') btn.innerHTML = prev.html;
+  }
   function startKakao(btn) {
     if (leadModal && !leadModal.hidden) clearLeadFeedback();
     if (!sb) {
@@ -3660,11 +3695,14 @@
       else showToast(offlineMsg, 5200);
       return;
     }
-    if (btn) btn.disabled = true;
+    var prevBtn = setKakaoLoading(btn);
+    // 리다이렉트가 아주 오래 걸릴 때를 대비한 안전장치(20초 뒤에도 같은 화면이면 버튼 복구)
+    var loadingGuard = window.setTimeout(function () { clearKakaoLoading(btn, prevBtn); }, 20000);
     var redirectTo = window.location.origin + '/';
 
     function kakaoFail(err) {
-      if (btn) btn.disabled = false;
+      window.clearTimeout(loadingGuard);
+      clearKakaoLoading(btn, prevBtn);
       var msg = friendlyAuthError(err);
       if (leadModal && !leadModal.hidden) showLeadFeedback(msg, true);
       else if (modal && !modal.hidden) showFeedback(msg, true);
@@ -3680,7 +3718,7 @@
           kakaoFail(res.error);
           return;
         }
-        if (btn) btn.disabled = false; // 성공 시 브라우저가 카카오 로그인 페이지로 이동합니다.
+        // 성공 시 브라우저가 카카오 로그인 페이지로 이동합니다. 이동이 끝날 때까지 '연결 중' 표시를 유지합니다.
       })
       .catch(function (err) {
         kakaoFail(err);
