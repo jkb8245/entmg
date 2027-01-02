@@ -33,7 +33,7 @@ html, body {
   left: 0;
   right: 0;
   z-index: 10;
-  padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+  padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
   background: linear-gradient(to bottom, rgb(0 0 0 / .72), transparent);
   display: flex;
   align-items: center;
@@ -47,8 +47,8 @@ html, body {
 .count {
   font-size: 12px;
   font-weight: 600;
-  color: rgb(255 255 255 / .78);
-  background: rgb(255 255 255 / .14);
+  color: rgb(255 255 255 / .84);
+  background: rgb(255 255 255 / .16);
   padding: 5px 10px;
   border-radius: 999px;
 }
@@ -69,27 +69,29 @@ video {
   object-fit: cover;
   display: block;
 }
+
+/* 최대한 크게 확대한 초록 스캔 영역 */
 .guide {
   position: absolute;
-  left: 6%;
-  right: 6%;
-  top: 34%;
-  bottom: 38%;
-  border: 2.5px solid #4AD98D;
-  border-radius: 16px;
-  box-shadow: 0 0 0 9999px rgb(0 0 0 / .38);
+  left: 3%;
+  right: 3%;
+  top: calc(56px + env(safe-area-inset-top));
+  bottom: calc(118px + env(safe-area-inset-bottom));
+  border: 3px solid #4AD98D;
+  border-radius: 18px;
+  box-shadow: 0 0 0 9999px rgb(0 0 0 / .24);
   pointer-events: none;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding-bottom: 10px;
+  padding-bottom: 12px;
 }
 .guide span {
-  background: rgb(0 0 0 / .7);
+  background: rgb(0 0 0 / .68);
   color: #fff;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
-  padding: 5px 12px;
+  padding: 6px 14px;
   border-radius: 999px;
 }
 
@@ -110,7 +112,7 @@ video {
 .cam-fallback p {
   margin: 0;
   font-size: 14px;
-  color: rgb(255 255 255 / .82);
+  color: rgb(255 255 255 / .84);
   line-height: 1.5;
 }
 .btn-start {
@@ -151,9 +153,9 @@ input[type="file"] {
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 15;
-  padding: 14px 16px calc(22px + env(safe-area-inset-bottom));
-  background: linear-gradient(to top, rgb(0 0 0 / .88) 70%, transparent);
+  z-index: 20;
+  padding: 12px 14px calc(18px + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, rgb(0 0 0 / .92) 72%, transparent);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -162,27 +164,88 @@ input[type="file"] {
 
 .result {
   width: 100%;
-  max-width: 440px;
-  border-radius: 18px;
-  padding: 14px 16px;
+  max-width: 480px;
+  max-height: 58vh;
+  overflow-y: auto;
+  border-radius: 20px;
+  padding: 15px 16px;
   display: none;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / .45);
 }
 .result.show { display: flex; }
 .result.loading { background: #262930; color: #fff; }
-.result.ok { background: #0F7B45; color: #fff; }
-.result.bad { background: #C92A2A; color: #fff; }
+.result.ok { background: #0E6B3C; color: #fff; }
+.result.bad { background: #B82626; color: #fff; }
+.res-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
 .res-label {
   font-size: 12.5px;
   font-weight: 700;
-  opacity: .9;
+  opacity: .92;
+}
+.res-close {
+  min-width: 32px;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / .2);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
 }
 .res-model {
   font-size: 22px;
   font-weight: 800;
   letter-spacing: -0.02em;
   word-break: break-all;
+}
+.res-cat {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: .9;
+}
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-top: 2px;
+}
+.spec-cell {
+  background: rgb(255 255 255 / .14);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.spec-cell.full { grid-column: 1 / -1; }
+.spec-k {
+  font-size: 11px;
+  opacity: .78;
+}
+.spec-v {
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+.spec-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  margin-top: 4px;
+  border-radius: 12px;
+  background: #fff;
+  color: #0E6B3C;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 800;
 }
 .res-raw {
   font-size: 12px;
@@ -193,7 +256,7 @@ input[type="file"] {
 
 .btn-row {
   width: 100%;
-  max-width: 440px;
+  max-width: 480px;
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 8px;
@@ -216,7 +279,7 @@ input[type="file"] {
   padding: 0 18px;
   border: 0;
   border-radius: 999px;
-  background: rgb(255 255 255 / .18);
+  background: rgb(255 255 255 / .2);
   color: #fff;
   font: inherit;
   font-size: 13.5px;
@@ -237,7 +300,7 @@ input[type="file"] {
 
   <div class="stage">
     <video id="video" autoplay playsinline muted></video>
-    <div class="guide"><span>모델명을 초록 네모 안에 맞추세요</span></div>
+    <div class="guide"><span>모델명을 네모 안에 크게 맞춰 스캔하세요</span></div>
     <div class="cam-fallback" id="fallback">
       <p>카메라 권한이 필요해요.<br>아래 버튼을 눌러 카메라를 켜 주세요.</p>
       <button class="btn-start" type="button" id="startCamBtn">카메라 켜기</button>
@@ -247,12 +310,18 @@ input[type="file"] {
 
   <div class="bottom">
     <div class="result" id="resultBox">
-      <div class="res-label" id="resLabel"></div>
+      <div class="res-head">
+        <div class="res-label" id="resLabel"></div>
+        <button class="res-close" type="button" id="resCloseBtn">닫기</button>
+      </div>
       <div class="res-model" id="resModel"></div>
+      <div class="res-cat" id="resCat"></div>
+      <div class="spec-grid" id="specGrid"></div>
+      <a class="spec-link" id="specLink" href="https://entmg.co.kr/spec/" target="_blank" rel="noopener" style="display:none">스펙 페이지에서 전체 보기 ↗</a>
       <div class="res-raw" id="resRaw"></div>
     </div>
     <div class="btn-row">
-      <button class="shutter" type="button" id="scanBtn">스캔 (우리 모델 확인)</button>
+      <button class="shutter" type="button" id="scanBtn">스캔 (스펙 확인)</button>
       <label class="pick-btn" for="fileInput">사진</label>
     </div>
   </div>
@@ -262,30 +331,8 @@ input[type="file"] {
 
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
-const MODELS = [
-  "AARB-0082GDWSD", "AARB-0102GDWSD", "AASQ-0161RAASD", "AASQ-0181RAASD", "AASQ-0231RAASD",
-  "BARB-0081FAWSD", "CAWB-0061YAWSD", "CP-1008AWD", "CP-1008AXD", "CP-1008AYD",
-  "CP-1008HXA", "CP-1008HXD", "CP-1508AWD", "CP-1508AXD", "CP-1508AYD",
-  "CP-1508HX", "CP-1508HXD", "CP-2008AWD", "CP-2008AXD", "CP-2008AYD",
-  "CP-755AXE", "CSV-Q076B", "CSV-Q077A", "CSV-Q096B", "CSV-Q097A",
-  "CSV-Q116B", "CSV-Q117A", "CSV-Q136B", "CSV-Q166B", "CX-1005FX",
-  "CX-1005FXD", "DACB-0061GAWSD", "DACB-0081GAWSD", "DACB-0101GAWSD", "DACP-0071GAWSD",
-  "DACP-0091GAWSD", "DACP-0111GAWSD", "DALQ-2302LAWSX", "DALQ-2303LAWSX", "DALQ-2902LAWSX",
-  "DALQ-2903LAWSX", "DAMC-0653DAWSD", "DAMC-0723DAWSD", "DAMC-0853DAWSD", "DAMC-1101EAWSD",
-  "DAMC-1451EAWSX", "DAMQ-0653DAWSD", "DAMQ-0723DAWSD", "DAMQ-0853DAWSD", "DAMQ-0902LAWSD",
-  "DAMQ-1101EAWSD", "DAMQ-1101EAWSX", "DAMQ-1102KAWSX", "DAMQ-1451EAWSX", "DAMQ-1452KAWSX",
-  "DAPB-0090IDWSD", "DARB-0061GAWSD", "DARB-0062GDWSD", "DARB-0081FAWSD", "DARB-0081GAWSD",
-  "DARB-0101FAWSD", "DARB-0101GAWSD", "DARB-0132GDWSD", "DARB-0162GDWSD", "DARC-0081CAWSD",
-  "DARC-0101CAWSD", "DARP-0071GAWSD", "DARP-0091GAWSD", "DARP-0121GAWSD", "DARP-0141GAWSD",
-  "DARP-0161GAWSD", "DASB-0161XAWMD", "DASB-0163XAWMD", "DASB-0181XAWMD", "DASB-0183XAWMD",
-  "DASB-0231XAWMD", "DASB-0233XAWMD", "DATQ-0607GCWSD", "DATQ-0707GCWSD", "DATQ-0851GAWSD",
-  "DATQ-1101GAWSD", "DATQ-1101GAWSX", "DATQ-1451GAWSX", "DLCF2301LAWWSX", "DLCF2901LAWWSX",
-  "DSLQ-3501LAWSX", "DSLQ-4201LAWSX", "DSQC161XAWWSD", "DSQC163XAWWSD", "DSQD181XAWWSD",
-  "DSQD183XAWWSD", "DSQD231XAWWSD", "DSQD233XAWWSD", "DTQE231GAWWSD", "DTQE301LAWWSX",
-  "DTQE401LAWWSX", "EASB-0161RAAMD", "EASB-0161RHAMD", "EASB-0181RHAMD", "EASB-0231RAAMD",
-  "IAMB-0651NAWSD", "IAMB-0721NAWSD", "IAMB-0851NAWSD", "IARB-0062FAWSD", "NRCA061CAWWSD",
-  "OAPB-0090IDWSD", "RAV-SM1104U", "RAV-SM1404U", "RAV-SM1604U", "RAV-SM804U"
-];
+const SPECS = {"AASQ-0161RAASD":{"t":"냉난방기","cat":"The Opus 냉난방기 (일반형)","p":"16","eff":"4/5","cc":"6.5","ch":"7.5","pc":"1.90","ph":"2.20","mp":"1/2/220","si":"390×1,915×280","so":"969×673×381","pl":"6.35","pg":"15.88"},"AASQ-0181RAASD":{"t":"냉난방기","cat":"The Opus 냉난방기 (일반형)","p":"18","eff":"4/5","cc":"7.2","ch":"8.2","pc":"1.995","ph":"2.45","mp":"1/2/220","si":"390×1,915×280","so":"969×673×381","pl":"6.35","pg":"15.88"},"AASQ-0231RAASD":{"t":"냉난방기","cat":"The Opus 냉난방기 (일반형)","p":"23","eff":"4/5","cc":"8.3","ch":"9.3","pc":"2.60","ph":"2.80","mp":"1/2/220","si":"390×1,915×280","so":"1,040×810×460","pl":"6.35","pg":"15.88"},"DSQC161XAWWSD":{"t":"냉난방기","cat":"에어로 18단 냉난방기 (일반형)","p":"16","eff":"3/5","cc":"6.5","ch":"7.5","pc":"1.90","ph":"2.20","mp":"1/2/220","si":"360×1,915×341","so":"969×673×381","pl":"6.35","pg":"15.88"},"DSQC163XAWWSD":{"t":"냉난방기","cat":"에어로 18단 냉난방기 (일반형)","p":"16","eff":"3/5","cc":"6.5","ch":"7.5","pc":"1.90","ph":"2.20","mp":"1/2/220","si":"360×1,915×341","so":"969×673×381","pl":"6.35","pg":"15.88"},"DSQD181XAWWSD":{"t":"냉난방기","cat":"에어로 18단 냉난방기 (일반형)","p":"18","eff":"3/5","cc":"7.2","ch":"8.2","pc":"1.995","ph":"2.45","mp":"1/2/220","si":"360×1,915×341","so":"969×673×381","pl":"6.35","pg":"15.88"},"DSQD183XAWWSD":{"t":"냉난방기","cat":"에어로 18단 냉난방기 (일반형)","p":"18","eff":"3/5","cc":"7.2","ch":"8.2","pc":"1.995","ph":"2.45","mp":"1/2/220","si":"360×1,915×341","so":"969×673×381","pl":"6.35","pg":"15.88"},"DSQD231XAWWSD":{"t":"냉난방기","cat":"에어로 18단 냉난방기 (일반형)","p":") 23","eff":"4/5","cc":"8.3","ch":"9.3","pc":"2.60","ph":"2.80","mp":"1/2/220","si":"360×1,915×341","so":"1,040×810×460","pl":"6.35","pg":"15.88"},"DSQD233XAWWSD":{"t":"냉난방기","cat":"에어로 18단 냉난방기 (일반형)","p":") 23","eff":"4/5","cc":"8.3","ch":"9.3","pc":"2.60","ph":"2.80","mp":"1/2/220","si":"360×1,915×341","so":"1,040×810×460","pl":"6.35","pg":"15.88"},"DAMQ-0902LAWSD":{"t":"냉난방기","cat":"중대형 인버터 냉난방기","p":"25","eff":"5/5","cc":"9.0","ch":"10.0","pc":"2.99","ph":"2.80","mp":"1/2/220","si":"580×1,863×424","so":"1,040×810×460","pl":"9.52","pg":"15.88"},"DAMQ-1102KAWSX":{"t":"냉난방기","cat":"중대형 인버터 냉난방기","p":"30","eff":"5/5","cc":"11.0","ch":"13.2","pc":"5.20","ph":"5.25","mp":"3/4/380","si":"580×1,863×424","so":"980×975×415","pl":"9.52","pg":"15.88"},"DAMQ-1452KAWSX":{"t":"냉난방기","cat":"중대형 인버터 냉난방기","p":"40","eff":"5/5","cc":"14.5","ch":"16.0","pc":"5.90","ph":"5.35","mp":"3/4/380","si":"580×1,863×424","so":"980×975×415","pl":"9.52","pg":"15.88"},"DAMQ-0653DAWSD":{"t":"냉난방기","cat":"중대형 인버터 냉난방기","p":"16","eff":"4/4","cc":"6.5","ch":"7.4","pc":"2.18","ph":"2.08","mp":"1/2/220","si":"502×1,780×305","so":"890×673×342","pl":"6.35","pg":"12.70"},"DAMQ-0723DAWSD":{"t":"냉난방기","cat":"중대형 인버터 냉난방기","p":"18","eff":"5/4","cc":"7.2","ch":"8.2","pc":"2.82","ph":"2.45","mp":"1/2/220","si":"502×1,780×305","so":"890×673×342","pl":"6.35","pg":"12.70"},"DAMQ-0853DAWSD":{"t":"냉난방기","cat":"중대형 인버터 냉난방기","p":"24","eff":"5/5","cc":"8.5","ch":"9.5","pc":"3.25","ph":"2.80","mp":"1/2/220","si":"502×1,780×305","so":"890×673×342","pl":"9.52","pg":"15.88"},"DAMQ-1101EAWSD":{"t":"냉난방기","cat":"중대형 인버터 냉난방기","p":"30","eff":"5/5","cc":"11.0","ch":"13.3","pc":"4.15","ph":"4.00","mp":"1/2/220","si":"585×1,830×405","so":"946×810×420","pl":"9.52","pg":"15.88"},"DAMQ-1101EAWSX":{"t":"냉난방기","cat":"중대형 인버터 냉난방기","p":"30","eff":"5/5","cc":"11.0","ch":"13.2","pc":"4.15","ph":"4.00","mp":"3/4/380","si":"585×1,830×405","so":"946×810×420","pl":"9.52","pg":"15.88"},"DAMQ-1451EAWSX":{"t":"냉난방기","cat":"중대형 인버터 냉난방기","p":"40","eff":"5/5","cc":"14.5","ch":"16.0","pc":"5.28","ph":"5.01","mp":"3/4/380","si":"585×1,830×405","so":"952×1,333×415","pl":"9.52","pg":"15.88"},"DALQ-2302LAWSX":{"t":"냉난방기","cat":"대형 인버터 냉난방기","p":"60","eff":"","cc":"23.0","ch":"26.0","pc":"9.30","ph":"8.00","mp":"3/4/380","si":"1,100×1,850×470","so":"1,286*1,442*565","pl":"12.70","pg":"22.20"},"DALQ-2303LAWSX":{"t":"냉난방기","cat":"대형 인버터 냉난방기","p":"60","eff":"","cc":"23.0","ch":"26.0","pc":"9.30","ph":"8.00","mp":"3/4/380","si":"1,100×1,850×470","so":"1,286*1,442*565","pl":"12.70","pg":"22.20"},"DALQ-2902LAWSX":{"t":"냉난방기","cat":"대형 인버터 냉난방기","p":"80","eff":"","cc":"29.0","ch":"33.0","pc":"10.80","ph":"10.00","mp":"3/4/380","si":"1,100×1,850×470","so":"1,286*1,699*565","pl":"12.70","pg":"22.20"},"DALQ-2903LAWSX":{"t":"냉난방기","cat":"대형 인버터 냉난방기","p":"80","eff":"","cc":"29.0","ch":"33.0","pc":"10.80","ph":"10.00","mp":"3/4/380","si":"1,100×1,850×470","so":"1,286*1,699*565","pl":"12.70","pg":"22.20"},"DSLQ-3501LAWSX":{"t":"냉난방기","cat":"대형 인버터 냉난방기","p":"96","eff":"","cc":"35.0","ch":"40.0","pc":"17","ph":"17","mp":"3/4/380","si":"1280*1850*470","so":"1130*1760*580","pl":"12.70","pg":"25.40"},"DSLQ-4201LAWSX":{"t":"냉난방기","cat":"대형 인버터 냉난방기","p":"115","eff":"","cc":"42.0","ch":"48.00","pc":"19","ph":"18","mp":"3/4/380","si":"1280*1850*640","so":"1250*1760*580","pl":"15.88","pg":"28.60"},"CX-1005FXD":{"t":"냉난방기","cat":"히트펌프 냉난방기","p":"85","eff":"","cc":"31.0","ch":"31.0","pc":"10.50","ph":"10.00","mp":"3/4/380","si":"1,280×1,850×470","so":"1,400×910×760","pl":"12.70","pg":"25.40"},"CX-1005FX":{"t":"냉난방기","cat":"히트펌프 냉난방기","p":"85","eff":"","cc":"31.0","ch":"31.0","pc":"10.50","ph":"10.00","mp":"3/4/380","si":"1,280×1,850×470","so":"1,400×910×760","pl":"12.70","pg":"25.40"},"CP-1008HXD":{"t":"냉난방기","cat":"전기히터 부착형 냉난방기","p":"85","eff":"","cc":"31.00","ch":"35.00","pc":"12.30","ph":"35.60","mp":"3/4/380","si":"1,280×1,850×470","so":"1,400×910×760","pl":"12.70","pg":"25.40"},"CP-1008HXA":{"t":"냉난방기","cat":"전기히터 부착형 냉난방기","p":"85","eff":"","cc":"31.00","ch":"35.00","pc":"12.30","ph":"35.60","mp":"3/4/380","si":"1,280×1,850×470","so":"1,400×910×760","pl":"12.70","pg":"25.40"},"CP-1508HXD":{"t":"냉난방기","cat":"전기히터 부착형 냉난방기","p":"115","eff":"","cc":"42.00","ch":"48.00","pc":"15.60","ph":"49.10","mp":"3/4/380","si":"1,280×1,850×640","so":"1,400×910×760","pl":"15.88","pg":"34.93"},"CP-1508HX":{"t":"냉난방기","cat":"전기히터 부착형 냉난방기","p":"115","eff":"","cc":"42.00","ch":"48.00","pc":"15.60","ph":"49.10","mp":"3/4/380","si":"1,280×1,850×640","so":"1,400×910×760","pl":"15.88","pg":"34.93"},"CSV-Q077A":{"t":"냉난방기","cat":"벽걸이형 인버터 냉난방기","p":"7","eff":"1/2","cc":"2.5","ch":"3.2","pc":"0.55","ph":"0.65","mp":"1/2/220","si":"798×293×230","so":"800×630×300","pl":"6.35","pg":"9.52"},"CSV-Q097A":{"t":"냉난방기","cat":"벽걸이형 인버터 냉난방기","p":"9","eff":"1/1","cc":"3.5","ch":"4.3","pc":"0.80","ph":"0.85","mp":"1/2/220","si":"1,050×320×250","so":"800×630×300","pl":"6.35","pg":"9.52"},"CSV-Q117A":{"t":"냉난방기","cat":"벽걸이형 인버터 냉난방기","p":"11","eff":"1/2","cc":"4.6","ch":"5.6","pc":"1.15","ph":"1.25","mp":"1/2/220","si":"1,050×320×250","so":"800×630×300","pl":"6.35","pg":"12.70"},"CSV-Q076B":{"t":"냉난방기","cat":"벽걸이형 인버터 냉난방기","p":"7","eff":"5/4","cc":"2.8","ch":"3.5","pc":"0.77","ph":"0.90","mp":"1/2/220","si":"798×293×240","so":"780×550×290","pl":"6.35","pg":"9.52"},"CSV-Q096B":{"t":"냉난방기","cat":"벽걸이형 인버터 냉난방기","p":"9","eff":"5/5","cc":"3.5","ch":"4.2","pc":"1.00","ph":"1.10","mp":"1/2/220","si":"798×293×240","so":"780×550×290","pl":"6.35","pg":"9.52"},"CSV-Q116B":{"t":"냉난방기","cat":"벽걸이형 인버터 냉난방기","p":"11","eff":"5/5","cc":"4.6","ch":"5.6","pc":"1.58","ph":"1.65","mp":"1/2/220","si":"798×293×240","so":"800×630×300","pl":"6.35","pg":"12.70"},"CSV-Q136B":{"t":"냉난방기","cat":"벽걸이형 인버터 냉난방기","p":"13","eff":"3/4","cc":"5.2","ch":"6.3","pc":"1.50","ph":"1.75","mp":"1/2/220","si":"1,050×320×260","so":"800×630×300","pl":"6.35","pg":"12.70"},"CSV-Q166B":{"t":"냉난방기","cat":"벽걸이형 인버터 냉난방기","p":"16","eff":"4/5","cc":"6.5","ch":"7.6","pc":"2.20","ph":"2.25","mp":"1/2/220","si":"1,050×320×260","so":"800×630×300","pl":"6.35","pg":"12.70"},"DARP-0071GAWSD":{"t":"냉난방기","cat":"벽걸이형 인버터 냉난방기","p":"7","eff":"3/4","cc":"2.8","ch":"3.45","pc":"0.86","ph":"0.94","mp":"1/2/220","si":"723×286×199","so":"720×495×270","pl":"6.35","pg":"9.52"},"DARP-0091GAWSD":{"t":"냉난방기","cat":"벽걸이형 인버터 냉난방기","p":"9","eff":"4/4","cc":"3.7","ch":"4.1","pc":"1.25","ph":"1.07","mp":"1/2/220","si":"813×289×201","so":"720×495×270","pl":"6.35","pg":"9.52"},"DARP-0121GAWSD":{"t":"냉난방기","cat":"벽걸이형 인버터 냉난방기","p":"12","eff":"4/4","cc":"4.7","ch":"5.7","pc":"1.33","ph":"1.58","mp":"1/2/220","si":"975×308×218","so":"765×555×303","pl":"6.35","pg":"12.70"},"DARP-0141GAWSD":{"t":"냉난방기","cat":"벽걸이형 인버터 냉난방기","p":"14","eff":"4/5","cc":"5.5","ch":"6.5","pc":"1.68","ph":"1.95","mp":"1/2/220","si":"975×308×218","so":"765×555×303","pl":"6.35","pg":"12.70"},"DARP-0161GAWSD":{"t":"냉난방기","cat":"벽걸이형 인버터 냉난방기","p":"16","eff":"4/5","cc":"6.5","ch":"7.5","pc":"2.09","ph":"2.32","mp":"1/2/220","si":"1,055×330×231","so":"805×554×330","pl":"6.35","pg":"12.70"},"DATQ-0607GCWSD":{"t":"냉난방기","cat":"천장 카세트형 4way 냉난방기","p":"15","eff":"1/1","cc":"6.0","ch":"7.1","pc":"1.29","ph":"1.56","mp":"1/2/220","si":"830×287×830","so":"946×810×410","pl":"9.52","pg":"15.90"},"DATQ-0707GCWSD":{"t":"냉난방기","cat":"천장 카세트형 4way 냉난방기","p":"17","eff":"1/1","cc":"7.0","ch":"8.3","pc":"1.63","ph":"1.92","mp":"1/2/220","si":"830×287×830","so":"946×810×410","pl":"9.52","pg":"15.90"},"DATQ-1101GAWSD":{"t":"냉난방기","cat":"천장 카세트형 4way 냉난방기","p":"30","eff":"5/5","cc":"11.0","ch":"13.2","pc":"4.15","ph":"4.00","mp":"1/2/220","si":"830×287×830","so":"946×810×420","pl":"9.52","pg":"15.88"},"DATQ-1101GAWSX":{"t":"냉난방기","cat":"천장 카세트형 4way 냉난방기","p":"30","eff":"5/5","cc":"11.0","ch":"13.2","pc":"4.15","ph":"4.00","mp":"3/4/380","si":"830×287×830","so":"946×810×420","pl":"9.52","pg":"15.88"},"DATQ-1451GAWSX":{"t":"냉난방기","cat":"천장 카세트형 4way 냉난방기","p":"40","eff":"5/5","cc":"14.5","ch":"16.0","pc":"5.50","ph":"5.00","mp":"3/4/380","si":"830×287×830","so":"952×1,333×415","pl":"9.52","pg":"15.88"},"DATQ-0851GAWSD":{"t":"냉난방기","cat":"천장 카세트형 4way 냉난방기","p":"24","eff":"5/5","cc":"8.5","ch":"9.0","pc":"3.00","ph":"2.25","mp":"1/2/220","si":"830×245×830","so":"890×673×342","pl":"9.52","pg":"15.88"},"DTQE231GAWWSD":{"t":"냉난방기","cat":"천장 카세트형 4way 냉난방기","p":"23","eff":"5/5","cc":"8.3","ch":"8.8","pc":"2.92","ph":"2.25","mp":"1/2/220","si":"830×245×830","so":"890×673×342","pl":"9.52","pg":"15.88"},"DTQE301LAWWSX":{"t":"냉난방기","cat":"천장 카세트형 4way 냉난방기","p":"30","eff":"4/5","cc":"11.0","ch":"13.2","pc":"4.70","ph":"5.00","mp":"3/4/380","si":"830×245×830","so":"900×1,440×320","pl":"9.52","pg":"15.88"},"DTQE401LAWWSX":{"t":"냉난방기","cat":"천장 카세트형 4way 냉난방기","p":"40","eff":"5/5","cc":"14.5","ch":"16.0","pc":"6.00","ph":"5.50","mp":"3/4/380","si":"830×287×830","so":"900×1,440×320","pl":"9.52","pg":"15.88"},"RAV-SM804U":{"t":"냉난방기","cat":"도시바 천장 카세트형 4way 냉난방기","p":"17","eff":"4/5","cc":"6.7","ch":"7.2","pc":"2.30","ph":"1.87","mp":"1/2/220","si":"840×256×840","so":"780×550×290","pl":"9.52","pg":"15.88"},"RAV-SM1104U":{"t":"냉난방기","cat":"도시바 천장 카세트형 4way 냉난방기","p":"28","eff":"4/4","cc":"10.0","ch":"11.6","pc":"3.02","ph":"3.01","mp":"1/2/220","si":"840×319×840","so":"900×890×320","pl":"9.52","pg":"15.88"},"RAV-SM1404U":{"t":"냉난방기","cat":"도시바 천장 카세트형 4way 냉난방기","p":"33","eff":"4/4","cc":"12.0","ch":"12.4","pc":"4.29","ph":"3.27","mp":"1/2/220","si":"840×319×840","so":"900×890×320","pl":"9.52","pg":"15.88"},"RAV-SM1604U":{"t":"냉난방기","cat":"도시바 천장 카세트형 4way 냉난방기","p":"38","eff":"3/4","cc":"14.0","ch":"15.2","pc":"5.00","ph":"4.20","mp":"1/2/220","si":"840×319×840","so":"900×1,340×310","pl":"9.52","pg":"15.88"},"DACP-0071GAWSD":{"t":"냉난방기","cat":"천장 카세트형 1way 냉난방기","p":"7","eff":"4/4","cc":"2.8","ch":"3.4","pc":"0.81","ph":"0.92","mp":"1/2/220","si":"880×130×450","so":"720×495×270","pl":"6.35","pg":"9.52"},"DACP-0091GAWSD":{"t":"냉난방기","cat":"천장 카세트형 1way 냉난방기","p":"9","eff":"5/5","cc":"3.6","ch":"4.0","pc":"1.25","ph":"1.07","mp":"1/2/220","si":"880×130×450","so":"720×495×270","pl":"6.35","pg":"9.52"},"DACP-0111GAWSD":{"t":"냉난방기","cat":"천장 카세트형 1way 냉난방기","p":"11","eff":"5/5","cc":"4.4","ch":"5.0","pc":"1.52","ph":"1.61","mp":"1/2/220","si":"880×130×450","so":"765×555×303","pl":"6.35","pg":"9.52"},"EASB-0161RHAMD":{"t":"에어컨","cat":"The Opus 에어컨 (일반형)","p":"16","eff":"1","cc":"6.5","ch":"","pc":"1.55","ph":"","mp":"1/2/220","si":"390×1,915×280","so":"995×673×380","pl":"6.35","pg":"15.88"},"EASB-0181RHAMD":{"t":"에어컨","cat":"The Opus 에어컨 (일반형)","p":"18","eff":"1","cc":"7.2","ch":"","pc":"1.75","ph":"","mp":"1/2/220","si":"390×1,915×280","so":"995×673×380","pl":"6.35","pg":"15.88"},"EASB-0161RAAMD":{"t":"에어컨","cat":"The Opus 에어컨 (일반형)","p":"16","eff":"3","cc":"6.5","ch":"","pc":"2.90","ph":"","mp":"1/2/220","si":"390×1,915×280","so":"995×673×380","pl":"6.35","pg":"15.88"},"EASB-0231RAAMD":{"t":"에어컨","cat":"The Opus 에어컨 (일반형)","p":"23","eff":"4","cc":"8.3","ch":"","pc":"2.90","ph":"","mp":"1/2/220","si":"390×1,915×280","so":"995×673×380","pl":"6.35","pg":"15.88"},"DASB-0161XAWMD":{"t":"에어컨","cat":"에어로 18단 에어컨 (일반형)","p":"16","eff":"3","cc":"6.5","ch":"","pc":"2.42","ph":"","mp":"1/2/220","si":"360×1,915×341","so":"884×555×347","pl":"6.35","pg":"15.88"},"DASB-0163XAWMD":{"t":"에어컨","cat":"에어로 18단 에어컨 (일반형)","p":"16","eff":"3","cc":"6.5","ch":"","pc":"2.42","ph":"","mp":"1/2/220","si":"360×1,915×341","so":"884×555×347","pl":"6.35","pg":"15.88"},"DASB-0181XAWMD":{"t":"에어컨","cat":"에어로 18단 에어컨 (일반형)","p":"18 )","eff":"3","cc":"7.2","ch":"","pc":"2.90","ph":"","mp":"1/2/220","si":"360×1,915×341","so":"995×673×380","pl":"6.35","pg":"15.88"},"DASB-0183XAWMD":{"t":"에어컨","cat":"에어로 18단 에어컨 (일반형)","p":"18 )","eff":"3","cc":"7.2","ch":"","pc":"2.90","ph":"","mp":"1/2/220","si":"360×1,915×341","so":"995×673×380","pl":"6.35","pg":"15.88"},"DASB-0231XAWMD":{"t":"에어컨","cat":"에어로 18단 에어컨 (일반형)","p":"23","eff":"3","cc":"8.3","ch":"","pc":"2.90","ph":"","mp":"1/2/220","si":"360×1,915×341","so":"995×673×380","pl":"6.35","pg":"15.88"},"DASB-0233XAWMD":{"t":"에어컨","cat":"에어로 18단 에어컨 (일반형)","p":"23","eff":"3","cc":"8.3","ch":"","pc":"2.90","ph":"","mp":"1/2/220","si":"360×1,915×341","so":"995×673×380","pl":"6.35","pg":"15.88"},"DAMC-0653DAWSD":{"t":"에어컨","cat":"중대형 인버터 에어컨","p":"16","eff":"5","cc":"6.5","ch":"","pc":"2.37","ph":"","mp":"1/2/220","si":"502×1,780×305","so":"805×554×330","pl":"6.35","pg":"12.70"},"DAMC-0723DAWSD":{"t":"에어컨","cat":"중대형 인버터 에어컨","p":"18","eff":"5","cc":"7.2","ch":"","pc":"2.58","ph":"","mp":"1/2/220","si":"502×1,780×305","so":"805×554×330","pl":"6.35","pg":"12.70"},"DAMC-0853DAWSD":{"t":"에어컨","cat":"중대형 인버터 에어컨","p":"24","eff":"5","cc":"8.5","ch":"","pc":"3.28","ph":"","mp":"1/2/220","si":"502×1,780×305","so":"890×673×342","pl":"6.35","pg":"12.70"},"DAMC-1101EAWSD":{"t":"에어컨","cat":"중대형 인버터 에어컨","p":"30","eff":"4","cc":"11.0","ch":"","pc":"3.50","ph":"","mp":"1/2/220","si":"585×1,830×405","so":"946×810×420","pl":"9.52","pg":"15.88"},"DAMC-1451EAWSX":{"t":"에어컨","cat":"중대형 인버터 에어컨","p":"40","eff":"5","cc":"14.5","ch":"","pc":"6.20","ph":"","mp":"3/4/380","si":"585×1,830×405","so":"946×810×420","pl":"9.52","pg":"15.88"},"DLCF2301LAWWSX":{"t":"에어컨","cat":"대형 인버터 에어컨","p":"60","eff":"","cc":"23.0","ch":"","pc":"8.80","ph":"","mp":"3/4/380","si":"1,100×1,850×470","so":"1286*1027*585","pl":"9.52","pg":"22.20"},"DLCF2901LAWWSX":{"t":"에어컨","cat":"대형 인버터 에어컨","p":"80","eff":"","cc":"29.0","ch":"","pc":"11.10","ph":"","mp":"3/4/380","si":"1,100×1,850×470","so":"1286*1027*585","pl":"12.70","pg":"22.20"},"CP-755AXE":{"t":"에어컨","cat":"대형 에어컨","p":"58","eff":"","cc":"21.0","ch":"","pc":"7.90","ph":"","mp":"3/4/380","si":"1,100×1,850×470","so":"1,130×945×433","pl":"12.70","pg":"25.40"},"CP-1008AXD":{"t":"에어컨","cat":"대형 에어컨","p":"85","eff":"","cc":"31.0","ch":"","pc":"12.30","ph":"","mp":"3/4/380","si":"1,280×1,850×470","so":"1,400×910×760","pl":"12.70","pg":"25.40"},"CP-1008AWD":{"t":"에어컨","cat":"대형 에어컨","p":"85","eff":"","cc":"31.0","ch":"","pc":"12.30","ph":"","mp":"3/3/220","si":"1,280×1,850×470","so":"1,400×910×760","pl":"12.70","pg":"25.40"},"CP-1008AYD":{"t":"에어컨","cat":"대형 에어컨","p":"85","eff":"","cc":"31.0","ch":"","pc":"12.30","ph":"","mp":"3/3/440","si":"1,280×1,850×470","so":"1,400×910×760","pl":"12.70","pg":"25.40"},"CP-1508AXD":{"t":"에어컨","cat":"대형 에어컨","p":"115","eff":"","cc":"42.0","ch":"","pc":"15.60","ph":"","mp":"3/4/380","si":"1,280×1,850×640","so":"1,400×910×760","pl":"15.88","pg":"34.93"},"CP-1508AWD":{"t":"에어컨","cat":"대형 에어컨","p":"115","eff":"","cc":"42.0","ch":"","pc":"15.60","ph":"","mp":"3/3/220","si":"1,280×1,850×640","so":"1,400×910×760","pl":"15.88","pg":"34.93"},"CP-1508AYD":{"t":"에어컨","cat":"대형 에어컨","p":"115","eff":"","cc":"42.0","ch":"","pc":"15.60","ph":"","mp":"3/3/440","si":"1,280×1,850×640","so":"1,400×910×760","pl":"15.88","pg":"34.93"},"CP-2008AXD":{"t":"에어컨","cat":"대형 에어컨","p":"165","eff":"","cc":"60.0","ch":"","pc":"25.60","ph":"","mp":"3/4/380","si":"1,600×1,900×700","so":"1,400×910×760","pl":"12.70","pg":"25.40"},"CP-2008AWD":{"t":"에어컨","cat":"대형 에어컨","p":"165","eff":"","cc":"60.0","ch":"","pc":"25.60","ph":"","mp":"3/3/220","si":"1,600×1,900×700","so":"1,400×910×760","pl":"12.70","pg":"25.40"},"CP-2008AYD":{"t":"에어컨","cat":"대형 에어컨","p":"165","eff":"","cc":"60.0","ch":"","pc":"25.60","ph":"","mp":"3/3/440","si":"1,600×1,900×700","so":"1,400×910×760","pl":"12.70","pg":"25.40"},"IAMB-0651NAWSD":{"t":"에어컨","cat":"마이디어 중대형 인버터 에어컨","p":"16 ´","eff":"4","cc":"6.5","ch":"","pc":"2.10","ph":"","mp":"1/2/220","si":"380×1,802×392","so":"805×554×330","pl":"6.35","pg":"12.70"},"IAMB-0721NAWSD":{"t":"에어컨","cat":"마이디어 중대형 인버터 에어컨","p":"18","eff":"4","cc":"7.2","ch":"","pc":"2.48","ph":"","mp":"1/2/220","si":"380×1,802×392","so":"805×554×330","pl":"6.35","pg":"12.70"},"IAMB-0851NAWSD":{"t":"에어컨","cat":"마이디어 중대형 인버터 에어컨","p":"24","eff":"3","cc":"8.5","ch":"","pc":"2.66","ph":"","mp":"1/2/220","si":"380×1,802×392","so":"805×554×330","pl":"6.35","pg":"12.70"},"NRCA061CAWWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"6","eff":"1","cc":"2.3","ch":"","pc":"0.55","ph":"","mp":"1/2/220","si":"806×296×200","so":"765×555×303","pl":"6.35","pg":"9.52"},"DARC-0081CAWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"8","eff":"1","cc":"3.2","ch":"","pc":"0.80","ph":"","mp":"1/2/220","si":"806×296×200","so":"765×555×303","pl":"6.35","pg":"9.52"},"DARC-0101CAWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"10","eff":"1","cc":"4.0","ch":"","pc":"1.00","ph":"","mp":"1/2/220","si":"971×321×226","so":"765×555×303","pl":"6.35","pg":"12.70"},"DARB-0061GAWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"6","eff":"1","cc":"2.3","ch":"","pc":"0.50","ph":"","mp":"1/2/220","si":"813×289×201","so":"720×495×270","pl":"6.35","pg":"9.52"},"DARB-0081GAWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"8","eff":"1","cc":"3.2","ch":"","pc":"0.72","ph":"","mp":"1/2/220","si":"813×289×201","so":"765×555×303","pl":"6.35","pg":"9.52"},"DARB-0101GAWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"10","eff":"1","cc":"4.0","ch":"","pc":"1.02","ph":"","mp":"1/2/220","si":"813×289×201","so":"765×555×303","pl":"6.35","pg":"9.52"},"DARB-0062GDWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"6","eff":"5","cc":"2.3","ch":"","pc":"0.80","ph":"","mp":"1/2/220","si":"723×286×199","so":"668×469×252","pl":"6.35","pg":"9.52"},"AARB-0082GDWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"8","eff":"5","cc":"3.2","ch":"","pc":"1.23","ph":"","mp":"1/2/220","si":"723×286×199","so":"720×495×270","pl":"6.35","pg":"9.52"},"AARB-0102GDWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"10","eff":"5","cc":"4.0","ch":"","pc":"1.45","ph":"","mp":"1/2/220","si":"813×289×201","so":"720×495×270","pl":"6.35","pg":"9.52"},"DARB-0132GDWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"13","eff":"4","cc":"5.2","ch":"","pc":"2.05","ph":"","mp":"1/2/220","si":"975×308×218","so":"765×555×303","pl":"6.35","pg":"12.70"},"DARB-0162GDWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"16","eff":"4","cc":"6.5","ch":"","pc":"2.09","ph":"","mp":"1/2/220","si":"1,055×330×231","so":"765×555×303","pl":"6.35","pg":"12.70"},"DARB-0081FAWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"8","eff":"5","cc":"3.2","ch":"","pc":"1.05","ph":"","mp":"1/2/220","si":"715×285×194","so":"720×495×270","pl":"6.35","pg":"9.52"},"BARB-0081FAWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"8","eff":"5","cc":"3.2","ch":"","pc":"1.05","ph":"","mp":"1/2/220","si":"715×285×194","so":"720×495×270","pl":"6.35","pg":"9.52"},"DARB-0101FAWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"10","eff":"5","cc":"4.0","ch":"","pc":"1.45","ph":"","mp":"1/2/220","si":"805×285×194","so":"720×495×270","pl":"6.35","pg":"12.70"},"IARB-0062FAWSD":{"t":"에어컨","cat":"마이디어 벽걸이형 인버터 에어컨","p":"´ 6","eff":"5","cc":"2.3","ch":"","pc":"0.80","ph":"","mp":"1/2/220","si":"715×285×194","so":"668×469×252","pl":"6.35","pg":"9.52"},"CAWB-0061YAWSD":{"t":"에어컨","cat":"창문형 에어컨","p":"6","eff":"1","cc":"2.3","ch":"","pc":"0.72","ph":"","mp":"1/2/220","si":"400×750×295","so":"","pl":"","pg":""},"DAPB-0090IDWSD":{"t":"에어컨","cat":"이동식 에어컨","p":"9","eff":"1","cc":"3.6","ch":"","pc":"1.30","ph":"","mp":"1/2/220","si":"423×694×348","so":"","pl":"","pg":""},"OAPB-0090IDWSD":{"t":"에어컨","cat":"이동식 에어컨","p":"9","eff":"1","cc":"3.6","ch":"","pc":"1.30","ph":"","mp":"1/2/220","si":"423×694×348","so":"","pl":"","pg":""},"DACB-0061GAWSD":{"t":"에어컨","cat":"천장 카세트형 1way 에어컨","p":"6","eff":"4","cc":"2.3","ch":"","pc":"0.82","ph":"","mp":"1/2/220","si":"880×130×450","so":"668×469×252","pl":"6.35","pg":"9.52"},"DACB-0081GAWSD":{"t":"에어컨","cat":"천장 카세트형 1way 에어컨","p":"8","eff":"5","cc":"3.2","ch":"","pc":"1.17","ph":"","mp":"1/2/220","si":"880×130×450","so":"720×495×270","pl":"6.35","pg":"9.52"},"DACB-0101GAWSD":{"t":"에어컨","cat":"천장 카세트형 1way 에어컨","p":"10","eff":"5","cc":"4.0","ch":"","pc":"1.45","ph":"","mp":"1/2/220","si":"880×130×450","so":"720×495×270","pl":"6.35","pg":"12.70"}};
+const MODELS = Object.keys(SPECS).sort();
 
 document.getElementById("modelCount").textContent = `우리 모델 ${MODELS.length}종`;
 
@@ -294,6 +341,9 @@ const fallback = document.getElementById("fallback");
 const resultBox = document.getElementById("resultBox");
 const resLabel = document.getElementById("resLabel");
 const resModel = document.getElementById("resModel");
+const resCat = document.getElementById("resCat");
+const specGrid = document.getElementById("specGrid");
+const specLink = document.getElementById("specLink");
 const resRaw = document.getElementById("resRaw");
 const scanBtn = document.getElementById("scanBtn");
 
@@ -307,12 +357,48 @@ function norm(s) {
 function soft(s) {
   return norm(s).replace(/O/g, "0").replace(/I/g, "1").replace(/L/g, "1");
 }
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
+}
 
-function showResult(kind, label, model, raw) {
+document.getElementById("resCloseBtn").onclick = () => {
+  resultBox.className = "result";
+};
+
+function showMessage(kind, label, model, raw) {
   resultBox.className = "result show " + kind;
   resLabel.textContent = label || "";
   resModel.textContent = model || "";
+  resCat.textContent = "";
+  specGrid.innerHTML = "";
+  specLink.style.display = "none";
   resRaw.textContent = raw || "";
+}
+
+function showSpecMatch(model, rawText) {
+  const info = SPECS[model] || {};
+  resultBox.className = "result show ok";
+  resLabel.textContent = "우리 제품 확인됨 (스펙 매칭)";
+  resModel.textContent = model;
+  resCat.textContent = [info.t, info.cat].filter(Boolean).join(" · ");
+
+  const cells = [];
+  if (info.p) cells.push(["평형", `${info.p}평형`]);
+  if (info.eff) cells.push(["에너지효율", `${info.eff}등급`]);
+  if (info.cc) cells.push(["냉방능력", `${info.cc} kW`]);
+  if (info.ch) cells.push(["난방능력", `${info.ch} kW`]);
+  if (info.pc) cells.push(["냉방소비전력", `${info.pc} kW`]);
+  if (info.ph) cells.push(["난방소비전력", `${info.ph} kW`]);
+  if (info.mp) cells.push(["전원", info.mp, true]);
+  if (info.pl || info.pg) cells.push(["배관(액/가스)", `${info.pl || "-"} / ${info.pg || "-"}`, true]);
+  if (info.si) cells.push(["실내기 크기", info.si, true]);
+  if (info.so) cells.push(["실외기 크기", info.so, true]);
+
+  specGrid.innerHTML = cells.map(([k, v, full]) =>
+    `<div class="spec-cell${full ? " full" : ""}"><div class="spec-k">${esc(k)}</div><div class="spec-v">${esc(v)}</div></div>`
+  ).join("");
+  specLink.style.display = "inline-flex";
+  resRaw.textContent = rawText ? `읽힌 글자: ${rawText.slice(0, 60)}` : "";
 }
 
 async function startCamera() {
@@ -323,7 +409,7 @@ async function startCamera() {
   try {
     if (stream) stream.getTracks().forEach(t => t.stop());
     stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } },
+      video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } },
       audio: false
     });
     video.srcObject = stream;
@@ -364,29 +450,6 @@ function preprocess(src) {
   return c;
 }
 
-function matchModel(text) {
-  const clean = norm(text);
-  const sText = soft(text);
-  // Longest match first so CP-1008HXD beats CP-1008HX
-  const sorted = MODELS.slice().sort((a, b) => b.length - a.length);
-  for (const m of sorted) {
-    if (clean.includes(norm(m)) || sText.includes(soft(m))) {
-      return m;
-    }
-  }
-  // Fuzzy 1-char tolerance for long model codes (>= 9 chars)
-  const tokens = String(text || "").toUpperCase().match(/[A-Z0-9-]{7,20}/g) || [];
-  for (const tok of tokens) {
-    const ts = soft(tok);
-    for (const m of sorted) {
-      const ms = soft(m);
-      if (ms.length < 9 || Math.abs(ts.length - ms.length) > 1) continue;
-      if (lev(ts, ms) <= 1) return m;
-    }
-  }
-  return null;
-}
-
 function lev(a, b) {
   const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
   for (let i = 0; i <= a.length; i++) dp[i][0] = i;
@@ -403,11 +466,30 @@ function lev(a, b) {
   return dp[a.length][b.length];
 }
 
+function matchModel(text) {
+  const clean = norm(text);
+  const sText = soft(text);
+  const sorted = MODELS.slice().sort((a, b) => b.length - a.length);
+  for (const m of sorted) {
+    if (clean.includes(norm(m)) || sText.includes(soft(m))) return m;
+  }
+  const tokens = String(text || "").toUpperCase().match(/[A-Z0-9-]{7,20}/g) || [];
+  for (const tok of tokens) {
+    const ts = soft(tok);
+    for (const m of sorted) {
+      const ms = soft(m);
+      if (ms.length < 9 || Math.abs(ts.length - ms.length) > 1) continue;
+      if (lev(ts, ms) <= 1) return m;
+    }
+  }
+  return null;
+}
+
 async function recognizeCanvas(rawCanvas) {
   if (busy) return;
   busy = true;
   scanBtn.disabled = true;
-  showResult("loading", "인식 중...", "잠시만요", "첫 실행 시 인식 엔진을 내려받아 몇 초 걸립니다.");
+  showMessage("loading", "인식 중...", "잠시만요", "첫 실행 시 인식 엔진을 내려받아 몇 초 걸립니다.");
   try {
     const prep = preprocess(rawCanvas);
     const worker = await getWorker();
@@ -415,12 +497,12 @@ async function recognizeCanvas(rawCanvas) {
     const rawText = (data && data.text ? data.text : "").replace(/\s+/g, " ").trim();
     const hit = matchModel(rawText);
     if (hit) {
-      showResult("ok", "우리 모델 확인됨 (일치)", hit, rawText ? `읽힌 글자: ${rawText.slice(0, 60)}` : "");
+      showSpecMatch(hit, rawText);
     } else {
-      showResult("bad", "확인하세요 (일치 모델 없음)", rawText ? rawText.slice(0, 28) : "글자 인식 안 됨", rawText ? `전체 읽힘: ${rawText.slice(0, 80)}` : "초록 네모 안에 모델명을 더 크게 맞춰 다시 스캔해 주세요.");
+      showMessage("bad", "확인하세요 (일치 모델 없음)", rawText ? rawText.slice(0, 28) : "글자 인식 안 됨", rawText ? `전체 읽힘: ${rawText.slice(0, 80)}` : "네모 안에 모델명을 더 크게 맞춰 다시 스캔해 주세요.");
     }
   } catch (e) {
-    showResult("bad", "인식 오류", "다시 시도해 주세요", String(e && e.message ? e.message : ""));
+    showMessage("bad", "인식 오류", "다시 시도해 주세요", String(e && e.message ? e.message : ""));
   } finally {
     busy = false;
     scanBtn.disabled = false;
@@ -434,14 +516,17 @@ scanBtn.onclick = () => {
   }
   const vw = video.videoWidth;
   const vh = video.videoHeight;
-  const cx = Math.round(vw * 0.06);
-  const cy = Math.round(vh * 0.30);
-  const cw = Math.round(vw * 0.88);
-  const ch = Math.round(vh * 0.36);
+  // 확대된 스캔 영역 전체에 맞춰 넓게 크롭
+  const cx = Math.round(vw * 0.03);
+  const cy = Math.round(vh * 0.08);
+  const cw = Math.round(vw * 0.94);
+  const ch = Math.round(vh * 0.78);
   const c = document.createElement("canvas");
-  c.width = cw;
-  c.height = ch;
-  c.getContext("2d").drawImage(video, cx, cy, cw, ch, 0, 0, cw, ch);
+  const maxW = 1400;
+  const sc = cw > maxW ? maxW / cw : 1;
+  c.width = Math.round(cw * sc);
+  c.height = Math.round(ch * sc);
+  c.getContext("2d").drawImage(video, cx, cy, cw, ch, 0, 0, c.width, c.height);
   recognizeCanvas(c);
 };
 
@@ -452,7 +537,7 @@ document.getElementById("fileInput").onchange = (ev) => {
   r.onload = () => {
     const img = new Image();
     img.onload = () => {
-      const maxW = 1100;
+      const maxW = 1400;
       const sc = img.width > maxW ? maxW / img.width : 1;
       const c = document.createElement("canvas");
       c.width = Math.round(img.width * sc);
