@@ -10,284 +10,116 @@
 <style>
 * { box-sizing: border-box; }
 html, body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: 100%;
-  background: #000;
-  color: #fff;
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  background: #000; color: #fff;
   font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
   overflow: hidden;
   -webkit-tap-highlight-color: transparent;
 }
-.app {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  background: #000;
-}
+.app { position: fixed; inset: 0; display: flex; flex-direction: column; background: #000; }
 .top {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 10;
+  position: absolute; top: 0; left: 0; right: 0; z-index: 10;
   padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
-  background: linear-gradient(to bottom, rgb(0 0 0 / .72), transparent);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  background: linear-gradient(to bottom, rgb(0 0 0 / .75), transparent);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
-.brand {
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+.brand { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+.top-right { display: flex; align-items: center; gap: 6px; }
+.torch-btn {
+  min-height: 32px; padding: 0 11px; border: 0; border-radius: 999px;
+  background: rgb(255 255 255 / .18); color: #fff;
+  font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; display: none;
 }
+.torch-btn.show { display: inline-flex; align-items: center; }
+.torch-btn.on { background: #F7B733; color: #111; }
 .count {
-  font-size: 12px;
-  font-weight: 600;
-  color: rgb(255 255 255 / .84);
-  background: rgb(255 255 255 / .16);
-  padding: 5px 10px;
-  border-radius: 999px;
+  font-size: 12px; font-weight: 600; color: rgb(255 255 255 / .86);
+  background: rgb(255 255 255 / .16); padding: 5px 10px; border-radius: 999px;
 }
+.stage { position: relative; flex: 1 1 auto; width: 100%; height: 100%; overflow: hidden; }
+video { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-.stage {
-  position: relative;
-  flex: 1 1 auto;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* 최대한 크게 확대한 초록 스캔 영역 */
+/* 라벨 높이에 딱 맞춘 정밀 가로 와이드 스캔 영역 */
 .guide {
   position: absolute;
-  left: 3%;
-  right: 3%;
-  top: calc(56px + env(safe-area-inset-top));
-  bottom: calc(118px + env(safe-area-inset-bottom));
+  left: 5%; right: 5%;
+  top: 30%; bottom: 44%;
   border: 3px solid #4AD98D;
-  border-radius: 18px;
-  box-shadow: 0 0 0 9999px rgb(0 0 0 / .24);
+  border-radius: 16px;
+  box-shadow: 0 0 0 9999px rgb(0 0 0 / .46);
   pointer-events: none;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-bottom: 12px;
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px;
 }
 .guide span {
-  background: rgb(0 0 0 / .68);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 6px 14px;
-  border-radius: 999px;
+  background: rgb(0 0 0 / .72); color: #fff;
+  font-size: 12.5px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
 }
 
 .cam-fallback {
-  position: absolute;
-  inset: 0;
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  padding: 24px;
-  text-align: center;
-  background: #111;
-  z-index: 5;
+  position: absolute; inset: 0; display: none; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px;
+  padding: 24px; text-align: center; background: #111; z-index: 5;
 }
 .cam-fallback.show { display: flex; }
-.cam-fallback p {
-  margin: 0;
-  font-size: 14px;
-  color: rgb(255 255 255 / .84);
-  line-height: 1.5;
-}
+.cam-fallback p { margin: 0; font-size: 14px; color: rgb(255 255 255 / .84); line-height: 1.5; }
 .btn-start {
-  min-height: 48px;
-  padding: 0 24px;
-  border: 0;
-  border-radius: 999px;
-  background: #fff;
-  color: #111;
-  font: inherit;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
+  min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px;
+  background: #fff; color: #111; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
 }
 .btn-file {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 46px;
-  padding: 0 22px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / .16);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 46px; padding: 0 22px; border-radius: 999px;
+  background: rgb(255 255 255 / .16); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
 }
-input[type="file"] {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-}
+input[type="file"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 .bottom {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 20;
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 20;
   padding: 12px 14px calc(18px + env(safe-area-inset-bottom));
   background: linear-gradient(to top, rgb(0 0 0 / .92) 72%, transparent);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  align-items: center;
+  display: flex; flex-direction: column; gap: 10px; align-items: center;
 }
-
 .result {
-  width: 100%;
-  max-width: 480px;
-  max-height: 58vh;
-  overflow-y: auto;
-  border-radius: 20px;
-  padding: 15px 16px;
-  display: none;
-  flex-direction: column;
-  gap: 8px;
+  width: 100%; max-width: 480px; max-height: 56vh; overflow-y: auto;
+  border-radius: 20px; padding: 14px 16px;
+  display: none; flex-direction: column; gap: 8px;
   box-shadow: 0 12px 32px rgb(0 0 0 / .45);
 }
 .result.show { display: flex; }
 .result.loading { background: #262930; color: #fff; }
 .result.ok { background: #0E6B3C; color: #fff; }
 .result.bad { background: #B82626; color: #fff; }
-.res-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.res-label {
-  font-size: 12.5px;
-  font-weight: 700;
-  opacity: .92;
-}
+.res-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.res-label { font-size: 12.5px; font-weight: 700; opacity: .92; }
 .res-close {
-  min-width: 32px;
-  height: 28px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 999px;
-  background: rgb(255 255 255 / .2);
-  color: #fff;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
+  min-width: 32px; height: 28px; padding: 0 10px; border: 0; border-radius: 999px;
+  background: rgb(255 255 255 / .2); color: #fff; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
 }
-.res-model {
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  word-break: break-all;
-}
-.res-cat {
-  font-size: 13px;
-  font-weight: 600;
-  opacity: .9;
-}
-.spec-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 6px;
-  margin-top: 2px;
-}
-.spec-cell {
-  background: rgb(255 255 255 / .14);
-  border-radius: 10px;
-  padding: 8px 10px;
-}
+.res-model { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; word-break: break-all; }
+.res-cat { font-size: 13px; font-weight: 600; opacity: .9; }
+.spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 2px; }
+.spec-cell { background: rgb(255 255 255 / .14); border-radius: 10px; padding: 8px 10px; }
 .spec-cell.full { grid-column: 1 / -1; }
-.spec-k {
-  font-size: 11px;
-  opacity: .78;
-}
-.spec-v {
-  font-size: 13.5px;
-  font-weight: 700;
-  margin-top: 2px;
-}
+.spec-k { font-size: 11px; opacity: .78; }
+.spec-v { font-size: 13.5px; font-weight: 700; margin-top: 2px; }
 .spec-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 40px;
-  margin-top: 4px;
-  border-radius: 12px;
-  background: #fff;
-  color: #0E6B3C;
-  text-decoration: none;
-  font-size: 13.5px;
-  font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; margin-top: 4px; border-radius: 12px;
+  background: #fff; color: #0E6B3C; text-decoration: none; font-size: 13.5px; font-weight: 800;
 }
-.res-raw {
-  font-size: 12px;
-  opacity: .88;
-  line-height: 1.4;
-  word-break: break-all;
-}
+.res-raw { font-size: 12px; opacity: .88; line-height: 1.4; word-break: break-all; }
 
-.btn-row {
-  width: 100%;
-  max-width: 480px;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px;
-}
+.btn-row { width: 100%; max-width: 480px; display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 .shutter {
-  min-height: 56px;
-  border: 0;
-  border-radius: 999px;
-  background: #fff;
-  color: #111;
-  font: inherit;
-  font-size: 17px;
-  font-weight: 800;
-  cursor: pointer;
+  min-height: 56px; border: 0; border-radius: 999px;
+  background: #fff; color: #111; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer;
 }
 .shutter:active { transform: scale(.97); }
 .shutter:disabled { opacity: .55; }
 .pick-btn {
-  min-height: 56px;
-  padding: 0 18px;
-  border: 0;
-  border-radius: 999px;
-  background: rgb(255 255 255 / .2);
-  color: #fff;
-  font: inherit;
-  font-size: 13.5px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
+  min-height: 56px; padding: 0 18px; border: 0; border-radius: 999px;
+  background: rgb(255 255 255 / .2); color: #fff; font: inherit; font-size: 13.5px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
 }
 </style>
 </head>
@@ -295,12 +127,15 @@ input[type="file"] {
 <div class="app">
   <div class="top">
     <div class="brand">이앤티명지 모델 스캔</div>
-    <div class="count" id="modelCount"></div>
+    <div class="top-right">
+      <button class="torch-btn" type="button" id="torchBtn">플래시</button>
+      <div class="count" id="modelCount"></div>
+    </div>
   </div>
 
   <div class="stage">
     <video id="video" autoplay playsinline muted></video>
-    <div class="guide"><span>모델명을 네모 안에 크게 맞춰 스캔하세요</span></div>
+    <div class="guide"><span>모델명 줄을 초록 네모 안에 딱 맞추세요</span></div>
     <div class="cam-fallback" id="fallback">
       <p>카메라 권한이 필요해요.<br>아래 버튼을 눌러 카메라를 켜 주세요.</p>
       <button class="btn-start" type="button" id="startCamBtn">카메라 켜기</button>
@@ -338,6 +173,7 @@ document.getElementById("modelCount").textContent = `우리 모델 ${MODELS.leng
 
 const video = document.getElementById("video");
 const fallback = document.getElementById("fallback");
+const torchBtn = document.getElementById("torchBtn");
 const resultBox = document.getElementById("resultBox");
 const resLabel = document.getElementById("resLabel");
 const resModel = document.getElementById("resModel");
@@ -348,6 +184,8 @@ const resRaw = document.getElementById("resRaw");
 const scanBtn = document.getElementById("scanBtn");
 
 let stream = null;
+let videoTrack = null;
+let torchOn = false;
 let workerPromise = null;
 let busy = false;
 
@@ -355,7 +193,14 @@ function norm(s) {
   return String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 }
 function soft(s) {
-  return norm(s).replace(/O/g, "0").replace(/I/g, "1").replace(/L/g, "1");
+  return norm(s)
+    .replace(/O/g, "0")
+    .replace(/Q/g, "0")
+    .replace(/I/g, "1")
+    .replace(/L/g, "1")
+    .replace(/Z/g, "2")
+    .replace(/S/g, "5")
+    .replace(/B/g, "8");
 }
 function esc(s) {
   return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
@@ -414,18 +259,36 @@ async function startCamera() {
     });
     video.srcObject = stream;
     fallback.classList.remove("show");
+    videoTrack = stream.getVideoTracks()[0];
+    if (videoTrack && videoTrack.getCapabilities) {
+      const caps = videoTrack.getCapabilities();
+      if (caps.torch) torchBtn.classList.add("show");
+    }
   } catch (e) {
     fallback.classList.add("show");
   }
 }
 
+torchBtn.onclick = async () => {
+  if (!videoTrack) return;
+  try {
+    torchOn = !torchOn;
+    await videoTrack.applyConstraints({ advanced: [{ torch: torchOn }] });
+    torchBtn.classList.toggle("on", torchOn);
+    torchBtn.textContent = torchOn ? "플래시 ON" : "플래시";
+  } catch (e) {
+    torchOn = false;
+  }
+};
+
 async function getWorker() {
   if (!window.Tesseract) throw new Error("OCR 엔진 로드 실패");
   if (!workerPromise) {
     workerPromise = (async () => {
-      const w = await window.Tesseract.createWorker("eng");
+      const w = await window.Tesseract.createWorker("eng", 1);
       await w.setParameters({
-        tessedit_char_whitelist: "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789- "
+        tessedit_char_whitelist: "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789- ",
+        preserve_interword_spaces: "1"
       });
       return w;
     })();
@@ -433,17 +296,41 @@ async function getWorker() {
   return workerPromise;
 }
 
-function preprocess(src) {
+/* 1차: 글자가 뭉개지지 않는 부드러운 흑백 + 해상도 업스케일 */
+function makeGrayscaleCanvas(src) {
+  const scale = src.width < 1100 ? Math.min(2.2, 1400 / src.width) : 1;
   const c = document.createElement("canvas");
-  c.width = src.width;
-  c.height = src.height;
+  c.width = Math.round(src.width * scale);
+  c.height = Math.round(src.height * scale);
   const ctx = c.getContext("2d");
-  ctx.drawImage(src, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(src, 0, 0, c.width, c.height);
   const im = ctx.getImageData(0, 0, c.width, c.height);
   const d = im.data;
   for (let i = 0; i < d.length; i += 4) {
-    const g = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-    const v = g > 140 ? Math.min(255, g * 1.18) : Math.max(0, g * 0.72);
+    const g = Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+    d[i] = d[i + 1] = d[i + 2] = g;
+  }
+  ctx.putImageData(im, 0, 0);
+  return c;
+}
+
+/* 2차: 평균 밝기 기반 적응 대비 보정 (어두운 창고/회색 박스용) */
+function makeAdaptiveCanvas(src) {
+  const c = makeGrayscaleCanvas(src);
+  const ctx = c.getContext("2d");
+  const im = ctx.getImageData(0, 0, c.width, c.height);
+  const d = im.data;
+  let sum = 0;
+  const count = d.length / 4;
+  for (let i = 0; i < d.length; i += 4) sum += d[i];
+  const mean = sum / Math.max(1, count);
+  const low = Math.max(0, mean - 48);
+  const high = Math.min(255, mean + 42);
+  const span = Math.max(1, high - low);
+  for (let i = 0; i < d.length; i += 4) {
+    const v = Math.max(0, Math.min(255, ((d[i] - low) / span) * 255));
     d[i] = d[i + 1] = d[i + 2] = v;
   }
   ctx.putImageData(im, 0, 0);
@@ -470,37 +357,75 @@ function matchModel(text) {
   const clean = norm(text);
   const sText = soft(text);
   const sorted = MODELS.slice().sort((a, b) => b.length - a.length);
+
+  // 1) 정확 포함
   for (const m of sorted) {
-    if (clean.includes(norm(m)) || sText.includes(soft(m))) return m;
+    if (clean.includes(norm(m))) return m;
   }
-  const tokens = String(text || "").toUpperCase().match(/[A-Z0-9-]{7,20}/g) || [];
-  for (const tok of tokens) {
-    const ts = soft(tok);
-    for (const m of sorted) {
-      const ms = soft(m);
-      if (ms.length < 9 || Math.abs(ts.length - ms.length) > 1) continue;
-      if (lev(ts, ms) <= 1) return m;
+  // 2) 유사 문자(O/0, I/1/L, S/5, B/8, Z/2) 정규화 포함
+  for (const m of sorted) {
+    if (sText.includes(soft(m))) return m;
+  }
+  // 3) 슬라이딩 윈도우 퍼지 매칭 (긴 모델명 대상, 1~2글자 오인식 허용)
+  let bestModel = null;
+  let bestDist = 99;
+  for (const m of sorted) {
+    const ms = soft(m);
+    if (ms.length < 9) continue;
+    const maxAllowed = ms.length >= 12 ? 2 : 1;
+    if (sText.length < ms.length - 1) continue;
+    for (let i = 0; i <= sText.length - ms.length; i++) {
+      const win = sText.slice(i, i + ms.length);
+      const dist = lev(win, ms);
+      if (dist <= maxAllowed && dist < bestDist) {
+        bestDist = dist;
+        bestModel = m;
+      }
     }
   }
-  return null;
+  return bestModel;
 }
 
 async function recognizeCanvas(rawCanvas) {
   if (busy) return;
   busy = true;
   scanBtn.disabled = true;
-  showMessage("loading", "인식 중...", "잠시만요", "첫 실행 시 인식 엔진을 내려받아 몇 초 걸립니다.");
+  showMessage("loading", "정밀 인식 중 (1/2단계)...", "잠시만요", "모델명을 또렷하게 읽는 중입니다.");
+  let rawText1 = "";
+  let rawText2 = "";
   try {
-    const prep = preprocess(rawCanvas);
     const worker = await getWorker();
-    const { data } = await worker.recognize(prep);
-    const rawText = (data && data.text ? data.text : "").replace(/\s+/g, " ").trim();
-    const hit = matchModel(rawText);
-    if (hit) {
-      showSpecMatch(hit, rawText);
-    } else {
-      showMessage("bad", "확인하세요 (일치 모델 없음)", rawText ? rawText.slice(0, 28) : "글자 인식 안 됨", rawText ? `전체 읽힘: ${rawText.slice(0, 80)}` : "네모 안에 모델명을 더 크게 맞춰 다시 스캔해 주세요.");
+
+    // 1차: 부드러운 흑백 + 단일 블록(PSM 6)
+    await worker.setParameters({ tessedit_pageseg_mode: "6" });
+    const grayC = makeGrayscaleCanvas(rawCanvas);
+    const r1 = await worker.recognize(grayC);
+    rawText1 = (r1 && r1.data && r1.data.text ? r1.data.text : "").replace(/\s+/g, " ").trim();
+    const hit1 = matchModel(rawText1);
+    if (hit1) {
+      showSpecMatch(hit1, rawText1);
+      return;
     }
+
+    // 2차: 평균 밝기 보정 + 희소 텍스트(PSM 11)
+    showMessage("loading", "정밀 인식 중 (2/2단계)...", "다시 읽는 중", "어두운 라벨 대비를 보정해 한 번 더 확인합니다.");
+    await worker.setParameters({ tessedit_pageseg_mode: "11" });
+    const adaptC = makeAdaptiveCanvas(rawCanvas);
+    const r2 = await worker.recognize(adaptC);
+    rawText2 = (r2 && r2.data && r2.data.text ? r2.data.text : "").replace(/\s+/g, " ").trim();
+    const hit2 = matchModel(rawText2) || matchModel(rawText1 + " " + rawText2);
+    if (hit2) {
+      showSpecMatch(hit2, rawText2 || rawText1);
+      return;
+    }
+
+    const display = (rawText2.length >= rawText1.length ? rawText2 : rawText1);
+    showMessage(
+      "bad",
+      "확인하세요 (일치 모델 없음)",
+      display ? display.slice(0, 28) : "글자 인식 안 됨",
+      display ? `전체 읽힘: ${display.slice(0, 90)}` : "초록 네모 안에 모델명 한 줄만 더 가까이 맞춰 찍어 주세요."
+    );
   } catch (e) {
     showMessage("bad", "인식 오류", "다시 시도해 주세요", String(e && e.message ? e.message : ""));
   } finally {
@@ -514,19 +439,26 @@ scanBtn.onclick = () => {
     document.getElementById("fileInput").click();
     return;
   }
+  // 화면 object-fit: cover 좌표와 정확히 일치하는 크롭 계산
   const vw = video.videoWidth;
   const vh = video.videoHeight;
-  // 확대된 스캔 영역 전체에 맞춰 넓게 크롭
-  const cx = Math.round(vw * 0.03);
-  const cy = Math.round(vh * 0.08);
-  const cw = Math.round(vw * 0.94);
-  const ch = Math.round(vh * 0.78);
+  const rect = video.getBoundingClientRect();
+  const scale = Math.max(rect.width / vw, rect.height / vh);
+  const drawW = vw * scale;
+  const drawH = vh * scale;
+  const offX = (drawW - rect.width) / 2;
+  const offY = (drawH - rect.height) / 2;
+
+  const gRect = document.querySelector(".guide").getBoundingClientRect();
+  const sx = Math.max(0, Math.round((gRect.left - rect.left + offX) / scale));
+  const sy = Math.max(0, Math.round((gRect.top - rect.top + offY) / scale));
+  const sw = Math.min(vw - sx, Math.round(gRect.width / scale));
+  const sh = Math.min(vh - sy, Math.round(gRect.height / scale));
+
   const c = document.createElement("canvas");
-  const maxW = 1400;
-  const sc = cw > maxW ? maxW / cw : 1;
-  c.width = Math.round(cw * sc);
-  c.height = Math.round(ch * sc);
-  c.getContext("2d").drawImage(video, cx, cy, cw, ch, 0, 0, c.width, c.height);
+  c.width = Math.max(10, sw);
+  c.height = Math.max(10, sh);
+  c.getContext("2d").drawImage(video, sx, sy, sw, sh, 0, 0, c.width, c.height);
   recognizeCanvas(c);
 };
 
