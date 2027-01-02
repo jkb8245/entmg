@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111214">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="출하점검">
+<title>이앤티명지 출하점검</title>
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F3F4F6;
+  --fill-strong: #E9ECEF;
+  --text: #111214;
+  --quiet: #6B7078;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --ok: #0F7B45;
+  --ok-bg: #E6F6EE;
+  --bad: #C92A2A;
+  --bad-bg: #FDECEC;
+  --warn: #9A5B00;
+  --warn-bg: #FFF4E0;
+  --line: #E5E8EC;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .07);
+    --fill-strong: rgb(255 255 255 / .12);
+    --text: #F4F5F7;
+    --quiet: #B6BAC4;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --ok: #4AD98D;
+    --ok-bg: rgb(74 217 141 / .15);
+    --bad: #FF6B6B;
+    --bad-bg: rgb(255 107 107 / .16);
+    --warn: #F7B733;
+    --warn-bg: rgb(247 183 51 / .16);
+    --line: rgb(255 255 255 / .10);
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 14px 12px calc(36px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px;
+}
+.top h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+.top .sub { font-size: 12.5px; color: var(--quiet); margin-top: 2px; }
+
+.add-btn {
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--key);
+  color: var(--on-key);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.add-btn:active { transform: scale(.97); }
+
+.slip-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.slip-strip::-webkit-scrollbar { display: none; }
+.slip-pill {
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+.slip-pill.active { background: var(--key); color: var(--on-key); }
+.slip-pill .cnt { font-size: 12px; opacity: .75; }
+
+.notice {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-radius: 14px;
+  padding: 10px 13px;
+  font-size: 12px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stmt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.stmt-title { margin: 0; font-size: 17px; font-weight: 800; }
+.stmt-no { font-size: 12px; color: var(--quiet); margin-top: 2px; }
+.stmt-date { font-size: 12.5px; color: var(--quiet); font-weight: 600; }
+
+.party-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+@media (min-width: 560px) {
+  .party-grid { grid-template-columns: 1.4fr 1fr; }
+}
+.party-box {
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.party-label { font-size: 11.5px; color: var(--quiet); font-weight: 600; }
+.party-val { font-size: 15px; font-weight: 700; }
+.party-memo { font-size: 12px; color: var(--quiet); line-height: 1.4; }
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.stat {
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 9px 6px;
+  text-align: center;
+}
+.stat .k { font-size: 11px; color: var(--quiet); }
+.stat .v { font-size: 17px; font-weight: 800; margin-top: 2px; }
+.stat.ok .v { color: var(--ok); }
+.stat.bad .v { color: var(--bad); }
+
+.table-wrap { width: 100%; overflow-x: auto; }
+table.stmt { width: 100%; border-collapse: collapse; min-width: 310px; }
+table.stmt thead th {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--quiet);
+  text-align: left;
+  padding: 7px 5px 9px;
+  border-bottom: 1.5px solid var(--line);
+  white-space: nowrap;
+}
+table.stmt thead th.c { text-align: center; }
+table.stmt tbody tr { cursor: pointer; }
+table.stmt tbody tr.selected { background: var(--fill-strong); }
+table.stmt tbody td {
+  padding: 11px 5px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+  font-size: 13.5px;
+}
+table.stmt tbody tr:last-child td { border-bottom: 0; }
+.num-cell { color: var(--quiet); text-align: center; width: 26px; font-size: 12.5px; }
+.model-name { font-weight: 700; font-size: 14px; }
+.model-sub { font-size: 11.5px; color: var(--quiet); margin-top: 2px; }
+.qty-cell { text-align: center; font-weight: 700; white-space: nowrap; width: 42px; }
+.photo-cell { text-align: center; width: 62px; }
+.thumb { width: 46px; height: 46px; border-radius: 9px; object-fit: cover; display: inline-block; cursor: pointer; }
+.scan-chip {
+  min-width: 52px; height: 42px; padding: 0 8px; border: 0; border-radius: 9px;
+  background: var(--key); color: var(--on-key);
+  font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.scan-chip:active { transform: scale(.96); }
+.status-cell { text-align: right; white-space: nowrap; width: 88px; }
+.badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 28px; padding: 0 9px; border-radius: 999px;
+  font-size: 12px; font-weight: 700;
+}
+.badge.pending { background: var(--fill); color: var(--quiet); }
+.badge.ok { background: var(--ok-bg); color: var(--ok); }
+.badge.bad { background: var(--bad-bg); color: var(--bad); }
+
+.insp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.insp-title { font-size: 15.5px; font-weight: 800; }
+.insp-meta { font-size: 12.5px; color: var(--quiet); margin-top: 2px; }
+.insp-nav { display: flex; gap: 6px; }
+.nav-btn {
+  min-width: 46px; min-height: 44px; padding: 0 11px;
+  border: 0; border-radius: 12px;
+  background: var(--fill); color: var(--text);
+  font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.nav-btn:disabled { opacity: .4; }
+
+.upload-box {
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.upload-preview { width: 100%; max-height: 240px; border-radius: 12px; object-fit: contain; background: var(--card); }
+.upload-btn-row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; width: 100%; }
+.upload-label {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 46px; padding: 0 12px; border: 0; width: 100%;
+  border-radius: 12px; background: var(--key); color: var(--on-key);
+  font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+}
+.upload-label.secondary { background: var(--fill-strong); color: var(--text); }
+input[type="file"].sr-file { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.ocr-status {
+  width: 100%;
+  border-radius: 10px;
+  padding: 9px 12px;
+  background: var(--card);
+  color: var(--quiet);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+}
+.ocr-status.running { color: var(--warn); background: var(--warn-bg); }
+.ocr-status.ok { color: var(--ok); background: var(--ok-bg); }
+.ocr-status.bad { color: var(--bad); background: var(--bad-bg); }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 12px; font-weight: 600; color: var(--quiet); }
+.field-row { display: flex; gap: 8px; }
+.input, .textarea {
+  width: 100%; min-width: 0; min-height: 44px; padding: 10px 13px;
+  border: 0; border-radius: 12px;
+  background: var(--fill); color: var(--text);
+  font: inherit; font-size: 14px; outline: none;
+}
+.textarea { min-height: 92px; resize: vertical; line-height: 1.45; }
+.input:focus, .textarea:focus { box-shadow: 0 0 0 2px var(--key); }
+.btn-check {
+  flex: 0 0 auto; min-height: 44px; padding: 0 15px;
+  border: 0; border-radius: 12px;
+  background: var(--key); color: var(--on-key);
+  font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+}
+
+.compare-result { border-radius: 12px; padding: 11px 13px; font-size: 13px; font-weight: 600; line-height: 1.45; }
+.compare-result.ok { background: var(--ok-bg); color: var(--ok); }
+.compare-result.bad { background: var(--bad-bg); color: var(--bad); }
+
+.action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.btn-ok, .btn-bad {
+  min-height: 48px; border: 0; border-radius: 12px;
+  font: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer;
+}
+.btn-ok { background: var(--ok-bg); color: var(--ok); }
+.btn-bad { background: var(--bad-bg); color: var(--bad); }
+.btn-ok.active { background: var(--ok); color: #fff; }
+.btn-bad.active { background: var(--bad); color: #fff; }
+
+.util-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.util-btn {
+  min-height: 46px; border: 0; border-radius: 12px;
+  background: var(--card); color: var(--text);
+  font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+}
+.util-btn.primary { background: var(--key); color: var(--on-key); }
+
+/* Live camera modal */
+.cam-modal {
+  position: fixed; inset: 0;
+  background: #000;
+  display: none; flex-direction: column; justify-content: space-between;
+  z-index: 90;
+}
+.cam-modal.open { display: flex; }
+.cam-top {
+  padding: calc(12px + env(safe-area-inset-top)) 14px 12px;
+  display: flex; align-items: center; justify-content: space-between;
+  color: #fff; background: rgb(0 0 0 / .55);
+}
+.cam-top .t { font-size: 14px; font-weight: 700; }
+.cam-close {
+  min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px;
+  background: rgb(255 255 255 / .18); color: #fff; font: inherit; font-size: 13px; font-weight: 700;
+}
+.cam-stage {
+  position: relative; flex: 1 1 auto; display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.cam-video { width: 100%; height: 100%; object-fit: cover; }
+.cam-guide {
+  position: absolute; left: 8%; right: 8%; top: 34%; bottom: 34%;
+  border: 2.5px solid #4AD98D; border-radius: 14px;
+  box-shadow: 0 0 0 9999px rgb(0 0 0 / .36);
+  pointer-events: none;
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px;
+}
+.cam-guide span {
+  background: rgb(0 0 0 / .68); color: #fff; font-size: 12px; font-weight: 600;
+  padding: 4px 10px; border-radius: 999px;
+}
+.cam-bottom {
+  padding: 14px 16px calc(22px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  background: rgb(0 0 0 / .72);
+}
+.shutter-btn {
+  width: 100%; max-width: 360px; min-height: 52px; border: 0; border-radius: 999px;
+  background: #FFFFFF; color: #111214; font: inherit; font-size: 15.5px; font-weight: 800;
+  cursor: pointer;
+}
+.shutter-btn:active { transform: scale(.97); }
+.cam-hint { color: rgb(255 255 255 / .78); font-size: 12px; }
+
+/* New slip modal */
+.modal-bg {
+  position: fixed; inset: 0;
+  background: rgb(0 0 0 / .45);
+  display: none; align-items: flex-end; justify-content: center;
+  padding: 12px;
+  z-index: 50;
+}
+.modal-bg.open { display: flex; }
+@media (min-width: 560px) { .modal-bg { align-items: center; } }
+.modal {
+  width: 100%; max-width: 480px;
+  background: var(--card); border-radius: 20px;
+  padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: 12px;
+  max-height: 88vh; overflow-y: auto;
+}
+.modal h3 { margin: 0; font-size: 17px; font-weight: 800; }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  background: var(--key); color: var(--on-key);
+  padding: 10px 16px; border-radius: 999px;
+  font-size: 13px; font-weight: 700;
+  opacity: 0; pointer-events: none; transition: opacity 160ms ease-out;
+  z-index: 120;
+}
+.toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>이앤티명지 출하점검</h1>
+      <div class="sub">실시간 카메라 스캔 · 무료 자동 모델명 인식</div>
+    </div>
+    <button class="add-btn" type="button" id="openNewSlipBtn">+ 전표 추가</button>
+  </div>
+
+  <div class="slip-strip" id="slipStrip"></div>
+
+  <div class="notice">
+    무료 브라우저 OCR(<b>Tesseract.js</b>) 버전입니다. 실제 고객 연락처·주소·금액은 미포함되어 있습니다. 모델 줄의 <b>스캔</b>을 눌러 박스/명판의 영문 모델명을 초록 네모 안에 맞추면 찍자마자 자동 판정합니다. (첫 1회만 인식 엔진을 내려받아 수 초 걸립니다.)
+  </div>
+
+  <section class="card">
+    <div class="stmt-head">
+      <div>
+        <h2 class="stmt-title">거래명세표</h2>
+        <div class="stmt-no" id="stmtNo"></div>
+      </div>
+      <div class="stmt-date" id="stmtDate"></div>
+    </div>
+
+    <div class="party-grid">
+      <div class="party-box">
+        <div class="party-label">공급받는자</div>
+        <div class="party-val" id="buyerName"></div>
+        <div class="party-memo" id="buyerMemo"></div>
+      </div>
+      <div class="party-box">
+        <div class="party-label">공급자</div>
+        <div class="party-val">이앤티명지(주)</div>
+        <div class="party-memo">관리부 · 물류 출하점검용</div>
+      </div>
+    </div>
+
+    <div class="summary" id="summaryBar"></div>
+
+    <div class="table-wrap">
+      <table class="stmt">
+        <thead>
+          <tr>
+            <th class="c">No.</th>
+            <th>품목 / 모델명</th>
+            <th class="c">수량</th>
+            <th class="c">스캔</th>
+            <th style="text-align:right">점검</th>
+          </tr>
+        </thead>
+        <tbody id="modelRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="inspectorCard"></section>
+
+  <div class="util-row">
+    <button class="util-btn primary" type="button" id="copyReportBtn">점검 결과 복사 (카톡 공유)</button>
+    <button class="util-btn" type="button" id="resetBtn">이 전표 초기화</button>
+  </div>
+</div>
+
+<!-- 실시간 카메라 스캔 모달 -->
+<div class="cam-modal" id="camModal">
+  <div class="cam-top">
+    <div class="t" id="camTitle">모델 스캔</div>
+    <button class="cam-close" type="button" id="camCloseBtn">닫기</button>
+  </div>
+  <div class="cam-stage">
+    <video class="cam-video" id="camVideo" autoplay playsinline muted></video>
+    <div class="cam-guide"><span>모델명을 네모 안에 맞춰 주세요</span></div>
+  </div>
+  <div class="cam-bottom">
+    <button class="shutter-btn" type="button" id="shutterBtn">찍어서 바로 인식하기</button>
+    <div class="cam-hint">글자가 또렷하게 크게 보이도록 가까이 비추면 정확도가 높아요</div>
+  </div>
+</div>
+
+<!-- 새 전표 추가 모달 -->
+<div class="modal-bg" id="newSlipModal">
+  <div class="modal">
+    <h3>새 출하 전표 추가</h3>
+    <div class="field">
+      <label for="fSlipId">전표번호</label>
+      <input class="input" id="fSlipId" placeholder="예: 22701020001">
+    </div>
+    <div class="field">
+      <label for="fBuyer">거래처명</label>
+      <input class="input" id="fBuyer" placeholder="예: 샘플거래처">
+    </div>
+    <div class="field">
+      <label for="fMemo">비고 (선택)</label>
+      <input class="input" id="fMemo" placeholder="예: 오전 픽업">
+    </div>
+    <div class="field">
+      <label for="fItems">출하 모델 목록 (한 줄에 하나: 모델명, 수량, 메모)</label>
+      <textarea class="textarea" id="fItems" placeholder="DLCF2901LAWWSX, 1, 80평냉전&#10;DARB-0162GDWSD, 2, 실내기"></textarea>
+    </div>
+    <div class="action-row">
+      <button class="util-btn" type="button" id="cancelNewSlipBtn">취소</button>
+      <button class="btn-check" type="button" id="saveNewSlipBtn">전표 등록</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+const DEFAULT_SLIPS = [
+  {
+    id: "SAMPLE-001",
+    date: "2027-01-02",
+    buyer: "샘플 거래처 (예시)",
+    memo: "실제 전표는 상단 '+ 전표 추가' 버튼으로 입력해 사용하세요.",
+    items: [
+      { code: "DLCF2901LAWWSX", desc: "80평냉전 인버터 (예시)", qty: 1 },
+      { code: "DARB-0162GDWSD", desc: "벽걸이/실내기 (예시)", qty: 2 }
+    ]
+  }
+];
+
+function loadSlips() {
+  try {
+    const raw = localStorage.getItem("entmg_check_slips_v2");
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length) return parsed;
+    }
+  } catch (e) {}
+  return DEFAULT_SLIPS.slice();
+}
+function saveSlips(list) {
+  try { localStorage.setItem("entmg_check_slips_v2", JSON.stringify(list)); } catch (e) {}
+}
+
+let slips = loadSlips();
+let activeSlipIdx = 0;
+let activeItemIdx = 0;
+let confirmResetArmed = false;
+let ocrWorkerPromise = null;
+let ocrState = { kind: "", text: "" };
+let camStream = null;
+let camTargetIdx = 0;
+
+function normModel(s) {
+  return String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+}
+function softNorm(s) {
+  return normModel(s).replace(/O/g, "0").replace(/I/g, "1");
+}
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
+}
+function itemKey(slipId, idx) { return `entmg_check_st_${slipId}_${idx}`; }
+function loadItemState(slipId, idx) {
+  try {
+    const raw = localStorage.getItem(itemKey(slipId, idx));
+    if (!raw) return { status: "pending", readModel: "", note: "" };
+    return Object.assign({ status: "pending", readModel: "", note: "" }, JSON.parse(raw));
+  } catch (e) { return { status: "pending", readModel: "", note: "" }; }
+}
+function saveItemState(slipId, idx, st) {
+  try { localStorage.setItem(itemKey(slipId, idx), JSON.stringify(st)); } catch (e) {}
+}
+function loadPhoto(slipId, idx) {
+  try { return sessionStorage.getItem(`entmg_check_photo_${slipId}_${idx}`) || ""; } catch (e) { return ""; }
+}
+function savePhoto(slipId, idx, dataUrl) {
+  try { sessionStorage.setItem(`entmg_check_photo_${slipId}_${idx}`, dataUrl); } catch (e) {}
+}
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2000);
+}
+function badgeInfo(status) {
+  if (status === "ok") return { cls: "ok", text: "출하 오케이" };
+  if (status === "bad") return { cls: "bad", text: "확인하세요" };
+  return { cls: "pending", text: "사진 대기" };
+}
+function currentSlip() { return slips[activeSlipIdx] || slips[0]; }
+
+async function getOcrWorker() {
+  if (!window.Tesseract) throw new Error("OCR 라이브러리를 불러오지 못했어요.");
+  if (!ocrWorkerPromise) {
+    ocrWorkerPromise = (async () => {
+      const worker = await window.Tesseract.createWorker("eng");
+      await worker.setParameters({
+        tessedit_char_whitelist: "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789- "
+      });
+      return worker;
+    })();
+  }
+  return ocrWorkerPromise;
+}
+
+function preprocessCanvas(sourceCanvas) {
+  const out = document.createElement("canvas");
+  out.width = sourceCanvas.width;
+  out.height = sourceCanvas.height;
+  const ctx = out.getContext("2d");
+  ctx.drawImage(sourceCanvas, 0, 0);
+  const imgData = ctx.getImageData(0, 0, out.width, out.height);
+  const d = imgData.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+    const v = gray > 145 ? Math.min(255, gray * 1.15) : Math.max(0, gray * 0.78);
+    d[i] = d[i + 1] = d[i + 2] = v;
+  }
+  ctx.putImageData(imgData, 0, 0);
+  return out;
+}
+
+function extractBestCandidate(rawText, expectedCode) {
+  const expectedNorm = normModel(expectedCode);
+  const expectedSoft = softNorm(expectedCode);
+  const upper = String(rawText || "").toUpperCase();
+  const fullNorm = normModel(upper);
+  const fullSoft = softNorm(upper);
+
+  if (expectedNorm && (fullNorm.includes(expectedNorm) || fullSoft.includes(expectedSoft))) {
+    return { matched: true, detected: expectedCode };
+  }
+  const tokens = upper.match(/[A-Z0-9][A-Z0-9-]{4,20}/g) || [];
+  let best = "";
+  let bestScore = -1;
+  tokens.forEach(tok => {
+    const t = normModel(tok);
+    if (t.length < 5) return;
+    let score = 0;
+    if (/[A-Z]/.test(t) && /[0-9]/.test(t)) score += 3;
+    score -= Math.abs(t.length - expectedNorm.length) * 0.2;
+    if (score > bestScore) { bestScore = score; best = tok; }
+  });
+  return { matched: false, detected: best || upper.replace(/\s+/g, " ").trim().slice(0, 24) };
+}
+
+async function runOcrOnCanvas(slipId, idx, rawCanvas, displayDataUrl) {
+  const slip = currentSlip();
+  const item = slip.items[idx];
+  const prev = loadItemState(slipId, idx);
+  savePhoto(slipId, idx, displayDataUrl);
+  activeItemIdx = idx;
+  ocrState = { kind: "running", text: "모델명 자동 인식 중... (첫 실행은 수 초 걸려요)" };
+  renderAll();
+
+  try {
+    const prep = preprocessCanvas(rawCanvas);
+    const worker = await getOcrWorker();
+    const res = await worker.recognize(prep);
+    const rawText = (res && res.data && res.data.text) ? res.data.text : "";
+    const judged = extractBestCandidate(rawText, item.code);
+
+    if (judged.matched) {
+      saveItemState(slipId, idx, { status: "ok", readModel: judged.detected, note: prev.note });
+      ocrState = { kind: "ok", text: `자동 인식 완료: ${judged.detected} 일치 → 출하 오케이!` };
+      showToast("출하 오케이!");
+    } else {
+      saveItemState(slipId, idx, { status: "bad", readModel: judged.detected || "", note: prev.note });
+      ocrState = { kind: "bad", text: judged.detected ? `읽힌 글자: "${judged.detected}" — 전산(${item.code})과 다릅니다. 확인하세요!` : `글자를 선명하게 못 읽었어요. 가까이 다시 찍거나 직접 입력해 주세요.` };
+      showToast("확인하세요!");
+    }
+  } catch (err) {
+    ocrState = { kind: "bad", text: "자동 인식을 실행하지 못했어요. 직접 모델명을 입력해 대조해 주세요." };
+  }
+  renderAll();
+}
+
+function handleFileInput(slipId, idx, file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const maxW = 1000;
+      const scale = img.width > maxW ? maxW / img.width : 1;
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * scale);
+      c.height = Math.round(img.height * scale);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      runOcrOnCanvas(slipId, idx, c, c.toDataURL("image/jpeg", 0.72));
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+async function openLiveCamera(idx) {
+  camTargetIdx = idx;
+  const slip = currentSlip();
+  const item = slip.items[idx];
+  document.getElementById("camTitle").textContent = `${item.code} 스캔`;
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    document.getElementById("fallbackCamInput").click();
+    return;
+  }
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } },
+      audio: false
+    });
+    const video = document.getElementById("camVideo");
+    video.srcObject = camStream;
+    document.getElementById("camModal").classList.add("open");
+  } catch (e) {
+    document.getElementById("fallbackCamInput").click();
+  }
+}
+
+function closeLiveCamera() {
+  document.getElementById("camModal").classList.remove("open");
+  if (camStream) {
+    camStream.getTracks().forEach(t => t.stop());
+    camStream = null;
+  }
+  const video = document.getElementById("camVideo");
+  video.srcObject = null;
+}
+
+document.getElementById("camCloseBtn").onclick = closeLiveCamera;
+document.getElementById("shutterBtn").onclick = () => {
+  const video = document.getElementById("camVideo");
+  if (!video.videoWidth || !video.videoHeight) return;
+  const slip = currentSlip();
+  const vw = video.videoWidth;
+  const vh = video.videoHeight;
+
+  // Full preview
+  const fullC = document.createElement("canvas");
+  const maxW = 900;
+  const sc = vw > maxW ? maxW / vw : 1;
+  fullC.width = Math.round(vw * sc);
+  fullC.height = Math.round(vh * sc);
+  fullC.getContext("2d").drawImage(video, 0, 0, fullC.width, fullC.height);
+  const previewUrl = fullC.toDataURL("image/jpeg", 0.72);
+
+  // Center crop matching green guide box for sharper OCR
+  const cx = Math.round(vw * 0.08);
+  const cy = Math.round(vh * 0.30);
+  const cw = Math.round(vw * 0.84);
+  const ch = Math.round(vh * 0.40);
+  const cropC = document.createElement("canvas");
+  cropC.width = cw;
+  cropC.height = ch;
+  cropC.getContext("2d").drawImage(video, cx, cy, cw, ch, 0, 0, cw, ch);
+
+  closeLiveCamera();
+  runOcrOnCanvas(slip.id, camTargetIdx, cropC, previewUrl);
+};
+
+function renderSlipStrip() {
+  const el = document.getElementById("slipStrip");
+  el.innerHTML = "";
+  slips.forEach((slip, i) => {
+    const okCount = slip.items.filter((_, j) => loadItemState(slip.id, j).status === "ok").length;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "slip-pill" + (i === activeSlipIdx ? " active" : "");
+    btn.innerHTML = `<span>${escapeHtml(slip.buyer.slice(0, 8))}</span><span class="cnt">${okCount}/${slip.items.length}</span>`;
+    btn.onclick = () => {
+      activeSlipIdx = i; activeItemIdx = 0; confirmResetArmed = false; ocrState = { kind: "", text: "" };
+      renderAll();
+    };
+    el.appendChild(btn);
+  });
+}
+
+function renderStatement() {
+  const slip = currentSlip();
+  document.getElementById("stmtNo").textContent = `전표번호 ${slip.id}`;
+  document.getElementById("stmtDate").textContent = slip.date;
+  document.getElementById("buyerName").textContent = slip.buyer;
+  document.getElementById("buyerMemo").textContent = slip.memo || "비고 없음";
+
+  let ok = 0, bad = 0, pending = 0;
+  slip.items.forEach((_, idx) => {
+    const s = loadItemState(slip.id, idx).status;
+    if (s === "ok") ok++; else if (s === "bad") bad++; else pending++;
+  });
+  document.getElementById("summaryBar").innerHTML = `
+    <div class="stat"><div class="k">전체</div><div class="v">${slip.items.length}</div></div>
+    <div class="stat ok"><div class="k">오케이</div><div class="v">${ok}</div></div>
+    <div class="stat bad"><div class="k">확인</div><div class="v">${bad}</div></div>
+    <div class="stat"><div class="k">대기</div><div class="v">${pending}</div></div>
+  `;
+
+  const tbody = document.getElementById("modelRows");
+  tbody.innerHTML = "";
+  slip.items.forEach((item, idx) => {
+    const st = loadItemState(slip.id, idx);
+    const b = badgeInfo(st.status);
+    const photo = loadPhoto(slip.id, idx);
+    const tr = document.createElement("tr");
+    if (idx === activeItemIdx) tr.className = "selected";
+    tr.onclick = () => { activeItemIdx = idx; ocrState = { kind: "", text: "" }; renderStatement(); renderInspector(); };
+    tr.innerHTML = `
+      <td class="num-cell">${idx + 1}</td>
+      <td>
+        <div class="model-name">${escapeHtml(item.code)}</div>
+        <div class="model-sub">${escapeHtml(item.desc || "")}${st.note ? ` · 메모: ${escapeHtml(st.note)}` : ""}</div>
+      </td>
+      <td class="qty-cell">${item.qty}대</td>
+      <td class="photo-cell">
+        ${photo
+          ? `<img class="thumb" src="${photo}" alt="사진">`
+          : `<button class="scan-chip" type="button">스캔</button>`}
+      </td>
+      <td class="status-cell"><span class="badge ${b.cls}">${b.text}</span></td>
+    `;
+    const scanBtn = tr.querySelector(".scan-chip");
+    if (scanBtn) {
+      scanBtn.onclick = (ev) => { ev.stopPropagation(); openLiveCamera(idx); };
+    }
+    const thumb = tr.querySelector(".thumb");
+    if (thumb) {
+      thumb.onclick = (ev) => { ev.stopPropagation(); openLiveCamera(idx); };
+    }
+    tbody.appendChild(tr);
+  });
+}
+
+function renderInspector() {
+  const slip = currentSlip();
+  const item = slip.items[activeItemIdx];
+  const st = loadItemState(slip.id, activeItemIdx);
+  const photo = loadPhoto(slip.id, activeItemIdx);
+  const box = document.getElementById("inspectorCard");
+
+  let compareHtml = "";
+  if (st.readModel) {
+    const matched = normModel(st.readModel) === normModel(item.code) || softNorm(st.readModel) === softNorm(item.code);
+    compareHtml = matched
+      ? `<div class="compare-result ok">일치: 전산(${escapeHtml(item.code)}) = 실물(${escapeHtml(st.readModel)}) → 출하 오케이</div>`
+      : `<div class="compare-result bad">불일치: 전산은 <b>${escapeHtml(item.code)}</b> / 읽힌 모델은 <b>${escapeHtml(st.readModel)}</b> → 확인하세요</div>`;
+  }
+
+  box.innerHTML = `
+    <div class="insp-head">
+      <div>
+        <div class="insp-title">모델 ${activeItemIdx + 1}/${slip.items.length} · ${escapeHtml(item.code)}</div>
+        <div class="insp-meta">${escapeHtml(item.desc || "품목")} · 수량 ${item.qty}대</div>
+      </div>
+      <div class="insp-nav">
+        <button class="nav-btn" type="button" id="prevBtn" ${activeItemIdx === 0 ? "disabled" : ""}>이전</button>
+        <button class="nav-btn" type="button" id="nextBtn" ${activeItemIdx >= slip.items.length - 1 ? "disabled" : ""}>다음</button>
+      </div>
+    </div>
+
+    <div class="upload-box">
+      ${photo ? `<img class="upload-preview" src="${photo}" alt="실물 사진">` : `<div style="font-size:13px;color:var(--quiet);padding:8px 0"><b>카메라 바로 스캔</b>을 눌러 모델명을 비추면 찍자마자 자동으로 판정합니다.</div>`}
+      <input class="sr-file" type="file" id="fallbackCamInput" accept="image/*" capture="environment">
+      <input class="sr-file" type="file" id="galleryInput" accept="image/*">
+      <div class="upload-btn-row">
+        <button class="upload-label" type="button" id="liveScanBtn">${photo ? "다시 스캔" : "카메라 바로 스캔"}</button>
+        <label class="upload-label secondary" for="galleryInput">앨범 선택</label>
+      </div>
+      ${ocrState.text ? `<div class="ocr-status ${ocrState.kind}">${escapeHtml(ocrState.text)}</div>` : ""}
+    </div>
+
+    <div class="field">
+      <label for="readModelInput">인식된 모델명 (직접 수정 후 대조 가능)</label>
+      <div class="field-row">
+        <input class="input" id="readModelInput" type="text" placeholder="예: ${escapeHtml(item.code)}" value="${escapeHtml(st.readModel)}">
+        <button class="btn-check" type="button" id="compareBtn">대조</button>
+      </div>
+    </div>
+    ${compareHtml}
+    <div class="field">
+      <label for="noteInput">현장 메모 (수량 차이·파손 등)</label>
+      <input class="input" id="noteInput" type="text" placeholder="예: 박스 모서리 찌그러짐" value="${escapeHtml(st.note)}">
+    </div>
+    <div class="action-row">
+      <button class="btn-ok ${st.status === "ok" ? "active" : ""}" type="button" id="markOkBtn">출하 오케이</button>
+      <button class="btn-bad ${st.status === "bad" ? "active" : ""}" type="button" id="markBadBtn">확인하세요</button>
+    </div>
+  `;
+
+  document.getElementById("prevBtn").onclick = () => { if (activeItemIdx > 0) { activeItemIdx--; ocrState = { kind: "", text: "" }; renderStatement(); renderInspector(); } };
+  document.getElementById("nextBtn").onclick = () => { if (activeItemIdx < slip.items.length - 1) { activeItemIdx++; ocrState = { kind: "", text: "" }; renderStatement(); renderInspector(); } };
+  document.getElementById("liveScanBtn").onclick = () => openLiveCamera(activeItemIdx);
+  document.getElementById("fallbackCamInput").onchange = (ev) => handleFileInput(slip.id, activeItemIdx, ev.target.files && ev.target.files[0]);
+  document.getElementById("galleryInput").onchange = (ev) => handleFileInput(slip.id, activeItemIdx, ev.target.files && ev.target.files[0]);
+
+  document.getElementById("compareBtn").onclick = () => {
+    const readModel = document.getElementById("readModelInput").value.trim();
+    const note = document.getElementById("noteInput").value.trim();
+    const ok = readModel && (normModel(readModel) === normModel(item.code) || softNorm(readModel) === softNorm(item.code));
+    saveItemState(slip.id, activeItemIdx, { status: readModel ? (ok ? "ok" : "bad") : st.status, readModel, note });
+    renderAll();
+  };
+  document.getElementById("noteInput").onchange = () => {
+    saveItemState(slip.id, activeItemIdx, { status: st.status, readModel: document.getElementById("readModelInput").value.trim(), note: document.getElementById("noteInput").value.trim() });
+    renderStatement();
+  };
+  document.getElementById("markOkBtn").onclick = () => {
+    saveItemState(slip.id, activeItemIdx, { status: "ok", readModel: document.getElementById("readModelInput").value.trim(), note: document.getElementById("noteInput").value.trim() });
+    renderAll(); showToast("출하 오케이 처리됨");
+  };
+  document.getElementById("markBadBtn").onclick = () => {
+    saveItemState(slip.id, activeItemIdx, { status: "bad", readModel: document.getElementById("readModelInput").value.trim(), note: document.getElementById("noteInput").value.trim() });
+    renderAll(); showToast("확인 필요로 표시됨");
+  };
+}
+
+document.getElementById("copyReportBtn").onclick = () => {
+  const slip = currentSlip();
+  const lines = [`[이앤티명지 출하점검 결과]`, `전표: ${slip.id} · ${slip.buyer} (${slip.date})`];
+  slip.items.forEach((it, idx) => {
+    const st = loadItemState(slip.id, idx);
+    const label = st.status === "ok" ? "출하 오케이" : st.status === "bad" ? "확인하세요" : "미점검";
+    lines.push(`${idx + 1}. ${it.code} (${it.qty}대) - ${label}${st.note ? ` [${st.note}]` : ""}`);
+  });
+  const text = lines.join("\n");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast("결과 복사 완료!")).catch(() => showToast("복사 실패"));
+  } else {
+    showToast("복사 미지원 환경");
+  }
+};
+
+document.getElementById("resetBtn").onclick = () => {
+  const btn = document.getElementById("resetBtn");
+  if (!confirmResetArmed) { confirmResetArmed = true; btn.textContent = "한 번 더 누르면 초기화"; return; }
+  const slip = currentSlip();
+  slip.items.forEach((_, idx) => {
+    try { localStorage.removeItem(itemKey(slip.id, idx)); sessionStorage.removeItem(`entmg_check_photo_${slip.id}_${idx}`); } catch (e) {}
+  });
+  confirmResetArmed = false; btn.textContent = "이 전표 초기화"; activeItemIdx = 0; ocrState = { kind: "", text: "" }; renderAll();
+};
+
+const modal = document.getElementById("newSlipModal");
+document.getElementById("openNewSlipBtn").onclick = () => modal.classList.add("open");
+document.getElementById("cancelNewSlipBtn").onclick = () => modal.classList.remove("open");
+document.getElementById("saveNewSlipBtn").onclick = () => {
+  const id = document.getElementById("fSlipId").value.trim() || `SLIP-${Date.now().toString().slice(-5)}`;
+  const buyer = document.getElementById("fBuyer").value.trim() || "거래처";
+  const memo = document.getElementById("fMemo").value.trim();
+  const rawItems = document.getElementById("fItems").value.split(/\n+/).map(s => s.trim()).filter(Boolean);
+  const items = rawItems.map(line => {
+    const parts = line.split(",").map(p => p.trim());
+    return { code: parts[0] || "모델명", qty: Number(parts[1]) || 1, desc: parts[2] || "" };
+  });
+  if (!items.length) { showToast("모델을 1줄 이상 입력해 주세요"); return; }
+  const today = new Date().toISOString().slice(0, 10);
+  slips.unshift({ id, date: today, buyer, memo, items });
+  saveSlips(slips);
+  activeSlipIdx = 0; activeItemIdx = 0; ocrState = { kind: "", text: "" };
+  document.getElementById("fSlipId").value = "";
+  document.getElementById("fBuyer").value = "";
+  document.getElementById("fMemo").value = "";
+  document.getElementById("fItems").value = "";
+  modal.classList.remove("open");
+  renderAll();
+  showToast("전표가 추가됐어요");
+};
+
+function renderAll() {
+  renderSlipStrip();
+  renderStatement();
+  renderInspector();
+}
+renderAll();
+</script>
+</body>
+</html>
