@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="모델 스캔">
-<title>이앤티명지 모델 스캔</title>
+<meta name="apple-mobile-web-app-title" content="바코드/모델 스캔">
+<title>이앤티명지 바코드·모델 스캔</title>
 <style>
 * { box-sizing: border-box; }
 html, body {
@@ -18,32 +18,33 @@ html, body {
 }
 .app { position: fixed; inset: 0; display: flex; flex-direction: column; background: #000; }
 .top {
-  position: absolute; top: 0; left: 0; right: 0; z-index: 10;
-  padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
-  background: linear-gradient(to bottom, rgb(0 0 0 / .75), transparent);
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  position: absolute; top: 0; left: 0; right: 0; z-index: 12;
+  padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
+  background: linear-gradient(to bottom, rgb(0 0 0 / .82), transparent);
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
 }
-.brand { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
-.top-right { display: flex; align-items: center; gap: 6px; }
-.torch-btn {
-  min-height: 32px; padding: 0 11px; border: 0; border-radius: 999px;
-  background: rgb(255 255 255 / .18); color: #fff;
-  font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; display: none;
+.brand {
+  font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em;
+  white-space: nowrap; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis;
 }
-.torch-btn.show { display: inline-flex; align-items: center; }
+.top-right { display: flex; align-items: center; gap: 5px; flex: 0 0 auto; }
+.torch-btn, .count {
+  height: 30px; padding: 0 10px; border: 0; border-radius: 999px;
+  font: inherit; font-size: 11.5px; font-weight: 700; white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.torch-btn { background: rgb(255 255 255 / .18); color: #fff; cursor: pointer; display: none; }
+.torch-btn.show { display: inline-flex; }
 .torch-btn.on { background: #F7B733; color: #111; }
-.count {
-  font-size: 12px; font-weight: 600; color: rgb(255 255 255 / .86);
-  background: rgb(255 255 255 / .16); padding: 5px 10px; border-radius: 999px;
-}
+.count { color: rgb(255 255 255 / .88); background: rgb(255 255 255 / .16); }
+
 .stage { position: relative; flex: 1 1 auto; width: 100%; height: 100%; overflow: hidden; }
 video { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* 라벨 높이에 딱 맞춘 정밀 가로 와이드 스캔 영역 */
 .guide {
   position: absolute;
   left: 5%; right: 5%;
-  top: 30%; bottom: 44%;
+  top: 31%; bottom: 43%;
   border: 3px solid #4AD98D;
   border-radius: 16px;
   box-shadow: 0 0 0 9999px rgb(0 0 0 / .46);
@@ -51,14 +52,19 @@ video { width: 100%; height: 100%; object-fit: cover; display: block; }
   display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px;
 }
 .guide span {
-  background: rgb(0 0 0 / .72); color: #fff;
-  font-size: 12.5px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+  background: rgb(0 0 0 / .74); color: #fff;
+  font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px; white-space: nowrap;
+}
+.guide.barcode::before {
+  content: "";
+  position: absolute; left: 6%; right: 6%; top: 50%; height: 2px;
+  background: #FF4D4F; box-shadow: 0 0 10px #FF4D4F;
 }
 
 .cam-fallback {
   position: absolute; inset: 0; display: none; flex-direction: column;
   align-items: center; justify-content: center; gap: 14px;
-  padding: 24px; text-align: center; background: #111; z-index: 5;
+  padding: 24px; text-align: center; background: #111; z-index: 6;
 }
 .cam-fallback.show { display: flex; }
 .cam-fallback p { margin: 0; font-size: 14px; color: rgb(255 255 255 / .84); line-height: 1.5; }
@@ -66,67 +72,89 @@ video { width: 100%; height: 100%; object-fit: cover; display: block; }
   min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px;
   background: #fff; color: #111; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
 }
-.btn-file {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 46px; padding: 0 22px; border-radius: 999px;
-  background: rgb(255 255 255 / .16); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
-}
-input[type="file"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 .bottom {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 20;
   padding: 12px 14px calc(18px + env(safe-area-inset-bottom));
-  background: linear-gradient(to top, rgb(0 0 0 / .92) 72%, transparent);
-  display: flex; flex-direction: column; gap: 10px; align-items: center;
+  background: linear-gradient(to top, rgb(0 0 0 / .94) 76%, transparent);
+  display: flex; flex-direction: column; gap: 9px; align-items: center;
 }
+
+/* Mode toggle pill */
+.mode-tabs {
+  width: 100%; max-width: 480px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  background: rgb(255 255 255 / .12); padding: 4px; border-radius: 999px;
+}
+.mode-tab {
+  min-height: 38px; border: 0; border-radius: 999px;
+  background: transparent; color: rgb(255 255 255 / .8);
+  font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.mode-tab.active { background: #fff; color: #111; }
+
 .result {
-  width: 100%; max-width: 480px; max-height: 56vh; overflow-y: auto;
+  width: 100%; max-width: 480px; max-height: 54vh; overflow-y: auto;
   border-radius: 20px; padding: 14px 16px;
   display: none; flex-direction: column; gap: 8px;
-  box-shadow: 0 12px 32px rgb(0 0 0 / .45);
+  box-shadow: 0 12px 32px rgb(0 0 0 / .5);
 }
 .result.show { display: flex; }
 .result.loading { background: #262930; color: #fff; }
 .result.ok { background: #0E6B3C; color: #fff; }
+.result.warn { background: #8A5200; color: #fff; }
 .result.bad { background: #B82626; color: #fff; }
 .res-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.res-label { font-size: 12.5px; font-weight: 700; opacity: .92; }
+.res-label { font-size: 12.5px; font-weight: 700; opacity: .94; }
 .res-close {
   min-width: 32px; height: 28px; padding: 0 10px; border: 0; border-radius: 999px;
-  background: rgb(255 255 255 / .2); color: #fff; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+  background: rgb(255 255 255 / .22); color: #fff; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
 }
 .res-model { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; word-break: break-all; }
 .res-cat { font-size: 13px; font-weight: 600; opacity: .9; }
 .spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 2px; }
 .spec-cell { background: rgb(255 255 255 / .14); border-radius: 10px; padding: 8px 10px; }
 .spec-cell.full { grid-column: 1 / -1; }
-.spec-k { font-size: 11px; opacity: .78; }
+.spec-k { font-size: 11px; opacity: .8; }
 .spec-v { font-size: 13.5px; font-weight: 700; margin-top: 2px; }
 .spec-link {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 40px; margin-top: 4px; border-radius: 12px;
   background: #fff; color: #0E6B3C; text-decoration: none; font-size: 13.5px; font-weight: 800;
 }
-.res-raw { font-size: 12px; opacity: .88; line-height: 1.4; word-break: break-all; }
+.res-raw { font-size: 12px; opacity: .9; line-height: 1.4; word-break: break-all; }
+
+/* Barcode → model linking UI */
+.map-row { display: flex; gap: 6px; margin-top: 2px; }
+.map-input {
+  flex: 1 1 auto; min-width: 0; height: 42px; padding: 0 12px;
+  border: 0; border-radius: 10px; background: rgb(255 255 255 / .95); color: #111;
+  font: inherit; font-size: 14px; font-weight: 600;
+}
+.map-save {
+  flex: 0 0 auto; height: 42px; padding: 0 14px; border: 0; border-radius: 10px;
+  background: #111; color: #fff; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+}
 
 .btn-row { width: 100%; max-width: 480px; display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 .shutter {
-  min-height: 56px; border: 0; border-radius: 999px;
-  background: #fff; color: #111; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer;
+  min-height: 54px; border: 0; border-radius: 999px;
+  background: #fff; color: #111; font: inherit; font-size: 16.5px; font-weight: 800; cursor: pointer;
 }
 .shutter:active { transform: scale(.97); }
 .shutter:disabled { opacity: .55; }
 .pick-btn {
-  min-height: 56px; padding: 0 18px; border: 0; border-radius: 999px;
+  min-height: 54px; padding: 0 18px; border: 0; border-radius: 999px;
   background: rgb(255 255 255 / .2); color: #fff; font: inherit; font-size: 13.5px; font-weight: 700;
   display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
 }
+input[type="file"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 </style>
 </head>
 <body>
 <div class="app">
   <div class="top">
-    <div class="brand">이앤티명지 모델 스캔</div>
+    <div class="brand">이앤티명지 스캔</div>
     <div class="top-right">
       <button class="torch-btn" type="button" id="torchBtn">플래시</button>
       <div class="count" id="modelCount"></div>
@@ -135,11 +163,10 @@ input[type="file"] { position: absolute; width: 1px; height: 1px; overflow: hidd
 
   <div class="stage">
     <video id="video" autoplay playsinline muted></video>
-    <div class="guide"><span>모델명 줄을 초록 네모 안에 딱 맞추세요</span></div>
+    <div class="guide barcode" id="guideBox"><span id="guideText">바코드를 빨간 선에 맞추면 자동 인식돼요</span></div>
     <div class="cam-fallback" id="fallback">
       <p>카메라 권한이 필요해요.<br>아래 버튼을 눌러 카메라를 켜 주세요.</p>
       <button class="btn-start" type="button" id="startCamBtn">카메라 켜기</button>
-      <label class="btn-file" for="fileInput">사진 찍기 / 선택</label>
     </div>
   </div>
 
@@ -152,55 +179,78 @@ input[type="file"] { position: absolute; width: 1px; height: 1px; overflow: hidd
       <div class="res-model" id="resModel"></div>
       <div class="res-cat" id="resCat"></div>
       <div class="spec-grid" id="specGrid"></div>
+      <div id="mapArea"></div>
       <a class="spec-link" id="specLink" href="https://entmg.co.kr/spec/" target="_blank" rel="noopener" style="display:none">스펙 페이지에서 전체 보기 ↗</a>
       <div class="res-raw" id="resRaw"></div>
     </div>
+
+    <div class="mode-tabs">
+      <button class="mode-tab active" type="button" id="tabBarcode">바코드 자동 스캔</button>
+      <button class="mode-tab" type="button" id="tabOcr">글자 스캔</button>
+    </div>
+
     <div class="btn-row">
-      <button class="shutter" type="button" id="scanBtn">스캔 (스펙 확인)</button>
+      <button class="shutter" type="button" id="scanBtn">바코드 자동 감지 중...</button>
       <label class="pick-btn" for="fileInput">사진</label>
     </div>
   </div>
 
   <input type="file" id="fileInput" accept="image/*" capture="environment">
+  <datalist id="modelOptions"></datalist>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
 const SPECS = {"AASQ-0161RAASD":{"t":"냉난방기","cat":"The Opus 냉난방기 (일반형)","p":"16","eff":"4/5","cc":"6.5","ch":"7.5","pc":"1.90","ph":"2.20","mp":"1/2/220","si":"390×1,915×280","so":"969×673×381","pl":"6.35","pg":"15.88"},"AASQ-0181RAASD":{"t":"냉난방기","cat":"The Opus 냉난방기 (일반형)","p":"18","eff":"4/5","cc":"7.2","ch":"8.2","pc":"1.995","ph":"2.45","mp":"1/2/220","si":"390×1,915×280","so":"969×673×381","pl":"6.35","pg":"15.88"},"AASQ-0231RAASD":{"t":"냉난방기","cat":"The Opus 냉난방기 (일반형)","p":"23","eff":"4/5","cc":"8.3","ch":"9.3","pc":"2.60","ph":"2.80","mp":"1/2/220","si":"390×1,915×280","so":"1,040×810×460","pl":"6.35","pg":"15.88"},"DSQC161XAWWSD":{"t":"냉난방기","cat":"에어로 18단 냉난방기 (일반형)","p":"16","eff":"3/5","cc":"6.5","ch":"7.5","pc":"1.90","ph":"2.20","mp":"1/2/220","si":"360×1,915×341","so":"969×673×381","pl":"6.35","pg":"15.88"},"DSQC163XAWWSD":{"t":"냉난방기","cat":"에어로 18단 냉난방기 (일반형)","p":"16","eff":"3/5","cc":"6.5","ch":"7.5","pc":"1.90","ph":"2.20","mp":"1/2/220","si":"360×1,915×341","so":"969×673×381","pl":"6.35","pg":"15.88"},"DSQD181XAWWSD":{"t":"냉난방기","cat":"에어로 18단 냉난방기 (일반형)","p":"18","eff":"3/5","cc":"7.2","ch":"8.2","pc":"1.995","ph":"2.45","mp":"1/2/220","si":"360×1,915×341","so":"969×673×381","pl":"6.35","pg":"15.88"},"DSQD183XAWWSD":{"t":"냉난방기","cat":"에어로 18단 냉난방기 (일반형)","p":"18","eff":"3/5","cc":"7.2","ch":"8.2","pc":"1.995","ph":"2.45","mp":"1/2/220","si":"360×1,915×341","so":"969×673×381","pl":"6.35","pg":"15.88"},"DSQD231XAWWSD":{"t":"냉난방기","cat":"에어로 18단 냉난방기 (일반형)","p":") 23","eff":"4/5","cc":"8.3","ch":"9.3","pc":"2.60","ph":"2.80","mp":"1/2/220","si":"360×1,915×341","so":"1,040×810×460","pl":"6.35","pg":"15.88"},"DSQD233XAWWSD":{"t":"냉난방기","cat":"에어로 18단 냉난방기 (일반형)","p":") 23","eff":"4/5","cc":"8.3","ch":"9.3","pc":"2.60","ph":"2.80","mp":"1/2/220","si":"360×1,915×341","so":"1,040×810×460","pl":"6.35","pg":"15.88"},"DAMQ-0902LAWSD":{"t":"냉난방기","cat":"중대형 인버터 냉난방기","p":"25","eff":"5/5","cc":"9.0","ch":"10.0","pc":"2.99","ph":"2.80","mp":"1/2/220","si":"580×1,863×424","so":"1,040×810×460","pl":"9.52","pg":"15.88"},"DAMQ-1102KAWSX":{"t":"냉난방기","cat":"중대형 인버터 냉난방기","p":"30","eff":"5/5","cc":"11.0","ch":"13.2","pc":"5.20","ph":"5.25","mp":"3/4/380","si":"580×1,863×424","so":"980×975×415","pl":"9.52","pg":"15.88"},"DAMQ-1452KAWSX":{"t":"냉난방기","cat":"중대형 인버터 냉난방기","p":"40","eff":"5/5","cc":"14.5","ch":"16.0","pc":"5.90","ph":"5.35","mp":"3/4/380","si":"580×1,863×424","so":"980×975×415","pl":"9.52","pg":"15.88"},"DAMQ-0653DAWSD":{"t":"냉난방기","cat":"중대형 인버터 냉난방기","p":"16","eff":"4/4","cc":"6.5","ch":"7.4","pc":"2.18","ph":"2.08","mp":"1/2/220","si":"502×1,780×305","so":"890×673×342","pl":"6.35","pg":"12.70"},"DAMQ-0723DAWSD":{"t":"냉난방기","cat":"중대형 인버터 냉난방기","p":"18","eff":"5/4","cc":"7.2","ch":"8.2","pc":"2.82","ph":"2.45","mp":"1/2/220","si":"502×1,780×305","so":"890×673×342","pl":"6.35","pg":"12.70"},"DAMQ-0853DAWSD":{"t":"냉난방기","cat":"중대형 인버터 냉난방기","p":"24","eff":"5/5","cc":"8.5","ch":"9.5","pc":"3.25","ph":"2.80","mp":"1/2/220","si":"502×1,780×305","so":"890×673×342","pl":"9.52","pg":"15.88"},"DAMQ-1101EAWSD":{"t":"냉난방기","cat":"중대형 인버터 냉난방기","p":"30","eff":"5/5","cc":"11.0","ch":"13.3","pc":"4.15","ph":"4.00","mp":"1/2/220","si":"585×1,830×405","so":"946×810×420","pl":"9.52","pg":"15.88"},"DAMQ-1101EAWSX":{"t":"냉난방기","cat":"중대형 인버터 냉난방기","p":"30","eff":"5/5","cc":"11.0","ch":"13.2","pc":"4.15","ph":"4.00","mp":"3/4/380","si":"585×1,830×405","so":"946×810×420","pl":"9.52","pg":"15.88"},"DAMQ-1451EAWSX":{"t":"냉난방기","cat":"중대형 인버터 냉난방기","p":"40","eff":"5/5","cc":"14.5","ch":"16.0","pc":"5.28","ph":"5.01","mp":"3/4/380","si":"585×1,830×405","so":"952×1,333×415","pl":"9.52","pg":"15.88"},"DALQ-2302LAWSX":{"t":"냉난방기","cat":"대형 인버터 냉난방기","p":"60","eff":"","cc":"23.0","ch":"26.0","pc":"9.30","ph":"8.00","mp":"3/4/380","si":"1,100×1,850×470","so":"1,286*1,442*565","pl":"12.70","pg":"22.20"},"DALQ-2303LAWSX":{"t":"냉난방기","cat":"대형 인버터 냉난방기","p":"60","eff":"","cc":"23.0","ch":"26.0","pc":"9.30","ph":"8.00","mp":"3/4/380","si":"1,100×1,850×470","so":"1,286*1,442*565","pl":"12.70","pg":"22.20"},"DALQ-2902LAWSX":{"t":"냉난방기","cat":"대형 인버터 냉난방기","p":"80","eff":"","cc":"29.0","ch":"33.0","pc":"10.80","ph":"10.00","mp":"3/4/380","si":"1,100×1,850×470","so":"1,286*1,699*565","pl":"12.70","pg":"22.20"},"DALQ-2903LAWSX":{"t":"냉난방기","cat":"대형 인버터 냉난방기","p":"80","eff":"","cc":"29.0","ch":"33.0","pc":"10.80","ph":"10.00","mp":"3/4/380","si":"1,100×1,850×470","so":"1,286*1,699*565","pl":"12.70","pg":"22.20"},"DSLQ-3501LAWSX":{"t":"냉난방기","cat":"대형 인버터 냉난방기","p":"96","eff":"","cc":"35.0","ch":"40.0","pc":"17","ph":"17","mp":"3/4/380","si":"1280*1850*470","so":"1130*1760*580","pl":"12.70","pg":"25.40"},"DSLQ-4201LAWSX":{"t":"냉난방기","cat":"대형 인버터 냉난방기","p":"115","eff":"","cc":"42.0","ch":"48.00","pc":"19","ph":"18","mp":"3/4/380","si":"1280*1850*640","so":"1250*1760*580","pl":"15.88","pg":"28.60"},"CX-1005FXD":{"t":"냉난방기","cat":"히트펌프 냉난방기","p":"85","eff":"","cc":"31.0","ch":"31.0","pc":"10.50","ph":"10.00","mp":"3/4/380","si":"1,280×1,850×470","so":"1,400×910×760","pl":"12.70","pg":"25.40"},"CX-1005FX":{"t":"냉난방기","cat":"히트펌프 냉난방기","p":"85","eff":"","cc":"31.0","ch":"31.0","pc":"10.50","ph":"10.00","mp":"3/4/380","si":"1,280×1,850×470","so":"1,400×910×760","pl":"12.70","pg":"25.40"},"CP-1008HXD":{"t":"냉난방기","cat":"전기히터 부착형 냉난방기","p":"85","eff":"","cc":"31.00","ch":"35.00","pc":"12.30","ph":"35.60","mp":"3/4/380","si":"1,280×1,850×470","so":"1,400×910×760","pl":"12.70","pg":"25.40"},"CP-1008HXA":{"t":"냉난방기","cat":"전기히터 부착형 냉난방기","p":"85","eff":"","cc":"31.00","ch":"35.00","pc":"12.30","ph":"35.60","mp":"3/4/380","si":"1,280×1,850×470","so":"1,400×910×760","pl":"12.70","pg":"25.40"},"CP-1508HXD":{"t":"냉난방기","cat":"전기히터 부착형 냉난방기","p":"115","eff":"","cc":"42.00","ch":"48.00","pc":"15.60","ph":"49.10","mp":"3/4/380","si":"1,280×1,850×640","so":"1,400×910×760","pl":"15.88","pg":"34.93"},"CP-1508HX":{"t":"냉난방기","cat":"전기히터 부착형 냉난방기","p":"115","eff":"","cc":"42.00","ch":"48.00","pc":"15.60","ph":"49.10","mp":"3/4/380","si":"1,280×1,850×640","so":"1,400×910×760","pl":"15.88","pg":"34.93"},"CSV-Q077A":{"t":"냉난방기","cat":"벽걸이형 인버터 냉난방기","p":"7","eff":"1/2","cc":"2.5","ch":"3.2","pc":"0.55","ph":"0.65","mp":"1/2/220","si":"798×293×230","so":"800×630×300","pl":"6.35","pg":"9.52"},"CSV-Q097A":{"t":"냉난방기","cat":"벽걸이형 인버터 냉난방기","p":"9","eff":"1/1","cc":"3.5","ch":"4.3","pc":"0.80","ph":"0.85","mp":"1/2/220","si":"1,050×320×250","so":"800×630×300","pl":"6.35","pg":"9.52"},"CSV-Q117A":{"t":"냉난방기","cat":"벽걸이형 인버터 냉난방기","p":"11","eff":"1/2","cc":"4.6","ch":"5.6","pc":"1.15","ph":"1.25","mp":"1/2/220","si":"1,050×320×250","so":"800×630×300","pl":"6.35","pg":"12.70"},"CSV-Q076B":{"t":"냉난방기","cat":"벽걸이형 인버터 냉난방기","p":"7","eff":"5/4","cc":"2.8","ch":"3.5","pc":"0.77","ph":"0.90","mp":"1/2/220","si":"798×293×240","so":"780×550×290","pl":"6.35","pg":"9.52"},"CSV-Q096B":{"t":"냉난방기","cat":"벽걸이형 인버터 냉난방기","p":"9","eff":"5/5","cc":"3.5","ch":"4.2","pc":"1.00","ph":"1.10","mp":"1/2/220","si":"798×293×240","so":"780×550×290","pl":"6.35","pg":"9.52"},"CSV-Q116B":{"t":"냉난방기","cat":"벽걸이형 인버터 냉난방기","p":"11","eff":"5/5","cc":"4.6","ch":"5.6","pc":"1.58","ph":"1.65","mp":"1/2/220","si":"798×293×240","so":"800×630×300","pl":"6.35","pg":"12.70"},"CSV-Q136B":{"t":"냉난방기","cat":"벽걸이형 인버터 냉난방기","p":"13","eff":"3/4","cc":"5.2","ch":"6.3","pc":"1.50","ph":"1.75","mp":"1/2/220","si":"1,050×320×260","so":"800×630×300","pl":"6.35","pg":"12.70"},"CSV-Q166B":{"t":"냉난방기","cat":"벽걸이형 인버터 냉난방기","p":"16","eff":"4/5","cc":"6.5","ch":"7.6","pc":"2.20","ph":"2.25","mp":"1/2/220","si":"1,050×320×260","so":"800×630×300","pl":"6.35","pg":"12.70"},"DARP-0071GAWSD":{"t":"냉난방기","cat":"벽걸이형 인버터 냉난방기","p":"7","eff":"3/4","cc":"2.8","ch":"3.45","pc":"0.86","ph":"0.94","mp":"1/2/220","si":"723×286×199","so":"720×495×270","pl":"6.35","pg":"9.52"},"DARP-0091GAWSD":{"t":"냉난방기","cat":"벽걸이형 인버터 냉난방기","p":"9","eff":"4/4","cc":"3.7","ch":"4.1","pc":"1.25","ph":"1.07","mp":"1/2/220","si":"813×289×201","so":"720×495×270","pl":"6.35","pg":"9.52"},"DARP-0121GAWSD":{"t":"냉난방기","cat":"벽걸이형 인버터 냉난방기","p":"12","eff":"4/4","cc":"4.7","ch":"5.7","pc":"1.33","ph":"1.58","mp":"1/2/220","si":"975×308×218","so":"765×555×303","pl":"6.35","pg":"12.70"},"DARP-0141GAWSD":{"t":"냉난방기","cat":"벽걸이형 인버터 냉난방기","p":"14","eff":"4/5","cc":"5.5","ch":"6.5","pc":"1.68","ph":"1.95","mp":"1/2/220","si":"975×308×218","so":"765×555×303","pl":"6.35","pg":"12.70"},"DARP-0161GAWSD":{"t":"냉난방기","cat":"벽걸이형 인버터 냉난방기","p":"16","eff":"4/5","cc":"6.5","ch":"7.5","pc":"2.09","ph":"2.32","mp":"1/2/220","si":"1,055×330×231","so":"805×554×330","pl":"6.35","pg":"12.70"},"DATQ-0607GCWSD":{"t":"냉난방기","cat":"천장 카세트형 4way 냉난방기","p":"15","eff":"1/1","cc":"6.0","ch":"7.1","pc":"1.29","ph":"1.56","mp":"1/2/220","si":"830×287×830","so":"946×810×410","pl":"9.52","pg":"15.90"},"DATQ-0707GCWSD":{"t":"냉난방기","cat":"천장 카세트형 4way 냉난방기","p":"17","eff":"1/1","cc":"7.0","ch":"8.3","pc":"1.63","ph":"1.92","mp":"1/2/220","si":"830×287×830","so":"946×810×410","pl":"9.52","pg":"15.90"},"DATQ-1101GAWSD":{"t":"냉난방기","cat":"천장 카세트형 4way 냉난방기","p":"30","eff":"5/5","cc":"11.0","ch":"13.2","pc":"4.15","ph":"4.00","mp":"1/2/220","si":"830×287×830","so":"946×810×420","pl":"9.52","pg":"15.88"},"DATQ-1101GAWSX":{"t":"냉난방기","cat":"천장 카세트형 4way 냉난방기","p":"30","eff":"5/5","cc":"11.0","ch":"13.2","pc":"4.15","ph":"4.00","mp":"3/4/380","si":"830×287×830","so":"946×810×420","pl":"9.52","pg":"15.88"},"DATQ-1451GAWSX":{"t":"냉난방기","cat":"천장 카세트형 4way 냉난방기","p":"40","eff":"5/5","cc":"14.5","ch":"16.0","pc":"5.50","ph":"5.00","mp":"3/4/380","si":"830×287×830","so":"952×1,333×415","pl":"9.52","pg":"15.88"},"DATQ-0851GAWSD":{"t":"냉난방기","cat":"천장 카세트형 4way 냉난방기","p":"24","eff":"5/5","cc":"8.5","ch":"9.0","pc":"3.00","ph":"2.25","mp":"1/2/220","si":"830×245×830","so":"890×673×342","pl":"9.52","pg":"15.88"},"DTQE231GAWWSD":{"t":"냉난방기","cat":"천장 카세트형 4way 냉난방기","p":"23","eff":"5/5","cc":"8.3","ch":"8.8","pc":"2.92","ph":"2.25","mp":"1/2/220","si":"830×245×830","so":"890×673×342","pl":"9.52","pg":"15.88"},"DTQE301LAWWSX":{"t":"냉난방기","cat":"천장 카세트형 4way 냉난방기","p":"30","eff":"4/5","cc":"11.0","ch":"13.2","pc":"4.70","ph":"5.00","mp":"3/4/380","si":"830×245×830","so":"900×1,440×320","pl":"9.52","pg":"15.88"},"DTQE401LAWWSX":{"t":"냉난방기","cat":"천장 카세트형 4way 냉난방기","p":"40","eff":"5/5","cc":"14.5","ch":"16.0","pc":"6.00","ph":"5.50","mp":"3/4/380","si":"830×287×830","so":"900×1,440×320","pl":"9.52","pg":"15.88"},"RAV-SM804U":{"t":"냉난방기","cat":"도시바 천장 카세트형 4way 냉난방기","p":"17","eff":"4/5","cc":"6.7","ch":"7.2","pc":"2.30","ph":"1.87","mp":"1/2/220","si":"840×256×840","so":"780×550×290","pl":"9.52","pg":"15.88"},"RAV-SM1104U":{"t":"냉난방기","cat":"도시바 천장 카세트형 4way 냉난방기","p":"28","eff":"4/4","cc":"10.0","ch":"11.6","pc":"3.02","ph":"3.01","mp":"1/2/220","si":"840×319×840","so":"900×890×320","pl":"9.52","pg":"15.88"},"RAV-SM1404U":{"t":"냉난방기","cat":"도시바 천장 카세트형 4way 냉난방기","p":"33","eff":"4/4","cc":"12.0","ch":"12.4","pc":"4.29","ph":"3.27","mp":"1/2/220","si":"840×319×840","so":"900×890×320","pl":"9.52","pg":"15.88"},"RAV-SM1604U":{"t":"냉난방기","cat":"도시바 천장 카세트형 4way 냉난방기","p":"38","eff":"3/4","cc":"14.0","ch":"15.2","pc":"5.00","ph":"4.20","mp":"1/2/220","si":"840×319×840","so":"900×1,340×310","pl":"9.52","pg":"15.88"},"DACP-0071GAWSD":{"t":"냉난방기","cat":"천장 카세트형 1way 냉난방기","p":"7","eff":"4/4","cc":"2.8","ch":"3.4","pc":"0.81","ph":"0.92","mp":"1/2/220","si":"880×130×450","so":"720×495×270","pl":"6.35","pg":"9.52"},"DACP-0091GAWSD":{"t":"냉난방기","cat":"천장 카세트형 1way 냉난방기","p":"9","eff":"5/5","cc":"3.6","ch":"4.0","pc":"1.25","ph":"1.07","mp":"1/2/220","si":"880×130×450","so":"720×495×270","pl":"6.35","pg":"9.52"},"DACP-0111GAWSD":{"t":"냉난방기","cat":"천장 카세트형 1way 냉난방기","p":"11","eff":"5/5","cc":"4.4","ch":"5.0","pc":"1.52","ph":"1.61","mp":"1/2/220","si":"880×130×450","so":"765×555×303","pl":"6.35","pg":"9.52"},"EASB-0161RHAMD":{"t":"에어컨","cat":"The Opus 에어컨 (일반형)","p":"16","eff":"1","cc":"6.5","ch":"","pc":"1.55","ph":"","mp":"1/2/220","si":"390×1,915×280","so":"995×673×380","pl":"6.35","pg":"15.88"},"EASB-0181RHAMD":{"t":"에어컨","cat":"The Opus 에어컨 (일반형)","p":"18","eff":"1","cc":"7.2","ch":"","pc":"1.75","ph":"","mp":"1/2/220","si":"390×1,915×280","so":"995×673×380","pl":"6.35","pg":"15.88"},"EASB-0161RAAMD":{"t":"에어컨","cat":"The Opus 에어컨 (일반형)","p":"16","eff":"3","cc":"6.5","ch":"","pc":"2.90","ph":"","mp":"1/2/220","si":"390×1,915×280","so":"995×673×380","pl":"6.35","pg":"15.88"},"EASB-0231RAAMD":{"t":"에어컨","cat":"The Opus 에어컨 (일반형)","p":"23","eff":"4","cc":"8.3","ch":"","pc":"2.90","ph":"","mp":"1/2/220","si":"390×1,915×280","so":"995×673×380","pl":"6.35","pg":"15.88"},"DASB-0161XAWMD":{"t":"에어컨","cat":"에어로 18단 에어컨 (일반형)","p":"16","eff":"3","cc":"6.5","ch":"","pc":"2.42","ph":"","mp":"1/2/220","si":"360×1,915×341","so":"884×555×347","pl":"6.35","pg":"15.88"},"DASB-0163XAWMD":{"t":"에어컨","cat":"에어로 18단 에어컨 (일반형)","p":"16","eff":"3","cc":"6.5","ch":"","pc":"2.42","ph":"","mp":"1/2/220","si":"360×1,915×341","so":"884×555×347","pl":"6.35","pg":"15.88"},"DASB-0181XAWMD":{"t":"에어컨","cat":"에어로 18단 에어컨 (일반형)","p":"18 )","eff":"3","cc":"7.2","ch":"","pc":"2.90","ph":"","mp":"1/2/220","si":"360×1,915×341","so":"995×673×380","pl":"6.35","pg":"15.88"},"DASB-0183XAWMD":{"t":"에어컨","cat":"에어로 18단 에어컨 (일반형)","p":"18 )","eff":"3","cc":"7.2","ch":"","pc":"2.90","ph":"","mp":"1/2/220","si":"360×1,915×341","so":"995×673×380","pl":"6.35","pg":"15.88"},"DASB-0231XAWMD":{"t":"에어컨","cat":"에어로 18단 에어컨 (일반형)","p":"23","eff":"3","cc":"8.3","ch":"","pc":"2.90","ph":"","mp":"1/2/220","si":"360×1,915×341","so":"995×673×380","pl":"6.35","pg":"15.88"},"DASB-0233XAWMD":{"t":"에어컨","cat":"에어로 18단 에어컨 (일반형)","p":"23","eff":"3","cc":"8.3","ch":"","pc":"2.90","ph":"","mp":"1/2/220","si":"360×1,915×341","so":"995×673×380","pl":"6.35","pg":"15.88"},"DAMC-0653DAWSD":{"t":"에어컨","cat":"중대형 인버터 에어컨","p":"16","eff":"5","cc":"6.5","ch":"","pc":"2.37","ph":"","mp":"1/2/220","si":"502×1,780×305","so":"805×554×330","pl":"6.35","pg":"12.70"},"DAMC-0723DAWSD":{"t":"에어컨","cat":"중대형 인버터 에어컨","p":"18","eff":"5","cc":"7.2","ch":"","pc":"2.58","ph":"","mp":"1/2/220","si":"502×1,780×305","so":"805×554×330","pl":"6.35","pg":"12.70"},"DAMC-0853DAWSD":{"t":"에어컨","cat":"중대형 인버터 에어컨","p":"24","eff":"5","cc":"8.5","ch":"","pc":"3.28","ph":"","mp":"1/2/220","si":"502×1,780×305","so":"890×673×342","pl":"6.35","pg":"12.70"},"DAMC-1101EAWSD":{"t":"에어컨","cat":"중대형 인버터 에어컨","p":"30","eff":"4","cc":"11.0","ch":"","pc":"3.50","ph":"","mp":"1/2/220","si":"585×1,830×405","so":"946×810×420","pl":"9.52","pg":"15.88"},"DAMC-1451EAWSX":{"t":"에어컨","cat":"중대형 인버터 에어컨","p":"40","eff":"5","cc":"14.5","ch":"","pc":"6.20","ph":"","mp":"3/4/380","si":"585×1,830×405","so":"946×810×420","pl":"9.52","pg":"15.88"},"DLCF2301LAWWSX":{"t":"에어컨","cat":"대형 인버터 에어컨","p":"60","eff":"","cc":"23.0","ch":"","pc":"8.80","ph":"","mp":"3/4/380","si":"1,100×1,850×470","so":"1286*1027*585","pl":"9.52","pg":"22.20"},"DLCF2901LAWWSX":{"t":"에어컨","cat":"대형 인버터 에어컨","p":"80","eff":"","cc":"29.0","ch":"","pc":"11.10","ph":"","mp":"3/4/380","si":"1,100×1,850×470","so":"1286*1027*585","pl":"12.70","pg":"22.20"},"CP-755AXE":{"t":"에어컨","cat":"대형 에어컨","p":"58","eff":"","cc":"21.0","ch":"","pc":"7.90","ph":"","mp":"3/4/380","si":"1,100×1,850×470","so":"1,130×945×433","pl":"12.70","pg":"25.40"},"CP-1008AXD":{"t":"에어컨","cat":"대형 에어컨","p":"85","eff":"","cc":"31.0","ch":"","pc":"12.30","ph":"","mp":"3/4/380","si":"1,280×1,850×470","so":"1,400×910×760","pl":"12.70","pg":"25.40"},"CP-1008AWD":{"t":"에어컨","cat":"대형 에어컨","p":"85","eff":"","cc":"31.0","ch":"","pc":"12.30","ph":"","mp":"3/3/220","si":"1,280×1,850×470","so":"1,400×910×760","pl":"12.70","pg":"25.40"},"CP-1008AYD":{"t":"에어컨","cat":"대형 에어컨","p":"85","eff":"","cc":"31.0","ch":"","pc":"12.30","ph":"","mp":"3/3/440","si":"1,280×1,850×470","so":"1,400×910×760","pl":"12.70","pg":"25.40"},"CP-1508AXD":{"t":"에어컨","cat":"대형 에어컨","p":"115","eff":"","cc":"42.0","ch":"","pc":"15.60","ph":"","mp":"3/4/380","si":"1,280×1,850×640","so":"1,400×910×760","pl":"15.88","pg":"34.93"},"CP-1508AWD":{"t":"에어컨","cat":"대형 에어컨","p":"115","eff":"","cc":"42.0","ch":"","pc":"15.60","ph":"","mp":"3/3/220","si":"1,280×1,850×640","so":"1,400×910×760","pl":"15.88","pg":"34.93"},"CP-1508AYD":{"t":"에어컨","cat":"대형 에어컨","p":"115","eff":"","cc":"42.0","ch":"","pc":"15.60","ph":"","mp":"3/3/440","si":"1,280×1,850×640","so":"1,400×910×760","pl":"15.88","pg":"34.93"},"CP-2008AXD":{"t":"에어컨","cat":"대형 에어컨","p":"165","eff":"","cc":"60.0","ch":"","pc":"25.60","ph":"","mp":"3/4/380","si":"1,600×1,900×700","so":"1,400×910×760","pl":"12.70","pg":"25.40"},"CP-2008AWD":{"t":"에어컨","cat":"대형 에어컨","p":"165","eff":"","cc":"60.0","ch":"","pc":"25.60","ph":"","mp":"3/3/220","si":"1,600×1,900×700","so":"1,400×910×760","pl":"12.70","pg":"25.40"},"CP-2008AYD":{"t":"에어컨","cat":"대형 에어컨","p":"165","eff":"","cc":"60.0","ch":"","pc":"25.60","ph":"","mp":"3/3/440","si":"1,600×1,900×700","so":"1,400×910×760","pl":"12.70","pg":"25.40"},"IAMB-0651NAWSD":{"t":"에어컨","cat":"마이디어 중대형 인버터 에어컨","p":"16 ´","eff":"4","cc":"6.5","ch":"","pc":"2.10","ph":"","mp":"1/2/220","si":"380×1,802×392","so":"805×554×330","pl":"6.35","pg":"12.70"},"IAMB-0721NAWSD":{"t":"에어컨","cat":"마이디어 중대형 인버터 에어컨","p":"18","eff":"4","cc":"7.2","ch":"","pc":"2.48","ph":"","mp":"1/2/220","si":"380×1,802×392","so":"805×554×330","pl":"6.35","pg":"12.70"},"IAMB-0851NAWSD":{"t":"에어컨","cat":"마이디어 중대형 인버터 에어컨","p":"24","eff":"3","cc":"8.5","ch":"","pc":"2.66","ph":"","mp":"1/2/220","si":"380×1,802×392","so":"805×554×330","pl":"6.35","pg":"12.70"},"NRCA061CAWWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"6","eff":"1","cc":"2.3","ch":"","pc":"0.55","ph":"","mp":"1/2/220","si":"806×296×200","so":"765×555×303","pl":"6.35","pg":"9.52"},"DARC-0081CAWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"8","eff":"1","cc":"3.2","ch":"","pc":"0.80","ph":"","mp":"1/2/220","si":"806×296×200","so":"765×555×303","pl":"6.35","pg":"9.52"},"DARC-0101CAWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"10","eff":"1","cc":"4.0","ch":"","pc":"1.00","ph":"","mp":"1/2/220","si":"971×321×226","so":"765×555×303","pl":"6.35","pg":"12.70"},"DARB-0061GAWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"6","eff":"1","cc":"2.3","ch":"","pc":"0.50","ph":"","mp":"1/2/220","si":"813×289×201","so":"720×495×270","pl":"6.35","pg":"9.52"},"DARB-0081GAWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"8","eff":"1","cc":"3.2","ch":"","pc":"0.72","ph":"","mp":"1/2/220","si":"813×289×201","so":"765×555×303","pl":"6.35","pg":"9.52"},"DARB-0101GAWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"10","eff":"1","cc":"4.0","ch":"","pc":"1.02","ph":"","mp":"1/2/220","si":"813×289×201","so":"765×555×303","pl":"6.35","pg":"9.52"},"DARB-0062GDWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"6","eff":"5","cc":"2.3","ch":"","pc":"0.80","ph":"","mp":"1/2/220","si":"723×286×199","so":"668×469×252","pl":"6.35","pg":"9.52"},"AARB-0082GDWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"8","eff":"5","cc":"3.2","ch":"","pc":"1.23","ph":"","mp":"1/2/220","si":"723×286×199","so":"720×495×270","pl":"6.35","pg":"9.52"},"AARB-0102GDWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"10","eff":"5","cc":"4.0","ch":"","pc":"1.45","ph":"","mp":"1/2/220","si":"813×289×201","so":"720×495×270","pl":"6.35","pg":"9.52"},"DARB-0132GDWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"13","eff":"4","cc":"5.2","ch":"","pc":"2.05","ph":"","mp":"1/2/220","si":"975×308×218","so":"765×555×303","pl":"6.35","pg":"12.70"},"DARB-0162GDWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"16","eff":"4","cc":"6.5","ch":"","pc":"2.09","ph":"","mp":"1/2/220","si":"1,055×330×231","so":"765×555×303","pl":"6.35","pg":"12.70"},"DARB-0081FAWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"8","eff":"5","cc":"3.2","ch":"","pc":"1.05","ph":"","mp":"1/2/220","si":"715×285×194","so":"720×495×270","pl":"6.35","pg":"9.52"},"BARB-0081FAWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"8","eff":"5","cc":"3.2","ch":"","pc":"1.05","ph":"","mp":"1/2/220","si":"715×285×194","so":"720×495×270","pl":"6.35","pg":"9.52"},"DARB-0101FAWSD":{"t":"에어컨","cat":"벽걸이형 인버터 에어컨","p":"10","eff":"5","cc":"4.0","ch":"","pc":"1.45","ph":"","mp":"1/2/220","si":"805×285×194","so":"720×495×270","pl":"6.35","pg":"12.70"},"IARB-0062FAWSD":{"t":"에어컨","cat":"마이디어 벽걸이형 인버터 에어컨","p":"´ 6","eff":"5","cc":"2.3","ch":"","pc":"0.80","ph":"","mp":"1/2/220","si":"715×285×194","so":"668×469×252","pl":"6.35","pg":"9.52"},"CAWB-0061YAWSD":{"t":"에어컨","cat":"창문형 에어컨","p":"6","eff":"1","cc":"2.3","ch":"","pc":"0.72","ph":"","mp":"1/2/220","si":"400×750×295","so":"","pl":"","pg":""},"DAPB-0090IDWSD":{"t":"에어컨","cat":"이동식 에어컨","p":"9","eff":"1","cc":"3.6","ch":"","pc":"1.30","ph":"","mp":"1/2/220","si":"423×694×348","so":"","pl":"","pg":""},"OAPB-0090IDWSD":{"t":"에어컨","cat":"이동식 에어컨","p":"9","eff":"1","cc":"3.6","ch":"","pc":"1.30","ph":"","mp":"1/2/220","si":"423×694×348","so":"","pl":"","pg":""},"DACB-0061GAWSD":{"t":"에어컨","cat":"천장 카세트형 1way 에어컨","p":"6","eff":"4","cc":"2.3","ch":"","pc":"0.82","ph":"","mp":"1/2/220","si":"880×130×450","so":"668×469×252","pl":"6.35","pg":"9.52"},"DACB-0081GAWSD":{"t":"에어컨","cat":"천장 카세트형 1way 에어컨","p":"8","eff":"5","cc":"3.2","ch":"","pc":"1.17","ph":"","mp":"1/2/220","si":"880×130×450","so":"720×495×270","pl":"6.35","pg":"9.52"},"DACB-0101GAWSD":{"t":"에어컨","cat":"천장 카세트형 1way 에어컨","p":"10","eff":"5","cc":"4.0","ch":"","pc":"1.45","ph":"","mp":"1/2/220","si":"880×130×450","so":"720×495×270","pl":"6.35","pg":"12.70"}};
 const MODELS = Object.keys(SPECS).sort();
 
-document.getElementById("modelCount").textContent = `우리 모델 ${MODELS.length}종`;
+document.getElementById("modelCount").textContent = `${MODELS.length}종`;
+const dl = document.getElementById("modelOptions");
+dl.innerHTML = MODELS.map(m => `<option value="${m}"></option>`).join("");
 
 const video = document.getElementById("video");
 const fallback = document.getElementById("fallback");
+const guideBox = document.getElementById("guideBox");
+const guideText = document.getElementById("guideText");
 const torchBtn = document.getElementById("torchBtn");
+const tabBarcode = document.getElementById("tabBarcode");
+const tabOcr = document.getElementById("tabOcr");
 const resultBox = document.getElementById("resultBox");
 const resLabel = document.getElementById("resLabel");
 const resModel = document.getElementById("resModel");
 const resCat = document.getElementById("resCat");
 const specGrid = document.getElementById("specGrid");
+const mapArea = document.getElementById("mapArea");
 const specLink = document.getElementById("specLink");
 const resRaw = document.getElementById("resRaw");
 const scanBtn = document.getElementById("scanBtn");
 
+const MAP_KEY = "entmg_barcode_model_map_v1";
+function loadBarcodeMap() {
+  try { return JSON.parse(localStorage.getItem(MAP_KEY) || "{}") || {}; } catch (e) { return {}; }
+}
+function saveBarcodeMap(code, model) {
+  const m = loadBarcodeMap();
+  m[code] = model;
+  try { localStorage.setItem(MAP_KEY, JSON.stringify(m)); } catch (e) {}
+}
+
+let mode = "barcode"; // "barcode" | "ocr"
 let stream = null;
 let videoTrack = null;
 let torchOn = false;
+let barcodeTimer = null;
+let nativeDetector = null;
+let zxingReader = null;
 let workerPromise = null;
 let busy = false;
+let lastBarcode = "";
+let lastBarcodeAt = 0;
 
-function norm(s) {
-  return String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-}
+function norm(s) { return String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
 function soft(s) {
-  return norm(s)
-    .replace(/O/g, "0")
-    .replace(/Q/g, "0")
-    .replace(/I/g, "1")
-    .replace(/L/g, "1")
-    .replace(/Z/g, "2")
-    .replace(/S/g, "5")
-    .replace(/B/g, "8");
+  return norm(s).replace(/O/g, "0").replace(/Q/g, "0").replace(/I/g, "1").replace(/L/g, "1").replace(/Z/g, "2").replace(/S/g, "5").replace(/B/g, "8").replace(/N/g, "W");
 }
 function esc(s) {
   return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
@@ -208,6 +258,7 @@ function esc(s) {
 
 document.getElementById("resCloseBtn").onclick = () => {
   resultBox.className = "result";
+  lastBarcode = "";
 };
 
 function showMessage(kind, label, model, raw) {
@@ -216,16 +267,18 @@ function showMessage(kind, label, model, raw) {
   resModel.textContent = model || "";
   resCat.textContent = "";
   specGrid.innerHTML = "";
+  mapArea.innerHTML = "";
   specLink.style.display = "none";
   resRaw.textContent = raw || "";
 }
 
-function showSpecMatch(model, rawText) {
+function showSpecMatch(model, subLabel, rawText) {
   const info = SPECS[model] || {};
   resultBox.className = "result show ok";
-  resLabel.textContent = "우리 제품 확인됨 (스펙 매칭)";
+  resLabel.textContent = subLabel || "우리 제품 확인됨 (스펙 매칭)";
   resModel.textContent = model;
   resCat.textContent = [info.t, info.cat].filter(Boolean).join(" · ");
+  mapArea.innerHTML = "";
 
   const cells = [];
   if (info.p) cells.push(["평형", `${info.p}평형`]);
@@ -243,8 +296,169 @@ function showSpecMatch(model, rawText) {
     `<div class="spec-cell${full ? " full" : ""}"><div class="spec-k">${esc(k)}</div><div class="spec-v">${esc(v)}</div></div>`
   ).join("");
   specLink.style.display = "inline-flex";
-  resRaw.textContent = rawText ? `읽힌 글자: ${rawText.slice(0, 60)}` : "";
+  resRaw.textContent = rawText || "";
+  if (navigator.vibrate) try { navigator.vibrate(60); } catch (e) {}
 }
+
+function lev(a, b) {
+  const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = 0; i <= a.length; i++) dp[i][0] = i;
+  for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      dp[i][j] = Math.min(dp[i-1][j]+1, dp[i][j-1]+1, dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+    }
+  }
+  return dp[a.length][b.length];
+}
+
+function matchModel(text) {
+  const clean = norm(text);
+  const sText = soft(text);
+  const sorted = MODELS.slice().sort((a, b) => b.length - a.length);
+  for (const m of sorted) if (clean.includes(norm(m))) return m;
+  for (const m of sorted) if (sText.includes(soft(m))) return m;
+
+  // 길이 ±1 허용 슬라이딩 윈도우 퍼지 매칭 (DARB0B1CANSDI → DARB0081... 보정)
+  let best = null, bestDist = 99;
+  for (const m of sorted) {
+    const ms = soft(m);
+    if (ms.length < 9) continue;
+    const maxD = ms.length >= 12 ? 3 : 1;
+    for (const len of [ms.length, ms.length - 1, ms.length + 1]) {
+      if (len < 8 || sText.length < len) continue;
+      for (let i = 0; i <= sText.length - len; i++) {
+        const win = sText.slice(i, i + len);
+        const d = lev(win, ms);
+        if (d <= maxD && d < bestDist) { bestDist = d; best = m; }
+      }
+    }
+  }
+  return best;
+}
+
+function handleDetectedBarcode(rawCode) {
+  const code = String(rawCode || "").trim();
+  if (!code) return;
+  const now = Date.now();
+  if (code === lastBarcode && now - lastBarcodeAt < 2500) return;
+  lastBarcode = code;
+  lastBarcodeAt = now;
+
+  // 1) 저장된 바코드↔모델 매핑 확인
+  const bmap = loadBarcodeMap();
+  if (bmap[code] && SPECS[bmap[code]]) {
+    showSpecMatch(bmap[code], "바코드 스캔 성공 (0.1초 즉시 확인)", `바코드 번호: ${code}`);
+    return;
+  }
+  // 2) Code-128 등 바코드 안에 모델명 자체가 들어 있는 경우
+  const hit = matchModel(code);
+  if (hit) {
+    saveBarcodeMap(code, hit);
+    showSpecMatch(hit, "바코드에서 모델명 즉시 확인", `바코드: ${code}`);
+    return;
+  }
+  // 3) 새 EAN-13 숫자 바코드 → 한 번만 모델과 짝지어 저장
+  resultBox.className = "result show warn";
+  resLabel.textContent = "바코드 읽힘! 최초 1회 모델 연결";
+  resModel.textContent = code;
+  resCat.textContent = "이 번호와 모델을 한 번만 연결하면 다음엔 0.1초 만에 스펙이 떠요.";
+  specGrid.innerHTML = "";
+  specLink.style.display = "none";
+  resRaw.textContent = "";
+  mapArea.innerHTML = `
+    <div class="map-row">
+      <input class="map-input" id="mapModelInput" list="modelOptions" placeholder="모델명 입력/선택 (예: DARB-0081FAWSD)">
+      <button class="map-save" type="button" id="mapSaveBtn">저장</button>
+    </div>
+  `;
+  if (navigator.vibrate) try { navigator.vibrate([40, 40, 40]); } catch (e) {}
+  document.getElementById("mapSaveBtn").onclick = () => {
+    const val = document.getElementById("mapModelInput").value.trim().toUpperCase();
+    const matched = SPECS[val] ? val : matchModel(val);
+    if (!matched) {
+      resRaw.textContent = "우리 110종 모델 목록에 없는 이름이에요. 목록에서 골라 주세요.";
+      return;
+    }
+    saveBarcodeMap(code, matched);
+    showSpecMatch(matched, "연결 완료! 다음부턴 바코드만으로 즉시 떠요", `저장된 바코드: ${code}`);
+  };
+}
+
+function cropGuideCanvas() {
+  const vw = video.videoWidth, vh = video.videoHeight;
+  const rect = video.getBoundingClientRect();
+  const scale = Math.max(rect.width / vw, rect.height / vh);
+  const drawW = vw * scale, drawH = vh * scale;
+  const offX = (drawW - rect.width) / 2, offY = (drawH - rect.height) / 2;
+  const gRect = guideBox.getBoundingClientRect();
+  const sx = Math.max(0, Math.round((gRect.left - rect.left + offX) / scale));
+  const sy = Math.max(0, Math.round((gRect.top - rect.top + offY) / scale));
+  const sw = Math.min(vw - sx, Math.round(gRect.width / scale));
+  const sh = Math.min(vh - sy, Math.round(gRect.height / scale));
+  const c = document.createElement("canvas");
+  c.width = Math.max(10, sw); c.height = Math.max(10, sh);
+  c.getContext("2d").drawImage(video, sx, sy, sw, sh, 0, 0, c.width, c.height);
+  return c;
+}
+
+async function scanBarcodeOnceFromCanvas(canvas) {
+  // Native BarcodeDetector (Android Chrome/Samsung Internet — ultra fast)
+  if (nativeDetector) {
+    try {
+      const list = await nativeDetector.detect(canvas);
+      if (list && list.length && list[0].rawValue) {
+        handleDetectedBarcode(list[0].rawValue);
+        return true;
+      }
+    } catch (e) {}
+  }
+  // Fallback ZXing (iOS Safari 등)
+  if (window.ZXing) {
+    try {
+      if (!zxingReader) zxingReader = new window.ZXing.BrowserMultiFormatReader();
+      const res = await zxingReader.decodeFromImageUrl(canvas.toDataURL("image/jpeg", 0.85));
+      if (res && res.getText && res.getText()) {
+        handleDetectedBarcode(res.getText());
+        return true;
+      }
+    } catch (e) {}
+  }
+  return false;
+}
+
+function startBarcodeLoop() {
+  stopBarcodeLoop();
+  if (mode !== "barcode") return;
+  barcodeTimer = setInterval(async () => {
+    if (mode !== "barcode" || busy || !video.videoWidth || !video.videoHeight) return;
+    if (resultBox.classList.contains("show") && resultBox.classList.contains("warn")) return;
+    const c = cropGuideCanvas();
+    await scanBarcodeOnceFromCanvas(c);
+  }, 450);
+}
+
+function stopBarcodeLoop() {
+  if (barcodeTimer) { clearInterval(barcodeTimer); barcodeTimer = null; }
+}
+
+function setMode(next) {
+  mode = next;
+  tabBarcode.classList.toggle("active", mode === "barcode");
+  tabOcr.classList.toggle("active", mode === "ocr");
+  guideBox.classList.toggle("barcode", mode === "barcode");
+  if (mode === "barcode") {
+    guideText.textContent = "바코드를 빨간 선에 맞추면 자동 인식돼요";
+    scanBtn.textContent = "바코드 지금 스캔";
+    startBarcodeLoop();
+  } else {
+    guideText.textContent = "모델명 줄을 초록 네모 안에 맞추세요";
+    scanBtn.textContent = "스캔 (글자 인식)";
+    stopBarcodeLoop();
+  }
+}
+tabBarcode.onclick = () => setMode("barcode");
+tabOcr.onclick = () => setMode("ocr");
 
 async function startCamera() {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -260,10 +474,17 @@ async function startCamera() {
     video.srcObject = stream;
     fallback.classList.remove("show");
     videoTrack = stream.getVideoTracks()[0];
-    if (videoTrack && videoTrack.getCapabilities) {
-      const caps = videoTrack.getCapabilities();
-      if (caps.torch) torchBtn.classList.add("show");
+    if (videoTrack && videoTrack.getCapabilities && videoTrack.getCapabilities().torch) {
+      torchBtn.classList.add("show");
     }
+    if ("BarcodeDetector" in window) {
+      try {
+        nativeDetector = new BarcodeDetector({
+          formats: ["ean_13", "ean_8", "code_128", "code_39", "upc_a", "qr_code"]
+        });
+      } catch (e) { nativeDetector = null; }
+    }
+    startBarcodeLoop();
   } catch (e) {
     fallback.classList.add("show");
   }
@@ -276,9 +497,7 @@ torchBtn.onclick = async () => {
     await videoTrack.applyConstraints({ advanced: [{ torch: torchOn }] });
     torchBtn.classList.toggle("on", torchOn);
     torchBtn.textContent = torchOn ? "플래시 ON" : "플래시";
-  } catch (e) {
-    torchOn = false;
-  }
+  } catch (e) { torchOn = false; }
 };
 
 async function getWorker() {
@@ -296,15 +515,12 @@ async function getWorker() {
   return workerPromise;
 }
 
-/* 1차: 글자가 뭉개지지 않는 부드러운 흑백 + 해상도 업스케일 */
 function makeGrayscaleCanvas(src) {
   const scale = src.width < 1100 ? Math.min(2.2, 1400 / src.width) : 1;
   const c = document.createElement("canvas");
-  c.width = Math.round(src.width * scale);
-  c.height = Math.round(src.height * scale);
+  c.width = Math.round(src.width * scale); c.height = Math.round(src.height * scale);
   const ctx = c.getContext("2d");
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = "high";
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
   ctx.drawImage(src, 0, 0, c.width, c.height);
   const im = ctx.getImageData(0, 0, c.width, c.height);
   const d = im.data;
@@ -316,150 +532,62 @@ function makeGrayscaleCanvas(src) {
   return c;
 }
 
-/* 2차: 평균 밝기 기반 적응 대비 보정 (어두운 창고/회색 박스용) */
 function makeAdaptiveCanvas(src) {
   const c = makeGrayscaleCanvas(src);
   const ctx = c.getContext("2d");
   const im = ctx.getImageData(0, 0, c.width, c.height);
   const d = im.data;
   let sum = 0;
-  const count = d.length / 4;
   for (let i = 0; i < d.length; i += 4) sum += d[i];
-  const mean = sum / Math.max(1, count);
-  const low = Math.max(0, mean - 48);
-  const high = Math.min(255, mean + 42);
-  const span = Math.max(1, high - low);
+  const mean = sum / Math.max(1, d.length / 4);
+  const low = Math.max(0, mean - 48), high = Math.min(255, mean + 42), span = Math.max(1, high - low);
   for (let i = 0; i < d.length; i += 4) {
-    const v = Math.max(0, Math.min(255, ((d[i] - low) / span) * 255));
-    d[i] = d[i + 1] = d[i + 2] = v;
+    d[i] = d[i + 1] = d[i + 2] = Math.max(0, Math.min(255, ((d[i] - low) / span) * 255));
   }
   ctx.putImageData(im, 0, 0);
   return c;
 }
 
-function lev(a, b) {
-  const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
-  for (let i = 0; i <= a.length; i++) dp[i][0] = i;
-  for (let j = 0; j <= b.length; j++) dp[0][j] = j;
-  for (let i = 1; i <= a.length; i++) {
-    for (let j = 1; j <= b.length; j++) {
-      dp[i][j] = Math.min(
-        dp[i - 1][j] + 1,
-        dp[i][j - 1] + 1,
-        dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
-      );
-    }
-  }
-  return dp[a.length][b.length];
-}
-
-function matchModel(text) {
-  const clean = norm(text);
-  const sText = soft(text);
-  const sorted = MODELS.slice().sort((a, b) => b.length - a.length);
-
-  // 1) 정확 포함
-  for (const m of sorted) {
-    if (clean.includes(norm(m))) return m;
-  }
-  // 2) 유사 문자(O/0, I/1/L, S/5, B/8, Z/2) 정규화 포함
-  for (const m of sorted) {
-    if (sText.includes(soft(m))) return m;
-  }
-  // 3) 슬라이딩 윈도우 퍼지 매칭 (긴 모델명 대상, 1~2글자 오인식 허용)
-  let bestModel = null;
-  let bestDist = 99;
-  for (const m of sorted) {
-    const ms = soft(m);
-    if (ms.length < 9) continue;
-    const maxAllowed = ms.length >= 12 ? 2 : 1;
-    if (sText.length < ms.length - 1) continue;
-    for (let i = 0; i <= sText.length - ms.length; i++) {
-      const win = sText.slice(i, i + ms.length);
-      const dist = lev(win, ms);
-      if (dist <= maxAllowed && dist < bestDist) {
-        bestDist = dist;
-        bestModel = m;
-      }
-    }
-  }
-  return bestModel;
-}
-
-async function recognizeCanvas(rawCanvas) {
+async function recognizeOcrCanvas(rawCanvas) {
   if (busy) return;
-  busy = true;
-  scanBtn.disabled = true;
-  showMessage("loading", "정밀 인식 중 (1/2단계)...", "잠시만요", "모델명을 또렷하게 읽는 중입니다.");
-  let rawText1 = "";
-  let rawText2 = "";
+  busy = true; scanBtn.disabled = true;
+  showMessage("loading", "글자 인식 중 (1/2)...", "잠시만요", "모델명을 읽는 중입니다.");
   try {
     const worker = await getWorker();
-
-    // 1차: 부드러운 흑백 + 단일 블록(PSM 6)
     await worker.setParameters({ tessedit_pageseg_mode: "6" });
-    const grayC = makeGrayscaleCanvas(rawCanvas);
-    const r1 = await worker.recognize(grayC);
-    rawText1 = (r1 && r1.data && r1.data.text ? r1.data.text : "").replace(/\s+/g, " ").trim();
-    const hit1 = matchModel(rawText1);
-    if (hit1) {
-      showSpecMatch(hit1, rawText1);
-      return;
-    }
+    const r1 = await worker.recognize(makeGrayscaleCanvas(rawCanvas));
+    const t1 = (r1 && r1.data && r1.data.text ? r1.data.text : "").replace(/\s+/g, " ").trim();
+    const h1 = matchModel(t1);
+    if (h1) { showSpecMatch(h1, "글자 인식 확인됨 (스펙 매칭)", `읽힌 글자: ${t1.slice(0, 60)}`); return; }
 
-    // 2차: 평균 밝기 보정 + 희소 텍스트(PSM 11)
-    showMessage("loading", "정밀 인식 중 (2/2단계)...", "다시 읽는 중", "어두운 라벨 대비를 보정해 한 번 더 확인합니다.");
+    showMessage("loading", "글자 인식 중 (2/2)...", "다시 읽는 중", "명암을 보정해 한 번 더 확인합니다.");
     await worker.setParameters({ tessedit_pageseg_mode: "11" });
-    const adaptC = makeAdaptiveCanvas(rawCanvas);
-    const r2 = await worker.recognize(adaptC);
-    rawText2 = (r2 && r2.data && r2.data.text ? r2.data.text : "").replace(/\s+/g, " ").trim();
-    const hit2 = matchModel(rawText2) || matchModel(rawText1 + " " + rawText2);
-    if (hit2) {
-      showSpecMatch(hit2, rawText2 || rawText1);
-      return;
-    }
+    const r2 = await worker.recognize(makeAdaptiveCanvas(rawCanvas));
+    const t2 = (r2 && r2.data && r2.data.text ? r2.data.text : "").replace(/\s+/g, " ").trim();
+    const h2 = matchModel(t2) || matchModel(t1 + " " + t2);
+    if (h2) { showSpecMatch(h2, "글자 인식 확인됨 (스펙 매칭)", `읽힌 글자: ${(t2 || t1).slice(0, 60)}`); return; }
 
-    const display = (rawText2.length >= rawText1.length ? rawText2 : rawText1);
-    showMessage(
-      "bad",
-      "확인하세요 (일치 모델 없음)",
-      display ? display.slice(0, 28) : "글자 인식 안 됨",
-      display ? `전체 읽힘: ${display.slice(0, 90)}` : "초록 네모 안에 모델명 한 줄만 더 가까이 맞춰 찍어 주세요."
-    );
+    const disp = t2.length >= t1.length ? t2 : t1;
+    showMessage("bad", "확인하세요 (일치 모델 없음)", disp ? disp.slice(0, 28) : "글자 인식 안 됨", disp ? `전체 읽힘: ${disp.slice(0, 90)}` : "바코드 스캔으로 바꾸거나 가까이 다시 찍어 주세요.");
   } catch (e) {
     showMessage("bad", "인식 오류", "다시 시도해 주세요", String(e && e.message ? e.message : ""));
   } finally {
-    busy = false;
-    scanBtn.disabled = false;
+    busy = false; scanBtn.disabled = false;
   }
 }
 
-scanBtn.onclick = () => {
+scanBtn.onclick = async () => {
   if (!video.videoWidth || !video.videoHeight) {
     document.getElementById("fileInput").click();
     return;
   }
-  // 화면 object-fit: cover 좌표와 정확히 일치하는 크롭 계산
-  const vw = video.videoWidth;
-  const vh = video.videoHeight;
-  const rect = video.getBoundingClientRect();
-  const scale = Math.max(rect.width / vw, rect.height / vh);
-  const drawW = vw * scale;
-  const drawH = vh * scale;
-  const offX = (drawW - rect.width) / 2;
-  const offY = (drawH - rect.height) / 2;
-
-  const gRect = document.querySelector(".guide").getBoundingClientRect();
-  const sx = Math.max(0, Math.round((gRect.left - rect.left + offX) / scale));
-  const sy = Math.max(0, Math.round((gRect.top - rect.top + offY) / scale));
-  const sw = Math.min(vw - sx, Math.round(gRect.width / scale));
-  const sh = Math.min(vh - sy, Math.round(gRect.height / scale));
-
-  const c = document.createElement("canvas");
-  c.width = Math.max(10, sw);
-  c.height = Math.max(10, sh);
-  c.getContext("2d").drawImage(video, sx, sy, sw, sh, 0, 0, c.width, c.height);
-  recognizeCanvas(c);
+  const c = cropGuideCanvas();
+  if (mode === "barcode") {
+    const ok = await scanBarcodeOnceFromCanvas(c);
+    if (!ok) showMessage("bad", "바코드를 못 찾았어요", "빨간 선에 맞춰 주세요", "바코드가 흐리거나 빛 반사가 있으면 플래시를 켜고 조금만 떨어져서 비춰 보세요.");
+  } else {
+    recognizeOcrCanvas(c);
+  }
 };
 
 document.getElementById("fileInput").onchange = (ev) => {
@@ -468,14 +596,14 @@ document.getElementById("fileInput").onchange = (ev) => {
   const r = new FileReader();
   r.onload = () => {
     const img = new Image();
-    img.onload = () => {
+    img.onload = async () => {
       const maxW = 1400;
       const sc = img.width > maxW ? maxW / img.width : 1;
       const c = document.createElement("canvas");
-      c.width = Math.round(img.width * sc);
-      c.height = Math.round(img.height * sc);
+      c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
       c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-      recognizeCanvas(c);
+      const hitBarcode = await scanBarcodeOnceFromCanvas(c);
+      if (!hitBarcode) recognizeOcrCanvas(c);
     };
     img.src = r.result;
   };
